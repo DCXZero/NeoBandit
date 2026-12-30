@@ -75,7 +75,6 @@ Remove this folder?	移除此文件夹？
 Removing a folder here doesn't delete any file, and favorites and play time are kept.	从这里移除文件夹不会删除任何文件，收藏和游戏时间也会保留。
 Remove	移除
 Add a folder	添加文件夹
-Choose your games folder	选择你的游戏文件夹
 Rebuild the library	重建游戏库
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	%1 及其子文件夹中的游戏也会被找到。放在以机种命名的文件夹（“PSX”、“Dreamcast”、“FBNeo”等）中的游戏总能识别。
 Download it as games are shown	显示游戏时下载
@@ -204,7 +203,6 @@ Turbo off: %1	连发关闭：%1
 %1 connected	%1 已连接
 %1 disconnected	%1 已断开
 Insert coin	投币
-Microphone	麦克风
 Close the console	合上主机
 Button	按键
 Buttons	按键
@@ -299,7 +297,6 @@ ZIP files	ZIP 文件
 RetroArch artwork	RetroArch 的图片
 Open the NeoBandit folder	打开 NeoBandit 文件夹
 State %1	状态 %1
-Next	下一个
 Bigger covers	放大封面
 Smaller covers	缩小封面
 Toolbar	工具栏

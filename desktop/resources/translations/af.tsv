@@ -75,7 +75,6 @@ Remove this folder?	Verwyder hierdie gids?
 Removing a folder here doesn't delete any file, and favorites and play time are kept.	Om 'n gids hier te verwyder, skrap geen lêer nie, en gunstelinge en speeltyd word behou.
 Remove	Verwyder
 Add a folder	Voeg 'n gids by
-Choose your games folder	Kies jou speletjiegids
 Rebuild the library	Herbou die biblioteek
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	Speletjies in %1, en in gidse daarbinne, word ook gevind. Dié in 'n gids met hul stelsel se naam ("PSX", "Dreamcast", "FBNeo"...) word altyd herken.
 Download it as games are shown	Laai dit af soos speletjies gewys word
@@ -204,7 +203,6 @@ Turbo off: %1	Turbo af: %1
 %1 connected	%1 gekoppel
 %1 disconnected	%1 ontkoppel
 Insert coin	Gooi munt in
-Microphone	Mikrofoon
 Close the console	Maak die konsole toe
 Button	Knoppie
 Buttons	Knoppies
@@ -299,7 +297,6 @@ ZIP files	ZIP-lêers
 RetroArch artwork	RetroArch-prente
 Open the NeoBandit folder	Maak die NeoBandit-gids oop
 State %1	Toestand %1
-Next	Volgende
 Bigger covers	Groter omslae
 Smaller covers	Kleiner omslae
 Toolbar	Nutsbalk

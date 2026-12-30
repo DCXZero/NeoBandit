@@ -13,6 +13,7 @@
 
 #include "catalog/catalog.h"
 #include "datafolder.h"
+#include "library.h"
 #include "settings.h"
 #include "translate.h"
 
@@ -84,5 +85,23 @@ struct BiosFile {
 };
 /** Those the cores need, see lemuroid::bios::listed(). */
 std::vector<BiosFile> biosFiles(const DataFolder& data);
+
+/** A BIOS file that isn't there and that games in the library need. */
+struct NeededBios {
+    QString file, system;
+    /** Its games don't start without it. */
+    bool required = false;
+    int games = 0;
+    /** The core only looks for it next to the games. */
+    bool besideGames = false;
+
+    /** "Sega CD · 3 games" */
+    QString about() const;
+};
+/** Looks inside the .zip of arcade games, which may have theirs: from any thread. */
+std::vector<NeededBios> neededBios(const std::vector<Game>& games, const DataFolder& data);
+/** The headings of its lists, and where the files go. */
+QString neededBiosTitle(bool required);
+QString neededBiosPlace(const std::vector<NeededBios>& needed);
 
 } // namespace app

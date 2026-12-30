@@ -16,6 +16,8 @@ add_library(lemuroid_shared STATIC
         src/library/filegroups.cpp
         src/library/covers.cpp
         src/library/patches.cpp
+        src/library/arcade.cpp
+        src/library/arcadedata.cpp
         src/util/jsonreader.cpp
         src/util/numbers.cpp
         src/saves/saves.cpp
@@ -58,6 +60,7 @@ if (LEMUROID_SHARED_TESTS)
             tests/serialscanner_test.cpp
             tests/catalog_test.cpp
             tests/bios_test.cpp
+            tests/arcade_test.cpp
             tests/metadata_test.cpp
             tests/zip_test.cpp
             tests/filegroups_test.cpp

@@ -16,11 +16,6 @@ object LibraryIndexScheduler {
     val LIBRARY_INDEX_WORK_ID: String = LibraryIndexWork::class.java.simpleName
 
     fun scheduleLibrarySync(applicationContext: Context) {
-        // NeoBandit: waits for the first-launch setup's Data saver card (see DownloadSettings).
-        if (DownloadSettings.isChoicePending(applicationContext)) {
-            DownloadSettings.deferScan(applicationContext)
-            return
-        }
         WorkManager
             .getInstance(applicationContext)
             .beginUniqueWork(

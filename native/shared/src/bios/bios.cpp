@@ -151,6 +151,46 @@ std::vector<Listed> listed(const std::string& systemDirectory) {
     return result;
 }
 
+std::vector<NeededFile> neededFiles(const std::vector<CheckedGame>& games, const std::string& systemDirectory) {
+    std::vector<NeededFile> result;
+    const auto count = [&](const std::string& system, const std::string& file, Need need) {
+        for (auto& one : result) {
+            if (one.system != system || one.file != file) continue;
+            one.games++;
+            return;
+        }
+        result.push_back({system, file, need, 1});
+    };
+    const auto there = listed(systemDirectory);
+    const auto& all = supportedBios();
+    for (const auto& game : games) {
+        const auto* system = catalog::findSystemByDbName(game.system);
+        if (system == nullptr) continue;
+        if (!game.missingArcadeBios.empty()) count(game.system, game.missingArcadeBios, Need::Required);
+        const auto core = std::ranges::find(system->cores, game.coreId, &catalog::SystemCoreConfig::coreId);
+        if (core != system->cores.end()) {
+            for (const auto& file : missingBiosFiles(*core, game.title, systemDirectory)) count(game.system, file, Need::Required);
+        }
+        // "PS1 Japan" is only for its region's games, or for those of no known region.
+        std::string regions;
+        for (const auto& label : titleLabels(game.title)) if (label == "Japan" || label == "USA" || label == "Europe") regions += label;
+        for (const auto& one : there) {
+            const auto& bios = all[one.index];
+            if (one.found || bios.need != Need::Recommended || bios.systemId != system->id) continue;
+            const auto region = bios.group.starts_with("PS1 ") ? bios.group.substr(4) : "";
+            if (!region.empty() && !regions.empty() && regions.find(region) == std::string::npos) continue;
+            count(game.system, bios.displayName(), Need::Recommended);
+        }
+    }
+    const auto& systems = catalog::allSystems();
+    const auto place = [&](const NeededFile& one) {
+        const auto system = std::ranges::find(systems, one.system, &catalog::GameSystem::dbName);
+        return std::pair(one.need, system - systems.begin());
+    };
+    std::ranges::stable_sort(result, {}, place);
+    return result;
+}
+
 void deleteBiosBefore(const std::string& systemDirectory, int64_t timestampMs) {
     for (const auto& bios : supportedBios()) {
         std::string path = files::join(systemDirectory, bios.libretroFileName);

@@ -8,6 +8,7 @@ add_library(lemuroidshared SHARED
         jniutils.cpp
         jni_scanner.cpp
         jni_catalog.cpp
+        jni_arcade.cpp
         jni_bios.cpp
         jni_library.cpp
         jni_covers.cpp

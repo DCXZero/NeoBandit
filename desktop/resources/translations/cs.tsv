@@ -75,7 +75,6 @@ Remove this folder?	Odebrat tuto složku?
 Removing a folder here doesn't delete any file, and favorites and play time are kept.	Odebrání složky odsud nesmaže žádný soubor a oblíbené i herní čas zůstanou zachovány.
 Remove	Odebrat
 Add a folder	Přidat složku
-Choose your games folder	Vyberte složku s hrami
 Rebuild the library	Znovu sestavit knihovnu
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	Hry v %1 a ve složkách uvnitř se najdou také. Ty ve složce s názvem svého systému („PSX“, „Dreamcast“, „FBNeo“...) se vždy rozpoznají.
 Download it as games are shown	Stahovat při zobrazení her
@@ -204,7 +203,6 @@ Turbo off: %1	Turbo vypnuto: %1
 %1 connected	Připojeno: %1
 %1 disconnected	Odpojeno: %1
 Insert coin	Vhodit minci
-Microphone	Mikrofon
 Close the console	Zaklapnout konzoli
 Button	Tlačítko
 Buttons	Tlačítka
@@ -299,7 +297,6 @@ ZIP files	Soubory ZIP
 RetroArch artwork	Obrázky z RetroArch
 Open the NeoBandit folder	Otevřít složku NeoBandit
 State %1	Stav %1
-Next	Další
 Bigger covers	Větší obaly
 Smaller covers	Menší obaly
 Toolbar	Panel nástrojů

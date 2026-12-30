@@ -68,7 +68,7 @@ fun ArtworkSettingsScreen(modifier: Modifier = Modifier) {
                         state =
                             indexPreferenceState(
                                 CoverUrls.systemArtworkKey(context, system),
-                                ArtworkType.PREF_VALUE_DEFAULT,
+                                CoverUrls.defaultSystemArtwork(system),
                                 systemValues,
                             ),
                         title = { Text(text = stringResource(id = system.titleResId)) },

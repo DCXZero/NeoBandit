@@ -50,14 +50,25 @@ public:
     /** One of artworks(). */
     QString artwork() const { return store.value("library/artwork", "boxart").toString(); }
     void setArtwork(const QString& id) { store.setValue("library/artwork", id); }
+    /** Those of arcade games are often flyers: a picture of the game says more. As on Android (CoverUrls.kt). */
+    static QString defaultSystemArtwork(const QString& system) { return system == "fbneo" || system == "mame2003plus" ? "snap" : QString(); }
     /** Of a system (its database name); empty: the general one. */
-    QString systemArtwork(const QString& system) const { return store.value("library/artworks/" + system).toString(); }
-    void setSystemArtwork(const QString& system, const QString& id) { setOwn("library/artworks/", system, id); }
-    QHash<QString, QString> systemArtworks() {
+    QString systemArtwork(const QString& system) const {
+        const auto id = store.value("library/artworks/" + system, defaultSystemArtwork(system)).toString();
+        return id == GENERAL ? QString() : id;
+    }
+    void setSystemArtwork(const QString& system, const QString& id) {
+        const auto key = "library/artworks/" + system;
+        if (id == defaultSystemArtwork(system)) store.remove(key);
+        else store.setValue(key, id.isEmpty() ? QString(GENERAL) : id);
+    }
+    /** Those that have one. */
+    QHash<QString, QString> systemArtworks() const {
         QHash<QString, QString> own;
-        store.beginGroup("library/artworks");
-        for (const auto& system : store.childKeys()) own[system] = store.value(system).toString();
-        store.endGroup();
+        for (const auto& system : lemuroid::catalog::allSystems()) {
+            const auto name = QString::fromStdString(system.dbName), id = systemArtwork(name);
+            if (!id.isEmpty()) own[name] = id;
+        }
         return own;
     }
     void clearSystemArtworks() { store.remove("library/artworks"); }
@@ -76,6 +87,9 @@ public:
     /** The part of the library shown first: a GameFilter::Kind other than Group. */
     int startScreen() const { return qBound(0, store.value("app/startScreen", 0).toInt(), 4); }
     void setStartScreen(int kind) { store.setValue("app/startScreen", kind); }
+    /** The first-launch setup is over. */
+    bool setupDone() const { return store.value("app/setupDone", false).toBool(); }
+    void setSetupDone(bool done) { store.setValue("app/setupDone", done); }
     bool toolbar() const { return store.value("app/toolbar", true).toBool(); }
     void setToolbar(bool on) { store.setValue("app/toolbar", on); }
     bool openLastGame() const { return store.value("app/openLastGame", false).toBool(); }
@@ -226,9 +240,11 @@ public:
     /** Everything as it came, except the games folders and the window. */
     void reset() {
         const auto folders = gameFolders();
+        const bool setup = setupDone();
         const auto window = windowGeometry(), sizes = splitter();
         store.clear();
         if (!folders.isEmpty()) setGameFolders(folders);
+        setSetupDone(setup);
         setWindowGeometry(window);
         setSplitter(sizes);
     }
@@ -298,6 +314,9 @@ public:
     void save() { store.sync(); }
 
 private:
+    /** A system without artwork of its own, where that isn't the default. */
+    static constexpr const char* GENERAL = "general";
+
     /** Something of a system's or a game's; empty: nothing of its own. */
     void setOwn(const QString& group, const QString& name, const QString& value) {
         if (value.isEmpty()) store.remove(group + name);

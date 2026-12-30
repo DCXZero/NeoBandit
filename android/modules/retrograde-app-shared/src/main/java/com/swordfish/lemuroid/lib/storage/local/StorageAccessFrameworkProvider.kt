@@ -177,7 +177,7 @@ class StorageAccessFrameworkProvider(
     ): RomFiles {
         val gameEntry = getGameRomVirtual(game)
         val dataEntries = dataFiles.map { getDataFileVirtual(it) }
-        return RomFiles.Virtual(listOf(gameEntry) + dataEntries)
+        return RomFiles.Virtual(listOf(gameEntry) + dataEntries + RomFiles.otherArcadeZips(context, game))
     }
 
     private fun getDataFileVirtual(dataFile: DataFile): RomFiles.Virtual.Entry =

@@ -236,7 +236,7 @@ void AboutPage::showCredits() {
     showWindow(this, tl("Credits"), tree, {900, 640}, tl("Thank you to everyone behind these projects. NeoBandit wouldn't exist without them."));
 }
 
-QString versionLine() { return tl("Version %1 (test version)").arg(APP_VERSION) + " · " + text("about_developer").replace("%1$s", "DCXZero"); }
+QString versionLine() { return tl("Version %1 (test version)").arg(APP_VERSION) + " · " + text("about_developer").arg("DCXZero"); }
 QString versionReport() { return "NeoBandit, " + tl("Version %1 (test version)").arg(APP_VERSION) + ", " + QSysInfo::prettyProductName() + ", Qt " + qVersion(); }
 QString othersLicenses() { return QCoreApplication::applicationDirPath() + "/THIRD-PARTY-LICENSES.txt"; }
 

@@ -75,7 +75,6 @@ Remove this folder?	Gỡ thư mục này?
 Removing a folder here doesn't delete any file, and favorites and play time are kept.	Gỡ thư mục ở đây không xóa tệp nào, mục yêu thích và thời gian chơi vẫn được giữ.
 Remove	Gỡ
 Add a folder	Thêm thư mục
-Choose your games folder	Chọn thư mục trò chơi của bạn
 Rebuild the library	Dựng lại thư viện
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	Trò chơi trong %1 và các thư mục con cũng được tìm thấy. Trò chơi trong thư mục mang tên hệ máy (“PSX”, “Dreamcast”, “FBNeo”...) luôn được nhận ra.
 Download it as games are shown	Tải xuống khi trò chơi được hiển thị
@@ -204,7 +203,6 @@ Turbo off: %1	Tắt turbo: %1
 %1 connected	Đã kết nối %1
 %1 disconnected	Đã ngắt kết nối %1
 Insert coin	Bỏ xu
-Microphone	Micrô
 Close the console	Gập máy lại
 Button	Nút
 Buttons	Các nút
@@ -299,7 +297,6 @@ ZIP files	Tệp ZIP
 RetroArch artwork	Hình của RetroArch
 Open the NeoBandit folder	Mở thư mục NeoBandit
 State %1	Trạng thái %1
-Next	Tiếp theo
 Bigger covers	Ảnh bìa lớn hơn
 Smaller covers	Ảnh bìa nhỏ hơn
 Toolbar	Thanh công cụ

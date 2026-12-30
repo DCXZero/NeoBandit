@@ -75,7 +75,6 @@ Remove this folder?	이 폴더를 제거할까요?
 Removing a folder here doesn't delete any file, and favorites and play time are kept.	여기서 폴더를 제거해도 파일은 삭제되지 않으며, 즐겨찾기와 플레이 시간도 유지됩니다.
 Remove	제거
 Add a folder	폴더 추가
-Choose your games folder	게임 폴더 선택
 Rebuild the library	라이브러리 다시 만들기
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	%1 및 그 안의 폴더에 있는 게임도 찾습니다. 기종 이름의 폴더(“PSX”, “Dreamcast”, “FBNeo”...)에 있는 게임은 항상 인식됩니다.
 Download it as games are shown	게임이 표시될 때 다운로드
@@ -204,7 +203,6 @@ Turbo off: %1	터보 꺼짐: %1
 %1 connected	%1 연결됨
 %1 disconnected	%1 연결 끊김
 Insert coin	코인 넣기
-Microphone	마이크
 Close the console	본체 닫기
 Button	버튼
 Buttons	버튼
@@ -299,7 +297,6 @@ ZIP files	ZIP 파일
 RetroArch artwork	RetroArch 아트워크
 Open the NeoBandit folder	NeoBandit 폴더 열기
 State %1	상태 %1
-Next	다음
 Bigger covers	커버 크게
 Smaller covers	커버 작게
 Toolbar	도구 모음

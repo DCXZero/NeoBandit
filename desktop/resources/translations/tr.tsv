@@ -75,7 +75,6 @@ Remove this folder?	Bu klasör kaldırılsın mı?
 Removing a folder here doesn't delete any file, and favorites and play time are kept.	Bir klasörü buradan kaldırmak dosya silmez; favoriler ve oynama süresi korunur.
 Remove	Kaldır
 Add a folder	Klasör ekle
-Choose your games folder	Oyun klasörünü seç
 Rebuild the library	Kitaplığı yeniden oluştur
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	%1 klasöründeki ve onun içindeki klasörlerdeki oyunlar da bulunur. Sisteminin adını taşıyan klasördekiler (“PSX”, “Dreamcast”, “FBNeo”...) her zaman tanınır.
 Download it as games are shown	Oyunlar gösterildikçe indir
@@ -204,7 +203,6 @@ Turbo off: %1	Turbo kapalı: %1
 %1 connected	%1 bağlandı
 %1 disconnected	%1 bağlantısı kesildi
 Insert coin	Jeton at
-Microphone	Mikrofon
 Close the console	Konsolun kapağını kapat
 Button	Düğme
 Buttons	Düğmeler
@@ -299,7 +297,6 @@ ZIP files	ZIP dosyaları
 RetroArch artwork	RetroArch resimleri
 Open the NeoBandit folder	NeoBandit klasörünü aç
 State %1	Durum %1
-Next	Sonraki
 Bigger covers	Daha büyük kapaklar
 Smaller covers	Daha küçük kapaklar
 Toolbar	Araç çubuğu

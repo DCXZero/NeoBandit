@@ -80,7 +80,7 @@ CoversImport importRetroArchCovers(const QString& source, const QString& covers,
     return result;
 }
 
-QString retroArchThumbnails() {
+QString retroArchFolder(const QStringList& with) {
 #ifdef _WIN32
     // The installer's and the zip's, and the older installer's.
     const QStringList places = {"C:/RetroArch-Win64", "C:/RetroArch", qEnvironmentVariable("APPDATA") + "/RetroArch",
@@ -90,8 +90,16 @@ QString retroArchThumbnails() {
     const QStringList places = {home + "/.config/retroarch", home + "/.var/app/org.libretro.RetroArch/config/retroarch",
                                 home + "/.local/share/Steam/steamapps/common/RetroArch"};
 #endif
-    for (const auto& place : places) if (QFileInfo(place + "/thumbnails").isDir()) return QDir::cleanPath(QDir::fromNativeSeparators(place)) + "/thumbnails";
+    for (const auto& place : places) {
+        const QDir folder(place);
+        if (std::ranges::any_of(with, [&](const QString& name) { return folder.exists(name) && !QDir(folder.filePath(name)).isEmpty(); })) return QDir::cleanPath(QDir::fromNativeSeparators(place));
+    }
     return {};
+}
+
+QString retroArchThumbnails() {
+    const auto folder = retroArchFolder({"thumbnails"});
+    return folder.isEmpty() ? folder : folder + "/thumbnails";
 }
 
 } // namespace app

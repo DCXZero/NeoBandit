@@ -75,7 +75,6 @@ Remove this folder?	Fjern denne mappe?
 Removing a folder here doesn't delete any file, and favorites and play time are kept.	At fjerne en mappe her sletter ingen filer, og favoritter og spilletid beholdes.
 Remove	Fjern
 Add a folder	Tilføj en mappe
-Choose your games folder	Vælg din spilmappe
 Rebuild the library	Genopbyg biblioteket
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	Spil i %1 og i mapper inde i den findes også. Dem i en mappe med navn efter deres system ("PSX", "Dreamcast", "FBNeo"...) genkendes altid.
 Download it as games are shown	Hent dem, når spil vises
@@ -204,7 +203,6 @@ Turbo off: %1	Turbo fra: %1
 %1 connected	%1 tilsluttet
 %1 disconnected	%1 frakoblet
 Insert coin	Indkast mønt
-Microphone	Mikrofon
 Close the console	Luk konsollen sammen
 Button	Knap
 Buttons	Knapper
@@ -299,7 +297,6 @@ ZIP files	ZIP-filer
 RetroArch artwork	Billeder fra RetroArch
 Open the NeoBandit folder	Åbn NeoBandit-mappen
 State %1	Status %1
-Next	Næste
 Bigger covers	Større covers
 Smaller covers	Mindre covers
 Toolbar	Værktøjslinje

@@ -1,11 +1,12 @@
 package com.swordfish.lemuroid.app.shared.cheats
 
 import android.content.Context
-import com.swordfish.lemuroid.app.shared.library.FbneoRomsets
 import com.swordfish.lemuroid.common.kotlin.writeBytesAtomic
 import com.swordfish.lemuroid.lib.library.CoreID
 import com.swordfish.lemuroid.lib.library.GameSystem
+import com.swordfish.lemuroid.lib.library.SystemID
 import com.swordfish.lemuroid.lib.library.db.entity.Game
+import com.swordfish.lemuroid.lib.nativelib.NativeArcade
 import com.swordfish.lemuroid.lib.nativelib.NativeCheats
 import com.swordfish.lemuroid.lib.storage.DirectoriesManager
 import com.swordfish.lemuroid.lib.storage.LowStorage
@@ -63,7 +64,7 @@ object FbneoCheats {
         game: Game,
     ): Boolean {
         val romset = romset(game) ?: return false
-        return hasFile(cheatsFolder(context), romset, parentOf(context, romset))
+        return hasFile(cheatsFolder(context), romset, parentOf(romset))
     }
 
     /**
@@ -81,7 +82,7 @@ object FbneoCheats {
     ): Boolean {
         val romset = romset(game) ?: return false
         val folder = cheatsFolder(context)
-        val parent = parentOf(context, romset)
+        val parent = parentOf(romset)
         // A clone with its parent's file may still have its own (FBNeo prefers it): look for it too.
         if (hasOwnFile(folder, romset)) return false
         val missingMarker = marker(context, romset, MISSING_SUFFIX)
@@ -145,7 +146,7 @@ object FbneoCheats {
         try {
             for (game in games) {
                 val romset = romset(game) ?: continue
-                val parent = parentOf(context, romset)
+                val parent = parentOf(romset)
                 if (hasOwnFile(folder, romset)) continue
                 val gotCheats =
                     guardStorage(romset) {
@@ -229,10 +230,8 @@ object FbneoCheats {
         parent: String?,
     ) = File(folder, "$romset.ini").exists() || (parent != null && File(folder, "$parent.ini").exists())
 
-    private fun parentOf(
-        context: Context,
-        romset: String,
-    ): String? = FbneoRomsets.parentOf(context, romset)?.takeIf { isValidName(it) }
+    private fun parentOf(romset: String): String? =
+        NativeArcade.find(SystemID.FBNEO.dbname, romset)?.parent?.takeIf { isValidName(it) }
 
     private fun downloadArchive(file: File): Boolean =
         try {

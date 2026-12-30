@@ -3,6 +3,7 @@ package com.swordfish.lemuroid.app.shared.library
 import android.content.Context
 import android.net.ConnectivityManager
 import androidx.core.content.edit
+import com.swordfish.lemuroid.app.shared.cheats.CheatsDownloadWork
 import com.swordfish.lemuroid.app.shared.covers.CoverStore
 import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
 
@@ -19,44 +20,36 @@ object DownloadSettings {
     /** Tag of downloads waiting for Wi-Fi: they don't count as running operations meanwhile. */
     const val WAITS_FOR_WIFI_TAG = "lemuroid_waits_for_wifi"
 
-    /** Set when the user chose in the first-launch setup's Data saver card. */
+    /** Set when the first-launch setup's Data saver was answered. */
     private const val PREF_CHOSEN = "downloads_wifi_only_chosen"
 
-    /** While the setup's Data saver card is waiting for an answer, nothing is scanned or downloaded. */
+    /** While the setup's Data saver is waiting for an answer, nothing is downloaded. */
     private const val PREF_CHOICE_PENDING = "downloads_wifi_only_choice_pending"
-    private const val PREF_SCAN_DEFERRED = "downloads_wifi_only_scan_deferred"
 
     private fun preferences(context: Context) = SharedPreferencesHelper.getSharedPreferences(context.applicationContext)
 
-    fun isChosen(context: Context): Boolean = preferences(context).getBoolean(PREF_CHOSEN, false)
+    private fun isChosen(context: Context): Boolean = preferences(context).getBoolean(PREF_CHOSEN, false)
 
     fun isChoicePending(context: Context): Boolean = preferences(context).getBoolean(PREF_CHOICE_PENDING, false)
 
-    /** The first-launch setup shows the Data saver card: hold scans and downloads until it's answered. */
+    /** The first-launch setup asks about Data saver: hold downloads until it's answered. */
     fun holdUntilChosen(context: Context) {
         if (!isChosen(context)) preferences(context).edit { putBoolean(PREF_CHOICE_PENDING, true) }
     }
 
-    /** A scan asked for while waiting; it runs once the card is answered. */
-    fun deferScan(context: Context) {
-        preferences(context).edit { putBoolean(PREF_SCAN_DEFERRED, true) }
-    }
-
-    /** The answer from the setup card: saves it and starts what was held back. */
+    /** The setup's answer: saves it and starts what was held back. */
     fun choose(
         context: Context,
         wifiOnly: Boolean,
     ) {
-        val preferences = preferences(context)
-        val scanDeferred = preferences.getBoolean(PREF_SCAN_DEFERRED, false)
-        preferences.edit {
+        preferences(context).edit {
             putBoolean(PREF_WIFI_ONLY, wifiOnly)
             putBoolean(PREF_CHOSEN, true)
             putBoolean(PREF_CHOICE_PENDING, false)
-            putBoolean(PREF_SCAN_DEFERRED, false)
         }
         val appContext = context.applicationContext
-        if (scanDeferred) LibraryIndexScheduler.scheduleLibrarySync(appContext)
+        // Those of the games found meanwhile.
+        CheatsDownloadWork.startFbneoAfterScan(appContext)
         LibraryIndexScheduler.cancelCoreUpdate(appContext)
         LibraryIndexScheduler.scheduleCoreUpdate(appContext)
         // Artwork shown meanwhile is looked up again, now that it may be downloaded.

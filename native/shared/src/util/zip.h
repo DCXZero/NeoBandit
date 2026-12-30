@@ -5,6 +5,7 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <istream>
 #include <optional>
 #include <string>
 #include <vector>
@@ -27,6 +28,7 @@ struct Entry {
 
 /** The entries, in the zip's order; nothing if [path] isn't a zip that can be read. */
 std::optional<std::vector<Entry>> list(const std::string& path);
+std::optional<std::vector<Entry>> list(std::istream& file);
 
 /** Writes [entry]'s contents to the file [target]. False (and no file) if it's damaged or can't be written. */
 bool extract(const std::string& path, const Entry& entry, const std::string& target);

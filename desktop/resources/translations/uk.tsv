@@ -75,7 +75,6 @@ Remove this folder?	Прибрати цю теку?
 Removing a folder here doesn't delete any file, and favorites and play time are kept.	Якщо прибрати теку звідси, файли не видаляться, а обране й час гри залишаться.
 Remove	Прибрати
 Add a folder	Додати теку
-Choose your games folder	Виберіть теку з іграми
 Rebuild the library	Перебудувати бібліотеку
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	Ігри в %1 і в теках усередині теж знаходяться. Ігри в теці з назвою своєї системи («PSX», «Dreamcast», «FBNeo»...) розпізнаються завжди.
 Download it as games are shown	Завантажувати в міру показу ігор
@@ -204,7 +203,6 @@ Turbo off: %1	Турбо вимкнено: %1
 %1 connected	Під'єднано: %1
 %1 disconnected	Від'єднано: %1
 Insert coin	Вкинути монету
-Microphone	Мікрофон
 Close the console	Закрити кришку консолі
 Button	Кнопка
 Buttons	Кнопки
@@ -299,7 +297,6 @@ ZIP files	ZIP-файли
 RetroArch artwork	Зображення RetroArch
 Open the NeoBandit folder	Відкрити теку NeoBandit
 State %1	Стан %1
-Next	Далі
 Bigger covers	Більші обкладинки
 Smaller covers	Менші обкладинки
 Toolbar	Панель інструментів

@@ -102,6 +102,7 @@ import com.swordfish.lemuroid.app.utils.android.drawBehindSystemBars
 import com.swordfish.lemuroid.common.coroutines.safeLaunch
 import com.swordfish.lemuroid.ext.feature.review.ReviewManager
 import com.swordfish.lemuroid.lib.android.RetrogradeComponentActivity
+import com.swordfish.lemuroid.lib.bios.BiosCheck
 import com.swordfish.lemuroid.lib.bios.BiosManager
 import com.swordfish.lemuroid.lib.core.CoreUpdater
 import com.swordfish.lemuroid.lib.injection.PerActivity
@@ -151,6 +152,8 @@ class MainActivity :
     @Inject
     lateinit var biosManager: BiosManager
 
+    private val biosCheck by lazy { BiosCheck(applicationContext, biosManager, retrogradeDb.gameDao()) }
+
     @Inject
     lateinit var settingsInteractor: SettingsInteractor
 
@@ -194,6 +197,7 @@ class MainActivity :
 
         setContent {
             val navController = rememberNavController()
+            val setupLibrary = remember { SetupLibrary(retrogradeDb.gameDao(), biosCheck) }
             val coreDownloads = remember { CoreDownloads(applicationContext, retrogradeDb, coreUpdater) }
             val themeChoice by rememberStringPreference(stringResource(R.string.pref_key_theme), THEME_SYSTEM)
             LaunchedEffect(themeChoice) { AppNightMode.apply(this@MainActivity) }
@@ -201,7 +205,7 @@ class MainActivity :
                 ThemedSystemBars()
                 CompositionLocalProvider(LocalCoreDownloads provides coreDownloads) {
                     MainFolderAccessGate {
-                        FirstLaunchSetupLayer {
+                        FirstLaunchSetupLayer(setupLibrary) {
                             MainScreen(navController)
                         }
                         AppUpdateDialogs()
@@ -465,7 +469,7 @@ class MainActivity :
                             modifier = Modifier.padding(padding),
                             viewModel =
                                 viewModel(
-                                    factory = BiosSettingsViewModel.Factory(biosManager),
+                                    factory = BiosSettingsViewModel.Factory(biosManager, biosCheck),
                                 ),
                         )
                     }

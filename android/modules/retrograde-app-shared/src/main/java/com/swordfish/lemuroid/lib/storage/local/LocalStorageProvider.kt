@@ -115,7 +115,7 @@ class LocalStorageProvider(
                     "${RomFiles.VIRTUAL_FILE_PATH}/${file.name}",
                     ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY),
                 )
-            },
+            } + RomFiles.otherArcadeZips(context, game),
             archiveEntry,
         )
     }

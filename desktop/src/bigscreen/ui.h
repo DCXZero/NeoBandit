@@ -230,6 +230,9 @@ private:
         float grow = 1;
         bool follow = false;
         Entrance entrance;
+        /** The setup's step before, on its way out: until 1. */
+        std::shared_ptr<PageView> before;
+        float gone = 1;
         /** Of the whole surface, when there was none. */
         Entrance opening;
         void open(int newDepth, Page newPage);
@@ -327,6 +330,10 @@ private:
     void drawCard(const Box& box, const Row& row, bool focus);
     /** A state's. */
     void drawPreview(const Box& box, const Row& row, Color color, float shown);
+    /** The elements move from one step to the next; what's behind them doesn't. */
+    void drawSetup(PageView& view, bool active);
+    void drawSetupStep(PageView& view, bool active);
+    void drawSetupCard(const Box& box, const Row& row, bool focus);
     void drawPopup(PageView& view, const std::function<void()>& close);
     /** Behind everything, with the tint. [color]: the window's, or how it is over a game. */
     void drawBackground(Color color);
@@ -426,6 +433,8 @@ private:
     int pageCategory = 0;
     bool onPage = false;
     PageView settings, menu, popup, picker;
+    /** The step that a question of the setup goes over. */
+    std::optional<PageView> setupBehind;
     /** The row whose choices the picker shows. */
     Row picking;
     struct Asked {

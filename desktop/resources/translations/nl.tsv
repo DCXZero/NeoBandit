@@ -75,7 +75,6 @@ Remove this folder?	Deze map verwijderen?
 Removing a folder here doesn't delete any file, and favorites and play time are kept.	Een map hier verwijderen wist geen bestanden, en favorieten en speeltijd blijven bewaard.
 Remove	Verwijderen uit lijst
 Add a folder	Map toevoegen
-Choose your games folder	Kies je gamemap
 Rebuild the library	De bibliotheek opnieuw opbouwen
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	Games in %1, en in mappen daarbinnen, worden ook gevonden. Die in een map met de naam van hun systeem ("PSX", "Dreamcast", "FBNeo"...) worden altijd herkend.
 Download it as games are shown	Downloaden als games worden getoond
@@ -204,7 +203,6 @@ Turbo off: %1	Turbo uit: %1
 %1 connected	%1 verbonden
 %1 disconnected	%1 niet meer verbonden
 Insert coin	Munt inwerpen
-Microphone	Microfoon
 Close the console	De console dichtklappen
 Button	Knop
 Buttons	Knoppen
@@ -299,7 +297,6 @@ ZIP files	ZIP-bestanden
 RetroArch artwork	Afbeeldingen van RetroArch
 Open the NeoBandit folder	De NeoBandit-map openen
 State %1	State %1
-Next	Volgende
 Bigger covers	Grotere hoesjes
 Smaller covers	Kleinere hoesjes
 Toolbar	Werkbalk

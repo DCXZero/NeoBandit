@@ -91,8 +91,19 @@ struct Row {
     std::string device = {};
     /** For the gamepad's left button, as Page::optionsText says. */
     std::function<void()> options = {};
+    /** What it is in a setup's page. A notice has its title in [value], and [text] is its button's. */
+    enum class Part { None, Card, Color, Button, Primary, Notice, Previous, Skip, Next } part = Part::None;
+    /** Of a Card without a picture: the page's, what's on it and texts, for a drawing of the theme. Of a Color: its own. */
+    std::vector<Color> colors = {};
 
     bool canFocus() const { return kind != Kind::Heading && kind != Kind::Note; }
+};
+
+/** One of the steps of the first-launch setup, all over the screen. */
+struct Setup {
+    int step = 0, steps = 1;
+    /** Back does something. */
+    bool back = false;
 };
 
 struct Page {
@@ -112,6 +123,7 @@ struct Page {
     /** The app is busy: the loading animation, under its title. */
     bool busy = false;
     std::optional<GamepadView> gamepad = {};
+    std::optional<Setup> setup = {};
 };
 
 } // namespace bigscreen

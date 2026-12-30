@@ -8,39 +8,58 @@ import android.os.Build
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.ContentTransform
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material3.Button
-import androidx.compose.material3.ElevatedCard
-import androidx.compose.material3.Icon
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -48,36 +67,82 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.composed
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.FilterQuality
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.imageResource
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.min
+import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.core.content.edit
 import androidx.lifecycle.Lifecycle
 import com.swordfish.lemuroid.R
+import com.swordfish.lemuroid.app.mobile.feature.settings.SettingsManager
+import com.swordfish.lemuroid.app.mobile.feature.settings.bios.NeededBiosDialog
 import com.swordfish.lemuroid.app.mobile.feature.settings.general.ImportSavesDialog
+import com.swordfish.lemuroid.app.mobile.feature.settings.general.ImportSource
 import com.swordfish.lemuroid.app.mobile.feature.settings.general.rememberMainFolderPicker
 import com.swordfish.lemuroid.app.mobile.feature.settings.general.useMainRomsFolder
-import com.swordfish.lemuroid.app.mobile.shared.compose.ui.focusOutline
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.APP_COLOR_PRESETS
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.APP_COLOR_WALLPAPER
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.APP_COLOR_WALLPAPER_VIVID
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.LocalDarkTheme
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.THEME_BLACK
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.THEME_DARK
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.THEME_LIGHT
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.THEME_SYSTEM
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.appColorSample
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.defaultAppColor
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.panel
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.rememberStringPreference
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.wallpaperColorsSupported
 import com.swordfish.lemuroid.app.shared.library.DownloadSettings
+import com.swordfish.lemuroid.app.shared.library.PendingOperationsMonitor
+import com.swordfish.lemuroid.app.shared.loading.LoadingAnimation
 import com.swordfish.lemuroid.app.shared.settings.RomsFolder
 import com.swordfish.lemuroid.app.shared.settings.StorageFrameworkPickerLauncher
 import com.swordfish.lemuroid.app.tv.shared.TVHelper
 import com.swordfish.lemuroid.app.utils.android.ComposableLifecycle
+import com.swordfish.lemuroid.app.utils.android.stringListResource
 import com.swordfish.lemuroid.common.displayDetailsSettingsScreen
+import com.swordfish.lemuroid.lib.bios.BiosCheck
+import com.swordfish.lemuroid.lib.bios.NeededBios
+import com.swordfish.lemuroid.lib.library.GameSystem
+import com.swordfish.lemuroid.lib.library.db.dao.GameDao
+import com.swordfish.lemuroid.lib.library.db.dao.SystemCount
+import com.swordfish.lemuroid.lib.library.metaSystemID
 import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
 import com.swordfish.lemuroid.lib.storage.MainFolder
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 
 /**
- * First-launch setup: the setup cards (NeoBandit folder, ROMs folder, notifications, microphone, Import Saves)
- * on a layer above the app, shown until the user taps Done. Settings > Advanced opens it again.
+ * NeoBandit: first-launch setup, one page after another as on the desktop (SetupDialog in setup.cpp), on a layer
+ * above the app until its last page. Settings opens it again.
  */
 object FirstLaunchSetup {
     private val visibleState = MutableStateFlow<Boolean?>(null)
@@ -90,10 +155,10 @@ object FirstLaunchSetup {
 
     private val reviewingState = MutableStateFlow(false)
 
-    /** NeoBandit: opened again from Settings: every card shows, done or not, and a Done button closes it. */
+    /** NeoBandit: opened again from Settings: Back on its first page closes it. */
     val reviewing: StateFlow<Boolean> = reviewingState
 
-    /** Opens the setup again (Settings > Advanced). */
+    /** Opens the setup again (from Settings). */
     fun show() {
         reviewingState.value = true
         visibleState.value = true
@@ -113,7 +178,10 @@ object FirstLaunchSetup {
 
 /** Shows [content] with the first-launch setup layer on top of it while that's open. */
 @Composable
-fun FirstLaunchSetupLayer(content: @Composable () -> Unit) {
+fun FirstLaunchSetupLayer(
+    library: SetupLibrary,
+    content: @Composable () -> Unit,
+) {
     val context = LocalContext.current
     val visible by remember { FirstLaunchSetup.visible(context.applicationContext) }.collectAsState()
 
@@ -124,320 +192,768 @@ fun FirstLaunchSetupLayer(content: @Composable () -> Unit) {
             enter = fadeIn(tween(SCREEN_FADE_MS)),
             exit = fadeOut(tween(SCREEN_FADE_MS)),
         ) {
-            FirstLaunchSetupScreen(onDone = { FirstLaunchSetup.finish(context.applicationContext) })
+            FirstLaunchSetupScreen(library, onDone = { FirstLaunchSetup.finish(context.applicationContext) })
         }
     }
 }
 
-private data class SetupStatus(
-    val mainFolder: Boolean = false,
-    val romsFolder: Boolean = false,
-    val notifications: Boolean = false,
-    val microphone: Boolean = false,
-    val dataSaver: Boolean = false,
-)
+private enum class SetupStep { FOLDER, THEME, GAMES, FILTER, SAVES, PERMISSIONS, READY }
 
-private fun readStatus(context: Context) =
-    SetupStatus(
-        mainFolder = MainFolder(context).isSet(),
-        romsFolder = RomsFolder.isSet(context),
-        notifications =
-            Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU ||
-                ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) ==
-                PackageManager.PERMISSION_GRANTED,
-        microphone =
-            ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) ==
-                PackageManager.PERMISSION_GRANTED,
-        dataSaver = DownloadSettings.isChosen(context),
-    )
+/** Those with something to do rather than to choose. */
+private val ACTION_STEPS = setOf(SetupStep.FOLDER, SetupStep.GAMES, SetupStep.SAVES)
+
+/** What the last page says of the library: how many games it has, and the BIOS files they need. */
+class SetupLibrary(
+    val systems: Flow<List<SystemCount>>,
+    val neededBios: suspend () -> List<NeededBios>,
+) {
+    constructor(gameDao: GameDao, biosCheck: BiosCheck) : this(gameDao.selectSystemsWithCount(), biosCheck::neededFiles)
+}
 
 @Composable
 internal fun FirstLaunchSetupScreen(
+    library: SetupLibrary,
     onDone: () -> Unit,
     // NeoBandit: the host's own Back (TV setup: finish with the default answers).
     onBack: (() -> Unit)? = null,
 ) {
     val context = LocalContext.current
-    val scope = rememberCoroutineScope()
-    var status by remember { mutableStateOf(readStatus(context)) }
-    var importStarted by rememberSaveable { mutableStateOf(false) }
-    var importSkipped by rememberSaveable { mutableStateOf(false) }
-    var microphoneSkipped by rememberSaveable { mutableStateOf(false) }
-    var showImportDialog by rememberSaveable { mutableStateOf(false) }
-    val refresh = { status = readStatus(context) }
+    val isTV = remember { TVHelper.isTV(context) }
+    // A TV has no permission to ask for, and is rarely on mobile data.
+    val steps = remember { SetupStep.entries.filter { !isTV || it != SetupStep.PERMISSIONS } }
+    var index by rememberSaveable { mutableIntStateOf(0) }
+    val step = steps[index]
+    val reviewing by FirstLaunchSetup.reviewing.collectAsState()
+    var hasFolder by remember { mutableStateOf(MainFolder(context).isSet()) }
+    var dataSaver by rememberSaveable { mutableStateOf(DownloadSettings.wifiOnly(context)) }
 
-    // NeoBandit: no scanning or downloading until the Data saver card is answered.
+    // NeoBandit: no downloading until Data saver is answered.
     LaunchedEffect(Unit) { DownloadSettings.holdUntilChosen(context.applicationContext) }
 
-    // Pickers and permission screens are other activities: re-read everything when coming back.
-    ComposableLifecycle { _, event -> if (event == Lifecycle.Event.ON_RESUME) refresh() }
-
-    val reviewing by FirstLaunchSetup.reviewing.collectAsState()
-
-    // NeoBandit: on a TV (remote or controller), the focus goes to the first card still to do, and
-    // moves on to the next one when a card is done and goes away.
-    val isTV = remember { TVHelper.isTV(context) }
-    val cardFocus = remember { List(SETUP_CARDS) { FocusRequester() } }
-    val pendingCards =
-        listOf(
-            !status.dataSaver,
-            !status.mainFolder,
-            !status.romsFolder && status.mainFolder,
-            !status.notifications,
-            !(status.microphone || microphoneSkipped),
-            !(importStarted || importSkipped) && status.mainFolder,
-        )
-    val firstPending = pendingCards.indexOfFirst { it }
-    LaunchedEffect(firstPending) {
-        if (!isTV || firstPending < 0) return@LaunchedEffect
-        delay(CARD_FADE_MS.toLong() + 100)
-        runCatching { cardFocus[firstPending].requestFocus() }
+    val chooseDataSaver = {
+        if (DownloadSettings.isChoicePending(context) || dataSaver != DownloadSettings.wifiOnly(context)) {
+            DownloadSettings.choose(context, dataSaver)
+        }
+    }
+    val forward: () -> Unit = {
+        val step = steps[index]
+        if (step == SetupStep.PERMISSIONS || step == SetupStep.READY) chooseDataSaver()
+        if (index < steps.lastIndex) index++ else onDone()
     }
 
-    // The setup layer covers the app: Back closes the app instead of acting on the screen below
-    // (or just the setup, when it was opened again from Settings).
-    BackHandler {
+    // The setup covers the app: Back closes the app instead of acting on the screen below (or only the setup, when it
+    // was opened again from Settings).
+    val back = {
         when {
+            index > 0 -> index--
             onBack != null -> onBack()
             reviewing -> onDone()
             else -> (context as? Activity)?.finishAffinity()
         }
+        Unit
+    }
+    BackHandler(onBack = back)
+
+    // With a remote or a controller, the focus goes to what there is to do.
+    val contentFocus = remember(step) { FocusRequester() }
+    val nextFocus = remember { FocusRequester() }
+    LaunchedEffect(step) {
+        if (!isTV) return@LaunchedEffect
+        delay(STEP_OUT_MS + STEP_IN_MS + 50L)
+        val hasAction = step in ACTION_STEPS && (step != SetupStep.FOLDER || !hasFolder)
+        runCatching { (if (hasAction) contentFocus else nextFocus).requestFocus() }
     }
 
-    val mainFolderPicker = rememberMainFolderPicker(onChosen = refresh)
-    val permissionLauncher =
-        rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-            if (!granted) context.displayDetailsSettingsScreen()
-            refresh()
-        }
-    // The microphone is optional: saying no just closes its card.
-    val microphoneLauncher =
-        rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-            if (!granted) microphoneSkipped = true
-            refresh()
-        }
-    ImportSavesDialog(
-        show = showImportDialog,
-        onDismiss = { showImportDialog = false },
-        onImportStarted = { importStarted = true },
-    )
+    // What there is to do in a step goes on to the next one, unless it was left meanwhile.
+    val forwardFrom = { from: SetupStep -> if (steps[index] == from) forward() }
 
     Surface(
         modifier = Modifier.fillMaxSize().tintedBackground(),
         color = Color.Transparent,
         contentColor = MaterialTheme.colorScheme.onBackground,
     ) {
-        CompositionLocalProvider(LocalShowDoneSetupCards provides reviewing) {
-            Column(
-                modifier =
-                    Modifier
-                        .fillMaxSize()
-                        .safeDrawingPadding()
-                        .verticalScroll(rememberScrollState())
-                        .padding(vertical = 24.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp),
-            ) {
-                Column(
-                    modifier = Modifier.padding(horizontal = 16.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Text(
-                        text = stringResource(R.string.first_launch_setup_title),
-                        style = MaterialTheme.typography.headlineSmall,
-                    )
-                    Text(
-                        text = stringResource(R.string.first_launch_setup_message),
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
-                }
-
-                SetupCard(
-                    focusRequester = cardFocus[0],
-                    titleId = R.string.settings_title_downloads_wifi_only,
-                    messageId = R.string.setup_data_saver_message,
-                    actionId = R.string.data_saver_turn_on,
-                    done = status.dataSaver,
-                    onAction = {
-                        DownloadSettings.choose(context, wifiOnly = true)
-                        refresh()
-                    },
-                    secondaryActionId = R.string.data_saver_turn_off,
-                    onSecondaryAction = {
-                        DownloadSettings.choose(context, wifiOnly = false)
-                        refresh()
-                    },
-                )
-                SetupCard(
-                    focusRequester = cardFocus[1],
-                    titleId = R.string.main_folder_card_title,
-                    messageId = R.string.main_folder_card_message,
-                    actionId = R.string.main_folder_card_action,
-                    done = status.mainFolder,
-                    onAction = mainFolderPicker,
-                )
-                SetupCard(
-                    focusRequester = cardFocus[2],
-                    titleId = R.string.home_empty_title,
-                    messageId = R.string.home_empty_message,
-                    actionId = R.string.home_roms_main_action,
-                    done = status.romsFolder,
-                    enabled = status.mainFolder,
-                    onAction = {
-                        scope.launch {
-                            useMainRomsFolder(context)
-                            refresh()
+        Column(modifier = Modifier.fillMaxSize().safeDrawingPadding()) {
+            SetupHeader()
+            AnimatedContent(
+                targetState = step,
+                modifier = Modifier.weight(1f).fillMaxWidth(),
+                transitionSpec = stepTransition(),
+                contentAlignment = Alignment.Center,
+                label = "setup",
+            ) { shown ->
+                Page {
+                    when (shown) {
+                        SetupStep.FOLDER -> {
+                            FolderStep(contentFocus, hasFolder) {
+                                hasFolder = true
+                                forwardFrom(SetupStep.FOLDER)
+                            }
                         }
-                    },
-                    secondaryActionId = R.string.folder_option_custom,
-                    onSecondaryAction = { StorageFrameworkPickerLauncher.pickFolder(context) },
-                )
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                    SetupCard(
-                        focusRequester = cardFocus[3],
-                        titleId = R.string.home_notification_title,
-                        messageId = R.string.home_notification_message,
-                        actionId = R.string.home_notification_action,
-                        done = status.notifications,
-                        enabled = !status.notifications,
-                        onAction = { permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS) },
-                    )
-                }
-                SetupCard(
-                    focusRequester = cardFocus[4],
-                    titleId = R.string.home_microphone_title,
-                    messageId = R.string.setup_microphone_message,
-                    actionId = R.string.home_microphone_action,
-                    done = status.microphone || microphoneSkipped,
-                    onAction = { microphoneLauncher.launch(Manifest.permission.RECORD_AUDIO) },
-                    secondaryActionId = R.string.first_launch_setup_not_now,
-                    onSecondaryAction = { microphoneSkipped = true },
-                )
-                SetupCard(
-                    focusRequester = cardFocus[5],
-                    titleId = R.string.home_import_saves_title,
-                    messageId = R.string.home_import_saves_message,
-                    actionId = R.string.home_import_saves_action,
-                    done = importStarted || importSkipped,
-                    enabled = status.mainFolder,
-                    onAction = { showImportDialog = true },
-                    secondaryActionId = R.string.first_launch_setup_not_now,
-                    onSecondaryAction = { importSkipped = true },
-                )
-                if (reviewing) {
-                    Button(
-                        modifier = Modifier.align(Alignment.End).padding(horizontal = 16.dp).focusOutline(),
-                        onClick = onDone,
-                    ) { Text(stringResource(R.string.first_launch_setup_step_done)) }
+
+                        SetupStep.THEME -> {
+                            ThemeStep()
+                        }
+
+                        SetupStep.GAMES -> {
+                            GamesStep(contentFocus) { forwardFrom(SetupStep.GAMES) }
+                        }
+
+                        SetupStep.FILTER -> {
+                            FilterStep()
+                        }
+
+                        SetupStep.SAVES -> {
+                            SavesStep(contentFocus) { forwardFrom(SetupStep.SAVES) }
+                        }
+
+                        SetupStep.PERMISSIONS -> {
+                            PermissionsStep(dataSaver) { dataSaver = it }
+                        }
+
+                        SetupStep.READY -> {
+                            ReadyStep(library)
+                        }
+                    }
                 }
             }
-        }
-    }
-
-    // NeoBandit: on first launch there's no Done button: the setup closes by itself once every card
-    // is done or dismissed. Opened again from Settings, everything is done already: Done closes it.
-    val allDone =
-        status.dataSaver && status.mainFolder && status.romsFolder && status.notifications &&
-            (status.microphone || microphoneSkipped) && (importStarted || importSkipped)
-    LaunchedEffect(allDone, reviewing) {
-        if (allDone && !reviewing) {
-            delay(CARD_FADE_MS.toLong())
-            onDone()
+            SetupFooter(
+                index = index,
+                count = steps.size,
+                onBack = back.takeIf { index > 0 || reviewing },
+                // Without the folder there's nowhere to keep saves: the only step that isn't optional.
+                onNext = forward.takeIf { step != SetupStep.FOLDER || hasFolder },
+                next =
+                    when (step) {
+                        SetupStep.GAMES, SetupStep.SAVES -> R.string.skip
+                        SetupStep.READY -> R.string.setup_start
+                        else -> R.string.setup_next
+                    },
+                nextFocus = nextFocus,
+            )
         }
     }
 }
 
-private val LocalShowDoneSetupCards = compositionLocalOf { false }
-
-/** A setup card, like the ones Lemuroid shows on its home screen. */
+/** Only what's in the page moves, over a background that stays: out to one side, then in from the other. */
 @Composable
-private fun SetupCard(
-    titleId: Int,
-    messageId: Int,
-    actionId: Int,
-    done: Boolean,
-    enabled: Boolean = true,
-    onAction: () -> Unit,
-    secondaryActionId: Int? = null,
-    onSecondaryAction: () -> Unit = { },
-    focusRequester: FocusRequester? = null,
-) {
-    // NeoBandit: a card goes away once its step is done (but stays, marked done, when the setup is
-    // opened again from Settings).
-    AnimatedVisibility(
-        visible = !done || LocalShowDoneSetupCards.current,
-        enter = fadeIn() + expandVertically(),
-        exit = fadeOut(tween(CARD_FADE_MS)) + shrinkVertically(tween(CARD_FADE_MS)),
+private fun stepTransition(): AnimatedContentTransitionScope<SetupStep>.() -> ContentTransform {
+    val mirrored = LocalLayoutDirection.current == LayoutDirection.Rtl
+    return {
+        val way = if ((targetState > initialState) != mirrored) 1 else -1
+        val enter =
+            slideInHorizontally(tween(STEP_IN_MS, STEP_OUT_MS)) { way * it / STEP_SLIDE_PART } +
+                fadeIn(tween(STEP_IN_MS, STEP_OUT_MS))
+        val exit =
+            slideOutHorizontally(tween(STEP_OUT_MS)) { -way * it / STEP_SLIDE_PART } + fadeOut(tween(STEP_OUT_MS))
+        (enter togetherWith exit).using(null)
+    }
+}
+
+@Composable
+private fun SetupHeader() {
+    Row(
+        modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        SetupCardContent(
-            titleId,
-            messageId,
-            actionId,
-            done,
-            enabled,
-            onAction,
-            secondaryActionId,
-            onSecondaryAction,
-            focusRequester,
+        Image(
+            painter = painterResource(R.drawable.loading_head),
+            contentDescription = null,
+            modifier = Modifier.size(40.dp),
+        )
+        Text(text = "NeoBandit", style = MaterialTheme.typography.titleMedium)
+    }
+}
+
+@Composable
+private fun SetupFooter(
+    index: Int,
+    count: Int,
+    onBack: (() -> Unit)?,
+    onNext: (() -> Unit)?,
+    next: Int,
+    nextFocus: FocusRequester,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp).heightIn(min = 48.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(modifier = Modifier.widthIn(min = FOOTER_SIDE)) {
+            if (onBack != null) SetupButton(R.string.back, onBack)
+        }
+        // In the middle, unless a long word needs the room.
+        Row(
+            modifier = Modifier.weight(1f),
+            horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
+        ) {
+            repeat(count) { Dot(it == index) }
+        }
+        Box(modifier = Modifier.widthIn(min = FOOTER_SIDE), contentAlignment = Alignment.CenterEnd) {
+            if (onNext != null) {
+                SetupButton(next, onNext, Modifier.focusRequester(nextFocus), primary = next != R.string.skip)
+            }
+        }
+    }
+}
+
+@Composable
+private fun Dot(current: Boolean) {
+    val width by animateDpAsState(if (current) 20.dp else 6.dp, tween(STEP_IN_MS), label = "dot")
+    val colors = MaterialTheme.colorScheme
+    val color by
+        animateColorAsState(
+            if (current) colors.primary else colors.onSurface.copy(alpha = 0.22f),
+            tween(STEP_IN_MS),
+            label = "dot",
+        )
+    Box(modifier = Modifier.size(width, 6.dp).background(color, CircleShape))
+}
+
+/** In the middle, or from the top when it doesn't fit. */
+@Composable
+private fun Page(content: @Composable ColumnScope.() -> Unit) {
+    BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+        Column(
+            modifier =
+                Modifier
+                    .fillMaxSize()
+                    .verticalScroll(rememberScrollState())
+                    .heightIn(min = maxHeight)
+                    .padding(horizontal = 24.dp, vertical = 8.dp),
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally,
+            content = content,
         )
     }
 }
 
 @Composable
-private fun SetupCardContent(
-    titleId: Int,
-    messageId: Int,
-    actionId: Int,
-    done: Boolean,
-    enabled: Boolean,
-    onAction: () -> Unit,
-    secondaryActionId: Int?,
-    onSecondaryAction: () -> Unit,
-    focusRequester: FocusRequester? = null,
+private fun Texts(
+    title: Int,
+    message: String?,
 ) {
-    ElevatedCard(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)) {
-        Column(
-            modifier = Modifier.fillMaxWidth().padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp),
-        ) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(
-                    modifier = Modifier.weight(1f),
-                    text = stringResource(titleId),
-                    style = MaterialTheme.typography.titleMedium,
-                )
-                if (done) {
-                    Icon(
-                        imageVector = Icons.Filled.CheckCircle,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.size(20.dp),
-                    )
-                    Text(
-                        text = stringResource(R.string.first_launch_setup_step_done),
-                        style = MaterialTheme.typography.labelLarge,
-                        color = MaterialTheme.colorScheme.primary,
-                    )
-                }
-            }
-            Text(text = stringResource(messageId), style = MaterialTheme.typography.bodyMedium)
-            Row(modifier = Modifier.align(Alignment.End), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                if (secondaryActionId != null) {
-                    TextButton(modifier = Modifier.focusOutline(), onClick = onSecondaryAction, enabled = enabled) {
-                        Text(stringResource(id = secondaryActionId))
-                    }
-                }
-                OutlinedButton(
-                    modifier =
-                        Modifier.focusOutline().then(focusRequester?.let { Modifier.focusRequester(it) } ?: Modifier),
-                    onClick = onAction,
-                    enabled = enabled,
-                ) {
-                    Text(stringResource(id = actionId))
-                }
+    Text(
+        text = stringResource(title),
+        style = MaterialTheme.typography.headlineSmall,
+        fontWeight = FontWeight.SemiBold,
+        textAlign = TextAlign.Center,
+    )
+    if (message == null) return
+    Text(
+        text = message,
+        modifier = Modifier.padding(top = 8.dp).widthIn(max = 480.dp),
+        style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        textAlign = TextAlign.Center,
+    )
+}
+
+@Composable
+private fun SetupButton(
+    text: Int,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    primary: Boolean = false,
+) {
+    val colors = MaterialTheme.colorScheme
+    Button(
+        modifier = modifier.setupFocusOutline(CORNERS),
+        onClick = onClick,
+        shape = CORNERS,
+        colors =
+            if (primary) {
+                ButtonDefaults.buttonColors()
+            } else {
+                ButtonDefaults.buttonColors(containerColor = colors.panel, contentColor = colors.onSurface)
+            },
+        border = if (primary) null else BorderStroke(1.dp, colors.outlineVariant),
+        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
+    ) {
+        Text(text = stringResource(text), textAlign = TextAlign.Center)
+    }
+}
+
+/** Side by side, or one under the other when they don't fit. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun SetupButtons(content: @Composable () -> Unit) {
+    FlowRow(
+        modifier = Modifier.padding(top = 20.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) { content() }
+}
+
+private fun Modifier.setupFocusOutline(shape: Shape): Modifier =
+    composed {
+        var focused by remember { mutableStateOf(false) }
+        val color = if (focused) MaterialTheme.colorScheme.onSurface else Color.Transparent
+        onFocusChanged { focused = it.hasFocus }.border(2.dp, color, shape)
+    }
+
+@Composable
+private fun FolderStep(
+    focus: FocusRequester,
+    isSet: Boolean,
+    onChosen: () -> Unit,
+) {
+    val picker = rememberMainFolderPicker(onChosen = onChosen)
+    Texts(R.string.folder_option_main, stringResource(R.string.main_folder_card_message))
+    SetupButtons {
+        SetupButton(
+            text = if (isSet) R.string.main_folder_lost_action else R.string.main_folder_card_action,
+            onClick = picker,
+            // With one chosen, there's nothing to do here but go on.
+            modifier = if (isSet) Modifier else Modifier.focusRequester(focus),
+            primary = !isSet,
+        )
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun ThemeStep() {
+    val context = LocalContext.current
+    val preferences = remember { SharedPreferencesHelper.getSharedPreferences(context.applicationContext) }
+    val themeKey = stringResource(R.string.pref_key_theme)
+    val colorKey = stringResource(R.string.pref_key_app_color)
+    val theme by rememberStringPreference(themeKey, THEME_SYSTEM)
+    val color by rememberStringPreference(colorKey, defaultAppColor())
+
+    Texts(R.string.setup_theme_title, stringResource(R.string.setup_theme_message))
+    Cards(columns = 4) { size ->
+        for ((id, name) in THEMES) {
+            Card(
+                name = stringResource(name),
+                selected = theme == id,
+                onClick = { preferences.edit { putString(themeKey, id) } },
+                modifier = size,
+            ) { ThemePicture(id) }
+        }
+    }
+
+    val dark = LocalDarkTheme.current
+    val presetNames = stringListResource(R.array.app_color_preset_names)
+    val choose = { id: String -> preferences.edit { putString(colorKey, id) } }
+    FlowRow(
+        modifier = Modifier.padding(top = 12.dp).widthIn(max = 480.dp),
+        horizontalArrangement = Arrangement.Center,
+        maxItemsInEachRow = PRESETS_IN_ROW,
+    ) {
+        APP_COLOR_PRESETS.forEachIndexed { i, (id, preset) ->
+            Swatch(Color(preset.base), presetNames[i], color == id) { choose(id) }
+        }
+    }
+    // They have no color of their own, so these say what they are.
+    if (wallpaperColorsSupported()) {
+        FlowRow(horizontalArrangement = Arrangement.Center) {
+            for ((id, name) in WALLPAPER_COLORS) {
+                val sample = remember(dark) { appColorSample(context, id, dark) }
+                Swatch(sample, stringResource(name), color == id, labelled = true) { choose(id) }
             }
         }
     }
 }
 
-private const val CARD_FADE_MS = 400
-private const val SETUP_CARDS = 6
+/** All [columns] next to each other, or in twos on a phone. [content] gets what makes a card as large as the others. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun Cards(
+    columns: Int,
+    content: @Composable (Modifier) -> Unit,
+) {
+    BoxWithConstraints(modifier = Modifier.padding(top = 20.dp), contentAlignment = Alignment.Center) {
+        val width = min(CARD_WIDTH, (maxWidth - 10.dp) / 2)
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterHorizontally),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+            maxItemsInEachRow = if (maxWidth >= (CARD_WIDTH + 10.dp) * columns) columns else 2,
+        ) { content(Modifier.width(width).fillMaxRowHeight()) }
+    }
+}
+
+@Composable
+private fun Card(
+    name: String,
+    selected: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier,
+    about: String? = null,
+    picture: @Composable () -> Unit,
+) {
+    val colors = MaterialTheme.colorScheme
+    Column(
+        modifier =
+            modifier
+                .setupFocusOutline(RoundedCornerShape(10.dp))
+                .padding(3.dp)
+                .clip(CORNERS)
+                .background(colors.panel)
+                .border(if (selected) 2.dp else 1.dp, if (selected) colors.primary else colors.outlineVariant, CORNERS)
+                .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
+                .padding(8.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Box(modifier = Modifier.fillMaxWidth().aspectRatio(14f / 9).clip(RoundedCornerShape(4.dp))) { picture() }
+        Text(
+            text = name,
+            modifier = Modifier.padding(top = 6.dp),
+            style = MaterialTheme.typography.labelLarge,
+            textAlign = TextAlign.Center,
+        )
+        if (about != null) {
+            Text(
+                text = about,
+                style = MaterialTheme.typography.bodySmall,
+                color = colors.onSurfaceVariant,
+                textAlign = TextAlign.Center,
+            )
+        }
+    }
+}
+
+/** A page with a title and tiles, in the theme's colors. */
+@Composable
+private fun ThemePicture(id: String) {
+    val (page, panel, text) =
+        when (id) {
+            THEME_LIGHT -> Triple(Color(0xFFF3F3F3), Color.White, Color(0xFF1A1A1A))
+            THEME_DARK -> Triple(Color(0xFF171717), Color(0xFF303030), Color(0xFFECECEC))
+            THEME_BLACK -> Triple(Color.Black, Color(0xFF1A1A1A), Color(0xFFECECEC))
+            else -> Triple(Color(0xFF858585), Color(0xFFAAAAAA), Color.White)
+        }
+    Canvas(modifier = Modifier.fillMaxSize()) {
+        val unit = size.width / 28
+        val corners = CornerRadius(unit)
+        drawRect(page)
+        drawRoundRect(text, Offset(2 * unit, 2 * unit), Size(12 * unit, 2 * unit), corners)
+        repeat(3) {
+            drawRoundRect(panel, Offset((2 + 8.25f * it) * unit, 6.5f * unit), Size(7.5f * unit, 9 * unit), corners)
+        }
+    }
+}
+
+@Composable
+private fun Swatch(
+    color: Color,
+    name: String,
+    selected: Boolean,
+    labelled: Boolean = false,
+    onClick: () -> Unit,
+) {
+    val ring = if (selected) MaterialTheme.colorScheme.onSurface else Color.Transparent
+    Column(
+        modifier =
+            Modifier
+                .setupFocusOutline(CORNERS)
+                .clip(CORNERS)
+                .selectable(selected = selected, role = Role.RadioButton, onClick = onClick)
+                .semantics { if (!labelled) contentDescription = name }
+                .padding(4.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Box(
+            modifier =
+                Modifier
+                    .size(32.dp)
+                    .border(2.dp, ring, CircleShape)
+                    .padding(4.dp)
+                    .background(color, CircleShape),
+        )
+        if (labelled) {
+            Text(
+                text = name,
+                modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
+                style = MaterialTheme.typography.labelMedium,
+            )
+        }
+    }
+}
+
+@Composable
+private fun GamesStep(
+    focus: FocusRequester,
+    onChosen: () -> Unit,
+) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    // The picker is another activity: coming back, the folder says if one was chosen in it.
+    var before by rememberSaveable { mutableStateOf<String?>(null) }
+    ComposableLifecycle { _, event ->
+        if (event != Lifecycle.Event.ON_RESUME || before == null) return@ComposableLifecycle
+        val chosen = RomsFolder.current(context).orEmpty() != before
+        before = null
+        if (chosen) onChosen()
+    }
+    Texts(R.string.setup_games_title, stringResource(R.string.setup_games_message))
+    SetupButtons {
+        SetupButton(
+            text = R.string.main_folder_lost_action,
+            onClick = {
+                before = RomsFolder.current(context).orEmpty()
+                StorageFrameworkPickerLauncher.pickFolder(context)
+            },
+            modifier = Modifier.focusRequester(focus),
+            primary = true,
+        )
+        SetupButton(
+            text = R.string.home_roms_main_action,
+            onClick = {
+                scope.launch {
+                    useMainRomsFolder(context)
+                    onChosen()
+                }
+            },
+        )
+    }
+}
+
+@Composable
+private fun FilterStep() {
+    val context = LocalContext.current
+    val preferences = remember { SharedPreferencesHelper.getSharedPreferences(context.applicationContext) }
+    val key = stringResource(R.string.pref_key_shader_filter)
+    val filter by rememberStringPreference(key, SettingsManager.DEFAULT_SHADER_FILTER)
+    val values = stringListResource(R.array.pref_key_shader_filter_values)
+    val names = stringListResource(R.array.pref_key_shader_filter_display_names)
+
+    Texts(R.string.setup_filter_title, stringResource(R.string.setup_filter_message))
+    Cards(columns = FILTERS.size) { size ->
+        for (choice in FILTERS) {
+            Card(
+                name = names[values.indexOf(choice.id)],
+                about = stringResource(choice.about),
+                selected = filter == choice.id,
+                onClick = { preferences.edit { putString(key, choice.id) } },
+                modifier = size,
+            ) {
+                Image(
+                    bitmap = ImageBitmap.imageResource(choice.picture),
+                    contentDescription = null,
+                    modifier = Modifier.fillMaxSize(),
+                    // Smaller than it is, its lines would flicker.
+                    filterQuality = FilterQuality.Medium,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun SavesStep(
+    focus: FocusRequester,
+    onImport: () -> Unit,
+) {
+    var source by rememberSaveable { mutableStateOf<ImportSource?>(null) }
+    ImportSavesDialog(source != null, onDismiss = { source = null }, onImportStarted = onImport, only = source)
+    Texts(R.string.setup_saves_title, stringResource(R.string.setup_saves_message))
+    SetupButtons {
+        SetupButton(
+            text = R.string.setup_saves_retroarch,
+            onClick = { source = ImportSource.RETROARCH },
+            modifier = Modifier.focusRequester(focus),
+            primary = true,
+        )
+        SetupButton(R.string.main_folder_lost_action, onClick = { source = ImportSource.FOLDER })
+    }
+}
+
+@Composable
+private fun PermissionsStep(
+    dataSaver: Boolean,
+    onDataSaverChange: (Boolean) -> Unit,
+) {
+    Texts(R.string.setup_permissions_title, null)
+    Column(
+        modifier = Modifier.padding(top = 20.dp).widthIn(max = 480.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        SwitchCard(
+            R.string.settings_title_downloads_wifi_only,
+            R.string.settings_description_downloads_wifi_only,
+            dataSaver,
+            onDataSaverChange,
+        )
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            PermissionCard(
+                Manifest.permission.POST_NOTIFICATIONS,
+                R.string.setup_notifications,
+                R.string.home_notification_message,
+            )
+        }
+        PermissionCard(
+            Manifest.permission.RECORD_AUDIO,
+            R.string.setup_microphone,
+            R.string.setup_microphone_message,
+        )
+    }
+}
+
+@Composable
+private fun PermissionCard(
+    permission: String,
+    title: Int,
+    message: Int,
+) {
+    val context = LocalContext.current
+    val isGranted = {
+        ContextCompat.checkSelfPermission(context, permission) == PackageManager.PERMISSION_GRANTED
+    }
+    val refusedOnce = {
+        (context as? Activity)?.let { ActivityCompat.shouldShowRequestPermissionRationale(it, permission) } == true
+    }
+    var granted by remember { mutableStateOf(isGranted()) }
+    ComposableLifecycle { _, event -> if (event == Lifecycle.Event.ON_RESUME) granted = isGranted() }
+
+    var refusedBefore by rememberSaveable { mutableStateOf(false) }
+    val launcher =
+        rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
+            granted = it
+            // Android no longer asks: only its settings can change it.
+            if (!it && !refusedBefore && !refusedOnce()) context.displayDetailsSettingsScreen()
+        }
+    SwitchCard(title, message, granted) { on ->
+        if (on) {
+            refusedBefore = refusedOnce()
+            launcher.launch(permission)
+        } else {
+            // An app can't give it back.
+            context.displayDetailsSettingsScreen()
+        }
+    }
+}
+
+@Composable
+private fun SwitchCard(
+    title: Int,
+    message: Int,
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+) {
+    PanelRow(
+        title = stringResource(title),
+        message = stringResource(message),
+        modifier =
+            Modifier
+                .setupFocusOutline(CORNERS)
+                .clip(CORNERS)
+                .toggleable(value = checked, role = Role.Switch, onValueChange = onCheckedChange),
+    ) {
+        Switch(checked = checked, onCheckedChange = null)
+    }
+}
+
+@Composable
+private fun PanelRow(
+    title: String,
+    message: String,
+    modifier: Modifier = Modifier,
+    action: @Composable () -> Unit,
+) {
+    val colors = MaterialTheme.colorScheme
+    Row(
+        modifier =
+            modifier
+                .fillMaxWidth()
+                .background(colors.panel, CORNERS)
+                .border(1.dp, colors.outlineVariant, CORNERS)
+                .padding(horizontal = 16.dp, vertical = 12.dp),
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text(text = title, style = MaterialTheme.typography.titleSmall)
+            Text(text = message, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+        }
+        action()
+    }
+}
+
+@Composable
+private fun ReadyStep(library: SetupLibrary) {
+    val context = LocalContext.current
+    val scanning by
+        remember { PendingOperationsMonitor(context.applicationContext).isDirectoryScanInProgress() }
+            .collectAsState(true)
+    val systems by library.systems.collectAsState(null)
+    var needed by remember { mutableStateOf(emptyList<NeededBios>()) }
+    LaunchedEffect(scanning, systems) {
+        if (!scanning && !systems.isNullOrEmpty()) needed = library.neededBios()
+    }
+    var showNeeded by rememberSaveable { mutableStateOf(false) }
+
+    val counts = systems.orEmpty()
+    val games = counts.sumOf { it.count }
+    val message =
+        when {
+            scanning -> stringResource(R.string.tv_scanning)
+            games == 0 -> stringResource(R.string.setup_ready_none)
+            systemCount(counts) == 1 -> pluralStringResource(R.plurals.tv_games_count, games, games)
+            else -> stringResource(R.string.setup_ready_games, games, systemCount(counts))
+        }
+    Texts(R.string.setup_ready_title, message)
+    if (scanning) {
+        Box(modifier = Modifier.padding(top = 24.dp)) { LoadingAnimation() }
+        return
+    }
+
+    val missing = needed.filter { it.required }.map { it.system }.distinct()
+    if (missing.isEmpty()) return
+    PanelRow(
+        title = stringResource(R.string.bios_needed_title),
+        message = stringResource(R.string.bios_needed_message, namesOf(missing)),
+        modifier = Modifier.padding(top = 20.dp).widthIn(max = 480.dp),
+    ) {
+        SetupButton(R.string.bios_needed_which, onClick = { showNeeded = true })
+    }
+    if (showNeeded) NeededBiosDialog(needed) { showNeeded = false }
+}
+
+/** As in the app's list of systems, where some go together. */
+private fun systemCount(counts: List<SystemCount>) =
+    counts.map { GameSystem.findById(it.systemId).metaSystemID() }.distinct().size
+
+@Composable
+private fun namesOf(systems: List<GameSystem>): String {
+    val names = systems.take(MOST_SYSTEMS).map { stringResource(it.titleResId) }
+    return (if (systems.size > MOST_SYSTEMS) names + "…" else names).joinToString()
+}
+
+private class FilterChoice(
+    val id: String,
+    val about: Int,
+    val picture: Int,
+)
+
+private val FILTERS =
+    listOf(
+        FilterChoice(SettingsManager.HD_FILTER, R.string.setup_filter_hd, R.drawable.setup_filter_hd),
+        FilterChoice("sharp", R.string.setup_filter_sharp, R.drawable.setup_filter_sharp),
+        FilterChoice("auto", R.string.setup_filter_auto, R.drawable.setup_filter_auto),
+    )
+
+private val THEMES =
+    listOf(
+        THEME_SYSTEM to R.string.theme_system,
+        THEME_LIGHT to R.string.theme_light,
+        THEME_DARK to R.string.theme_dark,
+        THEME_BLACK to R.string.theme_black,
+    )
+
+private val WALLPAPER_COLORS =
+    listOf(
+        APP_COLOR_WALLPAPER to R.string.app_color_wallpaper,
+        APP_COLOR_WALLPAPER_VIVID to R.string.app_color_wallpaper_vivid,
+    )
+
+private val CORNERS = RoundedCornerShape(8.dp)
+private val CARD_WIDTH = 138.dp
+private val FOOTER_SIDE = 96.dp
+private const val PRESETS_IN_ROW = 10
+private const val MOST_SYSTEMS = 4
+
+private const val STEP_OUT_MS = 110
+private const val STEP_IN_MS = 180
+
+/** A step moves by one of so many parts of the width. */
+private const val STEP_SLIDE_PART = 10

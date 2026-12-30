@@ -4,7 +4,6 @@ import android.content.Context
 import android.content.Intent
 import android.os.Build
 import android.os.Bundle
-import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.Arrangement
@@ -34,31 +33,46 @@ import androidx.compose.ui.unit.dp
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.feature.main.FirstLaunchSetup
 import com.swordfish.lemuroid.app.mobile.feature.main.FirstLaunchSetupScreen
+import com.swordfish.lemuroid.app.mobile.feature.main.SetupLibrary
 import com.swordfish.lemuroid.app.mobile.feature.main.tintedBackground
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.AppNightMode
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.AppTheme
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.THEME_SYSTEM
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.focusOutline
+import com.swordfish.lemuroid.app.mobile.shared.compose.ui.rememberStringPreference
 import com.swordfish.lemuroid.app.shared.library.DownloadSettings
 import com.swordfish.lemuroid.app.shared.library.LibraryIndexScheduler
 import com.swordfish.lemuroid.app.tv.folderpicker.TVFolderPickerLauncher
 import com.swordfish.lemuroid.app.tv.shared.TVHelper
+import com.swordfish.lemuroid.lib.android.RetrogradeComponentActivity
+import com.swordfish.lemuroid.lib.bios.BiosCheck
+import com.swordfish.lemuroid.lib.bios.BiosManager
+import com.swordfish.lemuroid.lib.library.db.RetrogradeDatabase
 import com.swordfish.lemuroid.lib.storage.DirectoriesManager
 import com.swordfish.lemuroid.lib.storage.MainFolder
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
+import javax.inject.Inject
 
 /**
- * NeoBandit: setup on Android TV / Google TV. TVs with a folder picker get the same setup as phones
- * (NeoBandit folder, ROMs folder...). TVs without one use the app's own folder: games are copied
+ * NeoBandit: setup on Android TV / Google TV. TVs with a folder picker get the same setup as phones.
+ * TVs without one use the app's own folder: games are copied
  * into it from a computer. TVs on Android 10 or older can still browse for a ROMs folder.
  */
-class TVSetupActivity : ComponentActivity() {
+class TVSetupActivity : RetrogradeComponentActivity() {
+    @Inject
+    lateinit var biosManager: BiosManager
+
+    @Inject
+    lateinit var retrogradeDb: RetrogradeDatabase
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val appFolderOnly = intent.getBooleanExtra(EXTRA_APP_FOLDER_INFO, false)
         setContent {
-            // Leaving the setup early with Back: what it held back (library scan, downloads waiting
-            // for the Data saver answer) goes ahead with the default answer instead of staying on hold.
+            // Leaving the setup early with Back: the downloads waiting for the Data saver answer go ahead with
+            // the default one instead of staying on hold.
             val leaveEarly = {
                 if (DownloadSettings.isChoicePending(applicationContext)) {
                     DownloadSettings.choose(applicationContext, DownloadSettings.wifiOnly(applicationContext))
@@ -66,9 +80,16 @@ class TVSetupActivity : ComponentActivity() {
                 done()
             }
             BackHandler(onBack = leaveEarly)
+            val themeChoice by rememberStringPreference(stringResource(R.string.pref_key_theme), THEME_SYSTEM)
+            LaunchedEffect(themeChoice) { AppNightMode.apply(this@TVSetupActivity) }
             AppTheme {
                 if (!appFolderOnly && TVHelper.isSAFSupported(this)) {
-                    FirstLaunchSetupScreen(onDone = { done() }, onBack = leaveEarly)
+                    val library =
+                        remember {
+                            val games = retrogradeDb.gameDao()
+                            SetupLibrary(games, BiosCheck(applicationContext, biosManager, games))
+                        }
+                    FirstLaunchSetupScreen(library, onDone = { done() }, onBack = leaveEarly)
                 } else {
                     AppFolderScreen(onDone = { done() })
                 }

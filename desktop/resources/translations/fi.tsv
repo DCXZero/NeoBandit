@@ -75,7 +75,6 @@ Remove this folder?	Poistetaanko tämä kansio?
 Removing a folder here doesn't delete any file, and favorites and play time are kept.	Kansion poistaminen tästä ei poista tiedostoja, ja suosikit ja peliaika säilyvät.
 Remove	Poista luettelosta
 Add a folder	Lisää kansio
-Choose your games folder	Valitse pelikansiosi
 Rebuild the library	Rakenna kirjasto uudelleen
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	Myös kansion %1 ja sen alikansioiden pelit löytyvät. Järjestelmänsä nimisessä kansiossa (”PSX”, ”Dreamcast”, ”FBNeo”...) olevat tunnistetaan aina.
 Download it as games are shown	Lataa ne, kun pelejä näytetään
@@ -204,7 +203,6 @@ Turbo off: %1	Turbo pois: %1
 %1 connected	%1 yhdistetty
 %1 disconnected	%1 irrotettu
 Insert coin	Syötä kolikko
-Microphone	Mikrofoni
 Close the console	Sulje konsolin kansi
 Button	Painike
 Buttons	Painikkeet
@@ -299,7 +297,6 @@ ZIP files	ZIP-tiedostot
 RetroArch artwork	Kuvat RetroArchista
 Open the NeoBandit folder	Avaa NeoBandit-kansio
 State %1	Tila %1
-Next	Seuraava
 Bigger covers	Suuremmat kansikuvat
 Smaller covers	Pienemmät kansikuvat
 Toolbar	Työkalupalkki

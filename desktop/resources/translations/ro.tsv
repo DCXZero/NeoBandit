@@ -75,7 +75,6 @@ Remove this folder?	Elimini acest dosar?
 Removing a folder here doesn't delete any file, and favorites and play time are kept.	Eliminarea unui dosar de aici nu șterge niciun fișier, iar favoritele și timpul de joc se păstrează.
 Remove	Elimină
 Add a folder	Adaugă un dosar
-Choose your games folder	Alege dosarul tău de jocuri
 Rebuild the library	Reconstruiește biblioteca
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	Sunt găsite și jocurile din %1 și din dosarele aflate în interior. Cele dintr-un dosar cu numele sistemului lor („PSX”, „Dreamcast”, „FBNeo”...) sunt mereu recunoscute.
 Download it as games are shown	Descarcă-le când sunt afișate jocurile
@@ -204,7 +203,6 @@ Turbo off: %1	Turbo oprit: %1
 %1 connected	%1 conectat
 %1 disconnected	%1 deconectat
 Insert coin	Introdu o monedă
-Microphone	Microfon
 Close the console	Închide consola
 Button	Buton
 Buttons	Butoane
@@ -299,7 +297,6 @@ ZIP files	Fișiere ZIP
 RetroArch artwork	Imagini din RetroArch
 Open the NeoBandit folder	Deschide dosarul NeoBandit
 State %1	Starea %1
-Next	Următorul
 Bigger covers	Coperți mai mari
 Smaller covers	Coperți mai mici
 Toolbar	Bară de instrumente

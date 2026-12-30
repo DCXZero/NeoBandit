@@ -194,6 +194,7 @@ void BigScreen::stop(bool stay) {
     on = false;
     endListening();
     for (auto& each : stacks) each.clear();
+    setup.reset();
     window.player->stopBigScreen();
 }
 
@@ -565,13 +566,14 @@ void BigScreen::wait(const QString& text, const QString& button, std::function<v
         return page;
     }, stop);
     levels(Surface::Popup).back().ofGame = false;
+    levels(Surface::Popup).back().waits = true;
 }
 
 void BigScreen::endWait() {
     waiting.reset();
     // Something may have come over it.
     auto& all = levels(Surface::Popup);
-    const auto itsLevel = std::ranges::find_if(all, [](const Level& level) { return level.back != nullptr; });
+    const auto itsLevel = std::ranges::find_if(all, &Level::waits);
     if (itsLevel == all.end()) return;
     all.erase(itsLevel);
     show(Surface::Popup);
@@ -757,6 +759,7 @@ void BigScreen::findPicture(const QString& name, unsigned width, unsigned height
         file = ":/about/" + rest + ".png";
         fill = true;
     }
+    else if (kind == "setup") file = ":/setup/" + rest + ".png";
     else if (kind == "icon") file = ":/icons/" + rest + ".png";
     else if (kind == "button") {
         file = ":/buttons/" + rest.section('#', 0, 0) + ".png";
@@ -794,6 +797,7 @@ void BigScreen::findPicture(const QString& name, unsigned width, unsigned height
 
 void BigScreen::gameStarted() {
     if (!on) return;
+    setup.reset();
     for (const auto surface : {Surface::Menu, Surface::Popup}) close(surface);
 }
 

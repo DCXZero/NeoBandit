@@ -37,6 +37,8 @@
 #include <QStyleOptionSlider>
 #include <QTimer>
 #include <QToolBar>
+#include <QHeaderView>
+#include <QTreeWidget>
 #include <QToolButton>
 #include <QVBoxLayout>
 
@@ -56,6 +58,7 @@
 #include "saves/saves.h"
 #include "savesimport.h"
 #include "settingsdialog.h"
+#include "setup.h"
 #include "texts.h"
 #include "theme.h"
 #include "touchdialog.h"
@@ -159,10 +162,10 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
         gamepads = now;
         bigScreen->refresh();
         if (!now.empty() && settings.startBigScreen() == 1 && !options.frames && launches == 0 && options.game.empty() && !settings.openLastGame() && isActiveWindow() &&
-            QApplication::activeModalWidget() == nullptr && !running.hasExpired(STARTING)) setBigScreen(true);
+            QApplication::activeModalWidget() == setupDialog && !running.hasExpired(STARTING)) setBigScreen(true);
     });
     connect(player.get(), &Player::gamepadPressed, bigScreen.get(), &BigScreen::gamepadPressed);
-    connect(player.get(), &Player::bigScreenWanted, this, [this] { if (launches == 0) setBigScreen(true); });
+    connect(player.get(), &Player::bigScreenWanted, this, [this] { if (launches == 0 && QApplication::activeModalWidget() == setupDialog) setBigScreen(true); });
     connect(player.get(), &Player::bigScreenUsed, this, [this] {
         cursorAway = true;
         updateCursor();
@@ -241,6 +244,8 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
         statusBar()->showMessage(result);
         emit mentioned(result);
         updateEmptyText();
+        setupBios.reset();
+        if (setupDialog != nullptr) findSetupBios();
         // Also when nothing changed: it isn't looking any more.
         if (count == 0) bigScreen->updateLibrary();
         // Its list of BIOS files.
@@ -330,6 +335,8 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
     updateActions();
     rescan();
     if (!options.frames && options.game.empty() && settings.openLastGame()) QTimer::singleShot(0, this, &MainWindow::openLastGame);
+    // After those of the graphics and before the news of an update.
+    if (!options.frames && options.game.empty() && !settings.setupDone()) QTimer::singleShot(700, this, [this] { if (launches == 0) showSetup(false); });
     // Once the window is there.
     if (!options.frames) QTimer::singleShot(500, this, [this] { if (launches == 0 && !bigScreen->isOn()) player->wakeGraphics(settings.graphicsApi(), settings.graphicsCard().toStdString()); });
     // A game that is about to open syncs what it needs.
@@ -470,6 +477,7 @@ void MainWindow::createMenus() {
     tools->addSeparator();
     tools->addAction(tl("Download all &artwork"), this, &MainWindow::downloadArtwork);
     tools->addAction(tl("Download all c&heats"), this, &MainWindow::downloadCheats);
+    tools->addAction(text("bios_check_title"), this, &MainWindow::checkBios);
     tools->addAction(tl("&Rebuild library"), this, &MainWindow::rebuildLibrary);
 
     auto* help = menuBar()->addMenu(tl("&Help"));
@@ -550,7 +558,6 @@ void MainWindow::createToolbar() {
     auto* space = new QWidget;
     space->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
     toolbar->addWidget(space);
-    toolbar->addSeparator();
     button("controls", tl("Controls"), tl("Keys and gamepad buttons"), [this] { showSettings(SettingsPage::Controls); });
     button("settings", tl("Settings"), tl("Settings"), [this] { showSettings(); });
     fullscreenButton = button("fullscreen", tl("Full screen UI"), {}, [this] { switchUi(); });
@@ -897,21 +904,140 @@ void MainWindow::downloadCheats() {
 
 /** Does it on another thread, with nothing else starting meanwhile. */
 void MainWindow::waitFor(const QString& text, const std::function<void()>& task) {
+    const std::unique_ptr<QThread> work(QThread::create(task));
+    QEventLoop loop;
+    connect(work.get(), &QThread::finished, &loop, &QEventLoop::quit);
+    work->start();
+    waitIn(loop, text);
+    work->wait();
+}
+
+void MainWindow::waitForScan() {
+    if (!library.scanning()) return;
+    QEventLoop loop;
+    connect(&library, &Library::scanFinished, &loop, &QEventLoop::quit);
+    waitIn(loop, tl("Looking for games..."));
+}
+
+/** Until [loop] ends. */
+void MainWindow::waitIn(QEventLoop& loop, const QString& text) {
     auto* front = QApplication::activeWindow();
     WaitDialog waiting(text, QString(), front != nullptr ? front : this);
     waiting.setWindowTitle(NAME);
     waiting.setMinimumDuration(0);
     waiting.setWindowFlags(Qt::Dialog | Qt::CustomizeWindowHint | Qt::WindowTitleHint);
-    const std::unique_ptr<QThread> work(QThread::create(task));
-    QEventLoop loop;
-    connect(work.get(), &QThread::finished, &loop, &QEventLoop::quit);
-    work->start();
     // Over the window's UI, one that keeps the rest from being used meanwhile.
     if (!bigScreen->isOn()) waiting.show();
     else bigScreen->wait(text, QString(), {});
     loop.exec();
     bigScreen->endWait();
-    work->wait();
+}
+
+void MainWindow::withNeededBios(const std::function<void(const std::vector<NeededBios>&)>& then) {
+    waitForScan();
+    std::vector<NeededBios> needed;
+    waitFor(text("bios_check_title"), [&, games = library.games()] { needed = neededBios(games, data); });
+    then(needed);
+}
+
+void MainWindow::checkBios() {
+    withNeededBios([this](const std::vector<NeededBios>& needed) { showNeededBios(needed); });
+}
+
+void MainWindow::showNeededBios(const std::vector<NeededBios>& needed) {
+    if (needed.empty()) return tell(text("bios_check_fine"));
+    QDialog dialog(frontWindow());
+    dialog.setWindowTitle(text("bios_check_title"));
+    auto* tree = new QTreeWidget;
+    tree->setHeaderLabels({tl("File"), tl("System"), tl("Games")});
+    tree->setRootIsDecorated(false);
+    tree->setSelectionMode(QAbstractItemView::NoSelection);
+    tree->setFocusPolicy(Qt::NoFocus);
+    std::optional<bool> last;
+    for (const auto& one : needed) {
+        if (last != one.required) {
+            auto* section = new QTreeWidgetItem(tree, {neededBiosTitle(one.required)});
+            section->setFirstColumnSpanned(true);
+            auto font = tree->font();
+            font.setBold(true);
+            section->setFont(0, font);
+        }
+        last = one.required;
+        new QTreeWidgetItem(tree, {one.file, one.system, QString::number(one.games)});
+    }
+    tree->header()->setStretchLastSection(false);
+    tree->header()->setSectionResizeMode(0, QHeaderView::Stretch);
+    for (const int column : {1, 2}) tree->header()->setSectionResizeMode(column, QHeaderView::ResizeToContents);
+    auto* folder = new QPushButton(tl("Open the BIOS folder"));
+    folder->setAutoDefault(false);
+    connect(folder, &QPushButton::clicked, &dialog, [this] {
+        const auto place = QString::fromStdString(data.bios());
+        QDir().mkpath(place);
+        QDesktopServices::openUrl(QUrl::fromLocalFile(place));
+    });
+    auto* closing = new QPushButton(tl("Close"));
+    closing->setDefault(true);
+    connect(closing, &QPushButton::clicked, &dialog, &QDialog::accept);
+    auto* buttons = new QHBoxLayout;
+    buttons->addWidget(folder);
+    buttons->addStretch();
+    buttons->addWidget(closing);
+    auto* layout = new QVBoxLayout(&dialog);
+    layout->setContentsMargins(18, 18, 18, 14);
+    layout->setSpacing(12);
+    layout->addWidget(noteLabel(neededBiosPlace(needed)));
+    layout->addWidget(tree, 1);
+    layout->addLayout(buttons);
+    dialog.resize(620, std::min(480, screen()->availableSize().height() - 80));
+    dialog.exec();
+}
+
+void MainWindow::showSetup(bool again) {
+    setupAgain = again;
+    if (bigScreen->isOn()) return bigScreen->showSetup(again);
+    // Something is being asked: the next time.
+    if (setupDialog != nullptr || QApplication::activeModalWidget() != nullptr) return;
+    SetupDialog dialog(settings, library, this);
+    setupDialog = &dialog;
+    connect(&dialog, &SetupDialog::themeChanged, this, &MainWindow::updateTheme);
+    connect(&dialog, &SetupDialog::filterChanged, this, &MainWindow::updatePlay);
+    connect(&dialog, &SetupDialog::chooseGames, this, [this, &dialog] {
+        const auto folder = QFileDialog::getExistingDirectory(&dialog, text("setup_games_title"));
+        if (folder.isEmpty()) return;
+        addFolder(folder);
+        dialog.next();
+    });
+    connect(&dialog, &SetupDialog::importSaves, this, [this, &dialog](const QString& source) {
+        const auto from = source.isEmpty() ? QFileDialog::getExistingDirectory(&dialog, tl("Choose the other emulator's folder, or the one with its saves")) : source;
+        if (!from.isEmpty()) importSaves(from, [&dialog] { dialog.next(); });
+    });
+    connect(&dialog, &SetupDialog::showBios, this, [this] { if (setupBios) showNeededBios(*setupBios); });
+    findSetupBios();
+    dialog.exec();
+    setupDialog = nullptr;
+    if (!dialog.left()) settings.setSetupDone(true);
+}
+
+void MainWindow::findSetupBios() {
+    if (setupBios) {
+        if (setupDialog != nullptr) setupDialog->setBios(setupBios);
+        return;
+    }
+    if (setupDialog != nullptr) setupDialog->setBios({});
+    // It comes back when the games are known.
+    if (library.scanning() || findingBios) return;
+    findingBios = true;
+    checks.start([this, games = library.games()] {
+        auto needed = neededBios(games, data);
+        QMetaObject::invokeMethod(this, [this, needed = std::move(needed)] {
+            findingBios = false;
+            // More were found meanwhile.
+            if (library.scanning()) return;
+            setupBios = needed;
+            if (setupDialog != nullptr) setupDialog->setBios(setupBios);
+            else if (bigScreen->inSetup()) bigScreen->refresh();
+        }, Qt::QueuedConnection);
+    });
 }
 
 void MainWindow::linkDrive() {
@@ -1018,18 +1144,20 @@ void MainWindow::chooseSaves(bool zip) {
     if (!source.isEmpty()) importSaves(source);
 }
 
-void MainWindow::importSaves(const QString& source) {
+void MainWindow::importSaves(const QString& source, const std::function<void()>& then) {
     if (launches > 0) {
         // It would write its own over them when it closes.
         tell(tl("Close the game first."));
         return;
     }
     const auto question = QDir::toNativeSeparators(source) + "\n\n" + tl("What they replace is kept next to them, as \".backup1\".");
-    if (bigScreen->isOpen()) return bigScreen->ask(tl("Import the saves and states in this place?"), question, tl("Import"), [this, source] { doImportSaves(source); }, text("import_saves_confirm_warning"));
-    if (confirm(frontWindow(), tl("Import saves"), tl("Import the saves and states in this place?") + '\n' + question, tl("Import"), text("import_saves_confirm_warning"))) doImportSaves(source);
+    if (bigScreen->isOpen()) return bigScreen->ask(tl("Import the saves and states in this place?"), question, tl("Import"), [this, source, then] { doImportSaves(source, then); }, text("import_saves_confirm_warning"));
+    if (confirm(frontWindow(), tl("Import saves"), tl("Import the saves and states in this place?") + '\n' + question, tl("Import"), text("import_saves_confirm_warning"))) doImportSaves(source, then);
 }
 
-void MainWindow::doImportSaves(const QString& source) {
+void MainWindow::doImportSaves(const QString& source, const std::function<void()>& then) {
+    // They go by its games.
+    waitForScan();
     ImportResult result;
     const auto games = library.games();
     waitFor(tl("Importing saves..."), [&] {
@@ -1048,6 +1176,7 @@ void MainWindow::doImportSaves(const QString& source) {
     if (result.unknown > 0) lines << tl("%1 files are of no known system: put them in a folder named after it (\"gba\", \"psx\"...).").arg(result.unknown);
     if (result.skipped > 0) lines << tl("%1 files were skipped: older copies, or a format that can't be used.").arg(result.skipped);
     if (result.saves + result.states > 0) lines << tl("The saves they replaced are kept next to them, as \".backup1\".");
+    if (then) then();
     tell(lines.join("\n\n"), result.failed);
 }
 
@@ -1098,6 +1227,8 @@ void MainWindow::showSettings(SettingsPage page) {
     showActivity();
     connect(&dialog, &SettingsDialog::lookForGames, this, [this] { rescan(); });
     connect(&library, &Library::scanFinished, &dialog, &SettingsDialog::updateBios);
+    connect(&dialog, &SettingsDialog::checkBios, this, &MainWindow::checkBios);
+    connect(&dialog, &SettingsDialog::runSetup, this, [this] { QTimer::singleShot(0, this, [this] { showSetup(true); }); });
     connect(&dialog, &SettingsDialog::coversChanged, this, &MainWindow::updateCovers);
     connect(&dialog, &SettingsDialog::downloadAllCovers, this, &MainWindow::downloadArtwork);
     connect(&dialog, &SettingsDialog::chooseSaves, this, &MainWindow::chooseSaves);
@@ -1938,6 +2069,10 @@ void MainWindow::start() {
 void MainWindow::setBigScreen(bool on) {
     const bool wasForGame = std::exchange(untilGameEnds, false);
     if (on == bigScreen->isOn()) return;
+    // It goes on in the other one.
+    const bool inSetup = setupDialog != nullptr || bigScreen->inSetup();
+    if (setupDialog != nullptr) setupDialog->leave();
+    if (inSetup) QTimer::singleShot(0, this, [this] { showSetup(setupAgain); });
     if (on) {
         cursorAway = true;
         // Not as the app starts.

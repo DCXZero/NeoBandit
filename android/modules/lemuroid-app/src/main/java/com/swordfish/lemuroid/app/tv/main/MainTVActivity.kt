@@ -42,6 +42,7 @@ import com.swordfish.lemuroid.app.tv.shared.TVHelper
 import com.swordfish.lemuroid.app.tv.shared.TVUpdateDialogs
 import com.swordfish.lemuroid.common.coroutines.safeLaunch
 import com.swordfish.lemuroid.common.displayToast
+import com.swordfish.lemuroid.lib.bios.BiosCheck
 import com.swordfish.lemuroid.lib.bios.BiosManager
 import com.swordfish.lemuroid.lib.core.CoreUpdater
 import com.swordfish.lemuroid.lib.injection.PerActivity
@@ -113,6 +114,7 @@ class MainTVActivity :
                 pages =
                     TVPageSources(
                         biosManager,
+                        BiosCheck(applicationContext, biosManager, retrogradeDb.gameDao()),
                         inputDeviceManager,
                         CoreDownloads(applicationContext, retrogradeDb, coreUpdater),
                         settingsInteractor,

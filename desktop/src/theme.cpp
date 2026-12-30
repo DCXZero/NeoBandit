@@ -200,7 +200,8 @@ const char* const STYLE = R"(
     QWidget#library, QListView#games, QScrollArea, QScrollArea > QWidget > QWidget { background: transparent; }
     QFrame#section { background: transparent; border: 1px solid transparent; }
     QPushButton#tab { padding: 6px 16px; }
-    QPushButton#tab:checked { color: @highlightedText; }
+    QPushButton#tab:checked, QPushButton#primary { color: @highlightedText; }
+    QPushButton#primary { font-weight: 600; }
     QFrame#warning QLabel { color: @warning; }
     QFrame#caution QLabel { color: @caution; }
     QLabel#sizeText { background: transparent; border: 1px solid transparent; padding: 4px 8px; }
@@ -319,8 +320,9 @@ void paintBoxes(QWidget& widget) {
     };
     if (const auto* button = qobject_cast<QPushButton*>(&widget)) {
         const bool tab = name == "tab", pressed = button->isDown();
-        const QRgb fill = tab && button->isChecked() ? shown.highlight : pressed && !tab ? shown.base : hovered ? shown.hover : tab ? 0 : pane;
-        box(fill, focused || (pressed && name == "code") ? shown.accent : tab ? 0 : shown.line, 6);
+        const bool primary = name == "primary" && usable;
+        const QRgb fill = primary ? (pressed || hovered ? QColor::fromRgb(shown.highlight).lighter(112).rgb() : shown.highlight) : tab && button->isChecked() ? shown.highlight : pressed && !tab ? shown.base : hovered ? shown.hover : tab ? 0 : pane;
+        box(fill, primary && !focused ? shown.highlight : primary ? shown.text : focused || (pressed && name == "code") ? shown.accent : tab ? 0 : shown.line, 6);
     } else if (qobject_cast<QComboBox*>(&widget) != nullptr) {
         box(hovered ? shown.hover : pane, focused ? shown.accent : shown.line, 6);
     } else if (qobject_cast<QLineEdit*>(&widget) != nullptr) {
@@ -427,6 +429,8 @@ std::vector<AccentColor> accentColors() {
 }
 
 bool systemHasAccent() { return systemAccent() != Accent {}; }
+
+QColor systemAccentSample() { return QColor::fromRgb(systemAccent().base); }
 
 QString accentInUse(const QString& chosen) {
     if (presetOf(chosen) != nullptr) return chosen;

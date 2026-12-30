@@ -6,6 +6,7 @@
 
 #include <QFile>
 #include <QHash>
+#include <QRegularExpression>
 #include <QXmlStreamReader>
 
 #include "translate.h"
@@ -27,7 +28,9 @@ QString unescaped(QString text) {
             result += text[i];
         }
     }
-    return result;
+    // For QString::arg().
+    static const QRegularExpression NUMBERED("(%\\d)\\$[ds]");
+    return result.replace(NUMBERED, "\\1");
 }
 
 /** [language]: a folder of them; empty: the English ones. */

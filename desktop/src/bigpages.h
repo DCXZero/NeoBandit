@@ -110,6 +110,8 @@ public:
     /** The game at [path] opens once one is chosen. */
     void chooseSystem(const QString& path, const std::vector<const lemuroid::catalog::GameSystem*>& systems);
 
+    void showSetup(bool again);
+    bool inSetup() const { return setup.has_value(); }
     void toast(const QString& text);
     void tell(const QString& text);
     /** [warning]: under the text, in red. */
@@ -137,6 +139,8 @@ private:
         std::function<void()> back = {};
         /** It goes when the game ends. */
         bool ofGame = false;
+        /** Of wait(). */
+        bool waits = false;
     };
     bool menuOpen() const { return !stacks[size_t(Surface::Menu)].empty() || !stacks[size_t(Surface::Popup)].empty(); }
     std::vector<Level>& levels(Surface surface) { return stacks[size_t(surface)]; }
@@ -178,7 +182,7 @@ private:
     Page systemFiltersPage(Surface on);
     Page systemArtworksPage(Surface on);
     Page corePage(const lemuroid::catalog::GameSystem& system, Surface on);
-    Page biosPage();
+    Page biosPage(Surface on);
     Page statesSyncPage(Surface on);
     static void addText(Page& page, const QString& text);
     Page creditsPage();
@@ -194,6 +198,13 @@ private:
     void waitForButton(const QString& gamepad, Action action, const QString& name, bool another);
     void chooseButton(int code);
     void endListening();
+
+    /** First-launch setup: a page over everything (bigsetup.cpp). */
+    Page setupPage();
+    void goToSetup(int step);
+    void endSetup();
+    void checkBios(Surface on);
+    void showNeededBios(Surface on, const std::vector<NeededBios>& needed);
 
     /** Among the kinds of browse(): a folder can be chosen too. */
     static constexpr const char* FOLDERS = "/";
@@ -240,6 +251,12 @@ private:
     /** The UI is there; and it's more than the game's menu. */
     bool on = false, whole = false;
     std::array<std::vector<Level>, 3> stacks;
+    struct Setup {
+        int step;
+        /** From the settings, not the first time. */
+        bool again;
+    };
+    std::optional<Setup> setup;
     int category = 0;
     /** Asked to the drivers once. */
     QStringList cards;

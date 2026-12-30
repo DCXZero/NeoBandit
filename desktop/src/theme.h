@@ -32,6 +32,8 @@ struct AccentColor {
 std::vector<AccentColor> accentColors();
 /** The system has one, so "system" is a choice. */
 bool systemHasAccent();
+/** Of that one. */
+QColor systemAccentSample();
 /** The one that's used for the setting [chosen]: "system", or one of accentColors(). */
 QString accentInUse(const QString& chosen);
 

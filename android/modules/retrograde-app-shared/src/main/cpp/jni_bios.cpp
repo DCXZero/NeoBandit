@@ -84,6 +84,22 @@ JNIEXPORT jintArray JNICALL Java_com_swordfish_lemuroid_lib_bios_BiosManager_nat
     return jni::intsToJava(env, values);
 }
 
+/** Of games as { system, core, title, missing arcade BIOS } one after the other: { system, file, "1" if required, games }, the same way. */
+JNIEXPORT jobjectArray JNICALL Java_com_swordfish_lemuroid_lib_bios_BiosManager_nativeNeededFiles(
+    JNIEnv* env, jclass, jobjectArray games, jstring systemDirectory
+) {
+    return jni::guarded(env, static_cast<jobjectArray>(nullptr), [&]() -> jobjectArray {
+        const auto values = jni::stringsFromJava(env, games);
+        std::vector<bios::CheckedGame> checked;
+        for (size_t i = 0; i + 3 < values.size(); i += 4) checked.push_back({values[i], values[i + 1], values[i + 2], values[i + 3]});
+        std::vector<std::string> result;
+        for (const auto& needed : bios::neededFiles(checked, jni::fromJava(env, systemDirectory))) {
+            result.insert(result.end(), {needed.system, needed.file, needed.need == bios::Need::Required ? "1" : "0", std::to_string(needed.games)});
+        }
+        return jni::stringsToJava(env, result);
+    });
+}
+
 JNIEXPORT void JNICALL Java_com_swordfish_lemuroid_lib_bios_BiosManager_nativeDeleteBiosBefore(
     JNIEnv* env, jclass, jstring systemDirectory, jlong timestampMs
 ) {

@@ -3,6 +3,7 @@
 #pragma once
 
 #include <QString>
+#include <QStringList>
 
 #include <atomic>
 #include <functional>
@@ -25,6 +26,8 @@ struct CoversImport {
  */
 CoversImport importRetroArchCovers(const QString& source, const QString& covers, const std::atomic<bool>& cancelled, const std::function<void(int done, int all)>& progress = {});
 
+/** RetroArch's own on this computer, where it usually is, with something in one of these folders of it; empty: it isn't there. */
+QString retroArchFolder(const QStringList& with);
 /** Where RetroArch usually keeps them on this computer; empty: it isn't there. */
 QString retroArchThumbnails();
 

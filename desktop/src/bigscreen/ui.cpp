@@ -56,9 +56,18 @@ void Ui::PageView::open(int newDepth, Page newPage) {
     const bool earlierPage = newDepth > 0 && newDepth < depth && size_t(newDepth) <= earlier.size();
     // Until now there was only something to read.
     const bool stays = same && row() != nullptr;
-    const int start = stays ? focus : earlierPage ? earlier[size_t(newDepth) - 1] : newPage.start;
+    // A row that came or went above it doesn't move the focus to another one: in the setup's pages those are all at the top.
+    const int moved = stays && page.setup ? int(newPage.rows.size()) - int(page.rows.size()) : 0;
+    const int start = stays ? focus + moved : earlierPage ? earlier[size_t(newDepth) - 1] : newPage.start;
     if (depth > 0 && newDepth > 0 && newDepth != depth) entrance = {0, newDepth > depth ? 1.0f : -1.0f, 0};
     if (depth == 0 && newDepth > 0) opening = OPENING;
+    if (depth > 0 && newDepth == depth && page.setup && newPage.setup && page.setup->step != newPage.setup->step) {
+        auto old = std::make_shared<PageView>(*this);
+        old->before.reset();
+        before = std::move(old);
+        gone = 0;
+        entrance = {0, newPage.setup->step > page.setup->step ? 1.0f : -1.0f, 0};
+    }
     page = std::move(newPage);
     depth = newDepth;
     const int count = int(page.rows.size());

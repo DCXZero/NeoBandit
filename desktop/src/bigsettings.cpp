@@ -120,6 +120,7 @@ BigScreen::Page BigScreen::generalPage(Surface on) {
     page.rows.push_back(choice(on, tl("Full screen UI start screen"), {{0, tl("Home")}, {1, tl("All games")}, {2, tl("Favorites")}, {3, tl("Systems")}}, settings.bigScreenTab(),
                                [this](const QVariant& tab) { window.settings.setBigScreenTab(tab.toInt()); }));
     page.rows.push_back(toggle(on, tl("Open last game on launch"), settings.openLastGame(), [this](bool now) { window.settings.setOpenLastGame(now); }));
+    if (on == Surface::Settings) page.rows.push_back(action(text("settings_title_first_launch_setup"), [this] { window.showSetup(true); }));
 
     page.rows.push_back(heading(tl("Screenshots")));
     const auto setScreenshots = [this, on](const QString& folder) {
@@ -192,7 +193,7 @@ BigScreen::Page BigScreen::libraryPage(Surface on) {
     page.rows.push_back(action(tl("Rebuild the library"), [this] { window.rebuildLibrary(); }));
     page.rows.push_back(note(tl("Games in %1, and in folders inside these, are found too. Those in a folder named after their system (\"PSX\", \"Dreamcast\", \"FBNeo\"...) are always recognized.").arg(native(window.data.roms()))));
 
-    auto bios = link("BIOS", [this, on] { open(on, [this] { return biosPage(); }); });
+    auto bios = link("BIOS", [this, on] { open(on, [this, on] { return biosPage(on); }); });
     bios.detail = text("settings_description_display_bios_info").toStdString();
     page.rows.push_back(std::move(bios));
 
@@ -506,9 +507,11 @@ BigScreen::Page BigScreen::corePage(const catalog::GameSystem& system, Surface o
     return page;
 }
 
-BigScreen::Page BigScreen::biosPage() {
+BigScreen::Page BigScreen::biosPage(Surface on) {
     Page page {.title = "BIOS"};
     page.rows.push_back(note(tl("Put them in %1 or in any of your games folders, then press Refresh. Only some systems need them.").arg(native(window.data.bios()))));
+    page.rows.push_back(action(text("bios_check_title"), [this, on] { checkBios(on); }));
+    page.rows.back().detail = text("bios_needed_title").toStdString();
     page.rows.push_back(action(tl("Refresh"), [this] {
         window.rescan();
         toast(tl("Looking for games..."));

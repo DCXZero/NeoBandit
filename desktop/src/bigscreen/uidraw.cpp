@@ -1036,6 +1036,141 @@ void Ui::drawPopup(PageView& view, const std::function<void()>& close) {
     drawPage({box.x + 12, box.y + top, w - 24, rows}, view, true);
 }
 
+void Ui::drawSetup(PageView& view, bool active) {
+    hits.clear();
+    areas.clear();
+    drawBackground(look.window);
+    hit({0, 0, canvas.width(), canvas.height()}, nullptr, [] {});
+    // The old ones first, the same way.
+    constexpr float FAR = 48, SPEED = 9;
+    if (view.gone < 1 && view.before) {
+        view.gone = std::min(1.0f, view.gone + step * SPEED);
+        const int mark = canvas.mark();
+        drawSetupStep(*view.before, false);
+        canvas.moveSince(mark, -view.entrance.dx * FAR * view.gone, 0, 1 - view.gone);
+        moving = true;
+        return;
+    }
+    view.before.reset();
+    entering(view.entrance, [&] { drawSetupStep(view, active); });
+}
+
+/** Its places are the screen's. */
+void Ui::drawSetupStep(PageView& view, bool active) {
+    using Part = Row::Part;
+    const auto& rows = view.page.rows;
+    const float w = canvas.width(), bottom = canvas.height() - FOOTER;
+    constexpr float HIGH = 46, EDGE = 26, SWATCH = 40, SWATCHES = 10;
+    // The app's.
+    drawPicture("app", {MARGIN, 28, 52, 52});
+    canvas.text(MARGIN + 66, 54, "NeoBandit", {.size = 22, .color = look.text, .bold = true});
+
+    const auto countOf = [&](Part part) { return float(std::ranges::count(rows, part, &Row::part)); };
+    const float cards = countOf(Part::Card), swatches = countOf(Part::Color);
+    const bool drawn = std::ranges::any_of(rows, [](const Row& row) { return row.part == Part::Card && row.picture.empty(); });
+    const float cardWide = drawn ? 214 : 270, pictureHigh = drawn ? 108 : (270 - 20) * 432 / 672.0f, cardHigh = pictureHigh + (drawn ? 54 : 78);
+    const auto found = std::ranges::find(rows, Part::Notice, &Row::part);
+    const auto* notice = found == rows.end() ? nullptr : &*found;
+    const auto wideOf = [&](const Row& row) { return std::max(120.0f, canvas.widthOf(row.text, 17, true) + 2 * EDGE); };
+    constexpr float NOTICE = 680, NOTICE_EDGE = 20;
+    const float noticeText = notice != nullptr ? NOTICE - 3 * NOTICE_EDGE - wideOf(*notice) : 0;
+
+    const float texts = std::min(760.0f, w - 2 * MARGIN), titleHigh = canvas.heightOf(view.page.title, texts, 32, true), textHigh = canvas.heightOf(view.page.subtitle, texts, 17);
+    const float lines = std::ceil(std::max(0.0f, swatches - (std::fmod(swatches, SWATCHES) == 1 ? 1 : 0)) / SWATCHES);
+    const bool named = swatches > 0 && std::fmod(swatches, SWATCHES) == 1;
+    const float inside = cards > 0 ? cardHigh + (swatches > 0 ? 28 + (lines + (named ? 1.0f : 0.0f)) * (SWATCH + 10) : 0)
+                                   : notice != nullptr ? std::max(HIGH, 26 + canvas.heightOf(notice->detail, noticeText, 15)) + 2 * NOTICE_EDGE
+                                   : countOf(Part::Primary) + countOf(Part::Button) > 0 ? HIGH : 0;
+    const float all = titleHigh + 10 + textHigh + (inside > 0 ? 30 + inside : 0);
+    const float buttons = bottom - 22 - HIGH, head = 96;
+    float y = head + std::max(0.0f, (buttons - 12 - head - all) / 2);
+    y += canvas.paragraph((w - texts) / 2, y, texts, view.page.title, 32, look.text, true, true) + 10;
+    y += canvas.paragraph((w - texts) / 2, y, texts, view.page.subtitle, 17, look.muted, false, true) + 30;
+
+    float row = 0, middleWide = 0;
+    for (const auto& each : rows) if (each.part == Part::Primary || each.part == Part::Button) middleWide += wideOf(each) + 12;
+    float x = (w - middleWide + 12) / 2;
+    float card = 0;
+    view.places.clear();
+    for (const auto& each : rows) {
+        switch (each.part) {
+            case Part::Card:
+                view.places.push_back({(w - cards * (cardWide + GAP) + GAP) / 2 + card++ * (cardWide + GAP), y, cardWide, cardHigh});
+                break;
+            case Part::Color: {
+                const float top = y + cardHigh + 28, line = std::floor(row / SWATCHES);
+                const float wide = each.text.empty() ? SWATCH : SWATCH + 12 + canvas.widthOf(each.text, 16);
+                const float left = each.text.empty() ? (w - SWATCHES * (SWATCH + 10) + 10) / 2 + std::fmod(row, SWATCHES) * (SWATCH + 10) : (w - wide) / 2;
+                view.places.push_back({left, top + line * (SWATCH + 10), wide, SWATCH});
+                row++;
+                break;
+            }
+            case Part::Notice: view.places.push_back({(w + NOTICE) / 2 - NOTICE_EDGE - wideOf(each), y + (inside - HIGH) / 2, wideOf(each), HIGH}); break;
+            case Part::Previous: view.places.push_back({MARGIN, buttons, wideOf(each), HIGH}); break;
+            case Part::Skip: case Part::Next: view.places.push_back({w - MARGIN - wideOf(each), buttons, wideOf(each), HIGH}); break;
+            default:
+                view.places.push_back({x, y, wideOf(each), HIGH});
+                x = view.places.back().right() + 12;
+        }
+    }
+    if (notice != nullptr) {
+        const Box box {(w - NOTICE) / 2, y, NOTICE, inside};
+        canvas.fill(box, panelColor(), BIG_ROUND);
+        canvas.outline(box, soft(0.12f), BIG_ROUND, 1);
+        const float high = 26 + canvas.heightOf(notice->detail, noticeText, 15), top = box.y + (inside - high) / 2;
+        canvas.text(box.x + NOTICE_EDGE, top + 10, notice->value, {.size = 17, .color = look.text, .bold = true, .most = noticeText});
+        canvas.paragraph(box.x + NOTICE_EDGE, top + 26, noticeText, notice->detail, 15, look.muted);
+    }
+    for (int i = 0; i < int(rows.size()); i++) {
+        const auto& each = rows[size_t(i)];
+        const auto& box = view.places[size_t(i)];
+        const bool focus = active && i == view.focus;
+        if (each.part == Part::Card) drawSetupCard(box, each, focus);
+        else if (each.part == Part::Color) {
+            const float middle = box.y + SWATCH / 2;
+            canvas.circle(box.x + SWATCH / 2, middle, 15, each.colors.front());
+            if (each.marked) canvas.outline({box.x + 1, box.y + 1, SWATCH - 2, SWATCH - 2}, look.text, SWATCH / 2 - 1, 2);
+            if (!each.text.empty()) canvas.text(box.x + SWATCH + 8, middle, each.text, {.size = 16, .color = look.text});
+            if (focus) outline(box, SWATCH / 2, 1);
+        } else {
+            const bool primary = each.part == Part::Primary || each.part == Part::Next;
+            canvas.fill(box, primary ? look.base : soft(0.09f), ROUND);
+            canvas.text(box.x + box.w / 2, box.y + HIGH / 2, each.text, {.size = 17, .color = primary ? look.onBase : look.text, .bold = true, .side = Side::Center});
+            if (focus) outline(box, ROUND, 1);
+        }
+        if (active) hit(box, [&view, i] { view.focus = i; });
+    }
+
+    // How far it is.
+    constexpr float DOT = 9, BETWEEN = 8, LONG = 28;
+    const auto& setup = *view.page.setup;
+    float dot = (w - float(setup.steps - 1) * (DOT + BETWEEN) - LONG) / 2;
+    for (int i = 0; i < setup.steps; i++) {
+        const float wide = i == setup.step ? LONG : DOT;
+        canvas.fill({dot, buttons + (HIGH - DOT) / 2, wide, DOT}, i == setup.step ? look.base : soft(0.2f), DOT / 2);
+        dot += wide + BETWEEN;
+    }
+}
+
+/** Marked, it has a line around in the accent's color; the focus is the ring around it. */
+void Ui::drawSetupCard(const Box& box, const Row& row, bool focus) {
+    canvas.fill(box, panelColor(), BIG_ROUND);
+    canvas.outline(box, row.marked ? look.accent : soft(0.12f), BIG_ROUND, row.marked ? 2 : 1);
+    const float wide = box.w - 20, high = row.picture.empty() ? 108 : wide * 432 / 672;
+    const Box place {box.x + 10, box.y + 10, wide, high};
+    if (row.picture.empty()) {
+        canvas.fill(place, row.colors[0], SMALL_ROUND);
+        canvas.outline(place, soft(0.12f), SMALL_ROUND, 1);
+        canvas.fill({place.x + 14, place.y + 16, wide * 0.5f, 11}, row.colors[2], 4);
+        const float each = (wide - 28 - 16) / 3;
+        for (int i = 0; i < 3; i++) canvas.fill({place.x + 14 + float(i) * (each + 8), place.y + 42, each, 50}, row.colors[1], 4);
+    } else drawPicture(row.picture, place, WHITE, SMALL_ROUND);
+    const Canvas::Text how {.size = 17, .color = look.text, .bold = true, .side = Side::Center, .most = wide};
+    canvas.text(box.x + box.w / 2, place.bottom() + 20, row.text, how);
+    if (!row.detail.empty()) canvas.text(box.x + box.w / 2, place.bottom() + 45, row.detail, {.size = 14, .color = look.muted, .side = Side::Center, .most = wide});
+    if (focus) outline(box, BIG_ROUND, 1);
+}
+
 Color Ui::withTint(Color color) const {
     Color tinted = color & 0xff000000;
     for (const int shift : {0, 8, 16}) {
@@ -1212,7 +1347,7 @@ std::vector<std::pair<std::string, std::string>> Ui::hints() const {
         if (row != nullptr) all.push_back({"south", row->kind == Row::Kind::Switch && !row->check ? tls("Change") : tls("Choose")});
         if (row != nullptr && row->options) all.push_back({"west", view.page.optionsText});
         // Only to wait for a button: any would do.
-        if (&view != &popup || row != nullptr || buttons == "keyboard") all.push_back({"east", back});
+        if (view.page.setup ? view.page.setup->back : &view != &popup || row != nullptr || buttons == "keyboard") all.push_back({"east", back});
         return all;
     };
     if (view != nullptr) return pageHints(*view, view == &menu && menu.depth == 1 ? tls("Resume") : tls("Back"));
@@ -1241,7 +1376,7 @@ void Ui::drawFooter() {
     canvas.fill(bar, clear ? 0x90000000 : barColor());
     hit(bar, nullptr, [] {});
     const float middle = bar.y + FOOTER / 2;
-    const bool shaded = (popup.depth > 0 && !popup.page.busy) || picker.depth > 0 || asked;
+    const bool shaded = (popup.depth > 0 && !popup.page.busy && !popup.page.setup) || picker.depth > 0 || asked;
     const auto color = look.dark || clear || shaded ? WHITE : look.text;
     float x = bar.right() - (inGame && !clear ? menuMargin() : MARGIN);
     const auto all = hints();
@@ -1347,7 +1482,15 @@ void Ui::draw(libretrodroid::Graphics& graphics, unsigned width, unsigned height
     Entrance footer = menu.opening;
     if (!inGame) drawTab();
     else if (menu.depth > 0) entering(menu.opening, [this] { drawMenu(); });
-    if (popup.depth > 0) entering(popup.opening, [this] { drawPopup(popup, [this] { host.back(Surface::Popup); }); });
+    // What's asked in it goes over it.
+    if (popup.depth > 0 && popup.page.setup) setupBehind = popup;
+    else if (popup.depth < 2) setupBehind.reset();
+    if (setupBehind && !popup.page.setup) {
+        setupBehind->gone = setupBehind->entrance.part = 1;
+        drawSetup(*setupBehind, false);
+    }
+    if (popup.depth > 0 && popup.page.setup) entering(popup.opening, [this] { drawSetup(popup, picker.depth == 0 && !asked); });
+    else if (popup.depth > 0) entering(popup.opening, [this] { drawPopup(popup, [this] { host.back(Surface::Popup); }); });
     if (picker.depth > 0) entering(picker.opening, [this] { drawPopup(picker, [this] { picker = {}; }); });
     if (asked) entering(asked->opening, [this] { drawTextPopup(); });
     // With the menu that it's of.

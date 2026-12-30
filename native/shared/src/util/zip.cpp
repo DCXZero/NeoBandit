@@ -23,7 +23,7 @@ uint16_t u16(const uint8_t* p) { return uint16_t(p[0] | p[1] << 8); }
 uint32_t u32(const uint8_t* p) { return uint32_t(p[0]) | uint32_t(p[1]) << 8 | uint32_t(p[2]) << 16 | uint32_t(p[3]) << 24; }
 uint64_t u64(const uint8_t* p) { return u32(p) | uint64_t(u32(p + 4)) << 32; }
 
-bool readAt(std::ifstream& file, uint64_t offset, uint8_t* data, size_t size) {
+bool readAt(std::istream& file, uint64_t offset, uint8_t* data, size_t size) {
     file.clear();
     file.seekg(std::streamoff(offset));
     return bool(file.read(reinterpret_cast<char*>(data), std::streamsize(size)));
@@ -52,8 +52,12 @@ void readZip64(const uint8_t* extra, size_t length, Entry& entry) {
 } // namespace
 
 std::optional<std::vector<Entry>> list(const std::string& path) {
-    std::ifstream file(files::pathOf(path), std::ios::binary | std::ios::ate);
-    if (!file) return std::nullopt;
+    std::ifstream file(files::pathOf(path), std::ios::binary);
+    return file ? list(file) : std::nullopt;
+}
+
+std::optional<std::vector<Entry>> list(std::istream& file) {
+    file.seekg(0, std::ios::end);
     const auto end = int64_t(file.tellg());
     if (end < int64_t(END_SIZE)) return std::nullopt;
     const auto fileSize = uint64_t(end);

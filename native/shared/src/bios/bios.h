@@ -86,6 +86,30 @@ struct Listed {
 /** What to show: the files the cores need, one of each group. Those that are there come last. */
 std::vector<Listed> listed(const std::string& systemDirectory);
 
+struct CheckedGame {
+    /** Its system's database name, and the core it plays with. */
+    std::string system, coreId;
+    std::string title;
+    /** The arcade BIOS it needs and that isn't in any of the places where its core looks: "neogeo.zip". */
+    std::string missingArcadeBios = {};
+};
+
+struct NeededFile {
+    std::string system;
+    /** As people know it: "scph5501.bin". */
+    std::string file;
+    /** Required or Recommended. */
+    Need need;
+    /** How many of the games it's for. */
+    int games;
+};
+
+/**
+ * The BIOS files that [games] need and that aren't there. The required ones come first, then those of the systems in
+ * the catalog's order. One of a group stands for all of it.
+ */
+std::vector<NeededFile> neededFiles(const std::vector<CheckedGame>& games, const std::string& systemDirectory);
+
 /** Deletes known BIOS files last seen before [timestampMs] (a scan touches the ones it finds). */
 void deleteBiosBefore(const std::string& systemDirectory, int64_t timestampMs);
 

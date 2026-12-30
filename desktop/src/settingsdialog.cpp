@@ -357,6 +357,13 @@ QWidget* SettingsDialog::generalPage() {
                                      [this](const QVariant& kind) { settings.setStartScreen(kind.toInt()); }));
     start->row(tl("Full screen UI start screen"), choice({{0, tl("Home")}, {1, tl("All games")}, {2, tl("Favorites")}, {3, tl("Systems")}}, settings.bigScreenTab(), [this](const QVariant& tab) { settings.setBigScreenTab(tab.toInt()); }));
     start->add(check(tl("Open last game on launch"), settings.openLastGame(), [this](bool on) { settings.setOpenLastGame(on); }));
+    auto* setup = plainButton(text("settings_title_first_launch_setup"));
+    connect(setup, &QPushButton::clicked, this, [this] {
+        // It changes what this window shows.
+        close();
+        emit runSetup();
+    });
+    start->buttons({setup});
     auto* screenshots = new QLineEdit(QDir::toNativeSeparators(settings.screenshots()));
     screenshots->setReadOnly(true);
     auto* open = new QPushButton(tl("Open"));
@@ -658,6 +665,7 @@ QWidget* SettingsDialog::videoPage() {
 
 QWidget* SettingsDialog::bySystemPage() {
     std::vector<ChoiceBox*> filters, kinds;
+    QStringList systems;
     const auto box = [&](std::vector<ChoiceBox*>& all, const std::vector<std::pair<QString, QString>>& choices, const QString& now, QGridLayout* grid, int line, const std::function<void(const QString&)>& change) {
         auto* widget = new ChoiceBox(grid->parentWidget());
         widget->addItem(tl("Default"), QString());
@@ -702,6 +710,7 @@ QWidget* SettingsDialog::bySystemPage() {
                 settings.setSystemFilter(dbName, id);
                 emit playChanged();
             });
+            systems << dbName;
             box(kinds, artwork, settings.systemArtwork(dbName), grid, line, [this, dbName](const QString& id) {
                 settings.setSystemArtwork(dbName, id);
                 emit coversChanged();
@@ -717,10 +726,10 @@ QWidget* SettingsDialog::bySystemPage() {
         emit playChanged();
     });
     auto* resetArtwork = plainButton(tl("Reset all artwork types..."));
-    connect(resetArtwork, &QPushButton::clicked, this, [this, kinds] {
+    connect(resetArtwork, &QPushButton::clicked, this, [this, kinds, systems] {
         if (!confirm(this, tl("Reset all artwork types"), tl("Set the artwork type of every system back to Default?"), tl("Reset"))) return;
         settings.clearSystemArtworks();
-        for (auto* each : kinds) each->setCurrentIndex(0);
+        for (size_t i = 0; i < kinds.size(); i++) kinds[i]->setCurrentIndex(std::max(0, kinds[i]->findData(settings.systemArtwork(systems[i]))));
         emit coversChanged();
     });
     auto* buttons = new QHBoxLayout;
@@ -935,7 +944,9 @@ QWidget* SettingsDialog::biosPage() {
         biosRefresh->setEnabled(false);
         emit lookForGames();
     });
-    card->buttons({open, biosRefresh});
+    auto* check = new QPushButton(text("bios_check_title"));
+    connect(check, &QPushButton::clicked, this, &SettingsDialog::checkBios);
+    card->buttons({check, open, biosRefresh});
     updateBios();
     return scrolling(page);
 }

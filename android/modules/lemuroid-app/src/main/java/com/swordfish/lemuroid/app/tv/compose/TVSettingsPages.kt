@@ -45,12 +45,14 @@ import com.swordfish.lemuroid.app.mobile.feature.settings.videofilter.VideoFilte
 import com.swordfish.lemuroid.app.shared.input.InputDeviceManager
 import com.swordfish.lemuroid.app.shared.settings.SettingsInteractor
 import com.swordfish.lemuroid.app.utils.android.settings.LocalTVSettingsPage
+import com.swordfish.lemuroid.lib.bios.BiosCheck
 import com.swordfish.lemuroid.lib.bios.BiosManager
 import kotlinx.coroutines.delay
 
 /** What the bigger settings pages need. */
 class TVPageSources(
     val biosManager: BiosManager,
+    val biosCheck: BiosCheck,
     val inputDeviceManager: InputDeviceManager,
     val coreDownloads: CoreDownloads,
     val settingsInteractor: SettingsInteractor,
@@ -172,7 +174,12 @@ internal fun SettingsPage(
             }
 
             MainRoute.SETTINGS_BIOS -> {
-                BiosScreen(viewModel = viewModel(factory = BiosSettingsViewModel.Factory(sources.biosManager)))
+                BiosScreen(
+                    viewModel =
+                        viewModel(
+                            factory = BiosSettingsViewModel.Factory(sources.biosManager, sources.biosCheck),
+                        ),
+                )
             }
 
             MainRoute.SETTINGS_ARTWORK -> {

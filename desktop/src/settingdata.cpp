@@ -2,16 +2,21 @@
 // NeoBandit.
 #include "settingdata.h"
 
+#include <QDir>
 #include <QFile>
+#include <QFileInfo>
 
 #include <algorithm>
+#include <map>
 
 #include "bios/bios.h"
 #include "controllertypes.h"
 #include "coreoptions/coreoptions.h"
 #include "input/controllers.h"
+#include "library/arcade.h"
 #include "screenslayout.h"
 #include "texts.h"
+#include "util/files.h"
 
 namespace catalog = lemuroid::catalog;
 namespace coreoptions = lemuroid::coreoptions;
@@ -111,7 +116,7 @@ std::vector<ControllerSetting> controllerSettings(const catalog::GameSystem& sys
     std::vector<ControllerSetting> result;
     for (const auto& port : system.cores.front().controllers) {
         if (port.configs.size() < 2) continue;
-        ControllerSetting setting {QString::fromStdString(ControllerTypes::keyOf(system, port.port)), text("core_settings_controller").replace("%1$s", QString::number(port.port + 1)), {}};
+        ControllerSetting setting {QString::fromStdString(ControllerTypes::keyOf(system, port.port)), text("core_settings_controller").arg(QString::number(port.port + 1)), {}};
         if (lemuroid::input::supportsAutomatic(port.configs)) setting.kinds.emplace_back(lemuroid::input::AUTOMATIC, text("controller_automatic"));
         for (const auto& kind : port.configs) setting.kinds.emplace_back(QString::fromStdString(kind.name), text(kind.displayName));
         result.push_back(std::move(setting));
@@ -180,6 +185,49 @@ std::vector<BiosFile> biosFiles(const DataFolder& data) {
         files.push_back({QString::fromStdString(bios.displayName()), system != nullptr ? systemName(*system) : QString(), QString::fromStdString(bios.description), state});
     }
     return files;
+}
+
+QString NeededBios::about() const { return system + " · " + (games == 1 ? tl("1 game") : tl("%1 games").arg(games)); }
+
+std::vector<NeededBios> neededBios(const std::vector<Game>& games, const DataFolder& data) {
+    namespace arcade = lemuroid::arcade;
+    std::vector<lemuroid::bios::CheckedGame> checked;
+    // In the BIOS folder or next to games, the same file is for many of them.
+    std::map<std::string, bool> known;
+    const auto has = [&](const std::string& zip, const arcade::BiosSet& bios) {
+        const auto [place, isNew] = known.emplace(zip, false);
+        if (isNew) place->second = arcade::has(zip, bios);
+        return place->second;
+    };
+    std::map<const arcade::BiosSet*, bool> inFolder;
+    for (const auto& game : games) {
+        lemuroid::bios::CheckedGame one {game.system->dbName, game.system->cores.front().coreId, game.title.toStdString()};
+        const auto romset = arcade::find(one.system, game.fileName.toStdString());
+        if (romset && romset->bios != nullptr) {
+            const auto& bios = *romset->bios;
+            const auto [place, isNew] = inFolder.emplace(&bios, false);
+            if (isNew) place->second = arcade::inSystemFolder(one.system, data.bios(), bios);
+            const auto folder = QFileInfo(game.path).path().toStdString();
+            const auto isThere = [&](const std::string& zip) { return has(lemuroid::files::join(folder, zip), bios); };
+            if (!place->second && !std::ranges::any_of(romset->zips, isThere)) one.missingArcadeBios = bios.name + ".zip";
+        }
+        checked.push_back(std::move(one));
+    }
+    std::vector<NeededBios> result;
+    for (const auto& [system, file, need, count] : lemuroid::bios::neededFiles(checked, data.bios())) {
+        result.push_back({QString::fromStdString(file), systemName(*catalog::findSystemByDbName(system)), need == lemuroid::bios::Need::Required, count, system == "mame2003plus"});
+    }
+    return result;
+}
+
+QString neededBiosTitle(bool required) { return text(required ? "settings_bios_required" : "settings_bios_recommended"); }
+
+QString neededBiosPlace(const std::vector<NeededBios>& needed) {
+    QStringList places;
+    const auto isBeside = [](const NeededBios& one) { return one.besideGames; };
+    if (!std::ranges::all_of(needed, isBeside)) places << text("bios_check_place");
+    if (std::ranges::any_of(needed, isBeside)) places << text("bios_check_mame");
+    return places.join(' ');
 }
 
 } // namespace app

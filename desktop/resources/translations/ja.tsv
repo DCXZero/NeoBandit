@@ -75,7 +75,6 @@ Remove this folder?	このフォルダを外しますか？
 Removing a folder here doesn't delete any file, and favorites and play time are kept.	ここからフォルダを外してもファイルは削除されず、お気に入りとプレイ時間も残ります。
 Remove	外す
 Add a folder	フォルダを追加
-Choose your games folder	ゲームフォルダを選択
 Rebuild the library	ライブラリを再構築
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	%1 とその中のフォルダにあるゲームも見つかります。機種名のフォルダ（「PSX」「Dreamcast」「FBNeo」など）にあるものは必ず認識されます。
 Download it as games are shown	ゲームの表示に合わせてダウンロード
@@ -204,7 +203,6 @@ Turbo off: %1	連射オフ: %1
 %1 connected	%1 を接続しました
 %1 disconnected	%1 の接続が切れました
 Insert coin	コインを入れる
-Microphone	マイク
 Close the console	本体を閉じる
 Button	ボタン
 Buttons	ボタン
@@ -299,7 +297,6 @@ ZIP files	ZIP ファイル
 RetroArch artwork	RetroArch のアートワーク
 Open the NeoBandit folder	NeoBandit フォルダを開く
 State %1	状態 %1
-Next	次へ
 Bigger covers	カバーを大きく
 Smaller covers	カバーを小さく
 Toolbar	ツールバー

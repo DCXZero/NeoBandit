@@ -1,6 +1,11 @@
 package com.swordfish.lemuroid.lib.storage
 
+import android.content.Context
+import android.net.Uri
 import android.os.ParcelFileDescriptor
+import com.swordfish.lemuroid.lib.library.SystemID
+import com.swordfish.lemuroid.lib.library.db.entity.Game
+import com.swordfish.lemuroid.lib.nativelib.NativeArcade
 
 /**
  * The files of a game, opened for the emulator. NeoBandit hands every game to LibretroDroid as open
@@ -27,5 +32,22 @@ sealed class RomFiles {
     companion object {
         /** Folder the virtual paths appear in; names inside it are the files' real names. */
         const val VIRTUAL_FILE_PATH = "/virtual/file/path"
+
+        /**
+         * Of a MAME 2003-Plus game, those next to it with the rest of its files: its parent's (split sets) and the
+         * BIOS's. FBNeo opens them itself, and the other systems have none.
+         */
+        fun otherArcadeZips(
+            context: Context,
+            game: Game,
+        ): List<Virtual.Entry> {
+            if (game.systemId != SystemID.MAME2003PLUS.dbname) return emptyList()
+            val romset = NativeArcade.find(game.systemId, game.fileName) ?: return emptyList()
+            return romset.zips.drop(1).mapNotNull { zip ->
+                SiblingFiles.open(context, Uri.parse(game.fileUri), zip)?.let {
+                    Virtual.Entry("$VIRTUAL_FILE_PATH/$zip", it)
+                }
+            }
+        }
     }
 }

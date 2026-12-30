@@ -8,6 +8,9 @@
         <file>fonts/Inter-SemiBold.otf</file>
         <file>gamecontrollerdb.txt</file>
         <file>loading.png</file>
+        <file>setup/auto.png</file>
+        <file>setup/hd.png</file>
+        <file>setup/sharp.png</file>
         <file>touch/alt_down.png</file>
         <file>touch/alt_left.png</file>
         <file>touch/alt_right.png</file>
@@ -308,7 +311,6 @@
         <file alias="COPYING">../../COPYING</file>
         <file alias="core_options_snapshot.json">../../android/modules/lemuroid-app/src/main/assets/core_options_snapshot.json</file>
         <file alias="cheats-index.txt">../../android/modules/lemuroid-app/src/main/assets/cheats-index.txt</file>
-        <file alias="fbneo-romsets.tsv">../../android/modules/lemuroid-app/src/main/assets/fbneo-romsets.tsv</file>
     </qresource>
     <qresource prefix="/remaps">
         <file alias="FinalBurn Neo/ms21v2.rmp">../../android/modules/lemuroid-app/src/main/assets/remaps/FinalBurn Neo/ms21v2.rmp</file>

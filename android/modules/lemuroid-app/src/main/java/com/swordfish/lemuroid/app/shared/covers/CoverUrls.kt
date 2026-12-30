@@ -102,12 +102,19 @@ object CoverUrls {
         system: GameSystem,
     ): ArtworkType {
         val preferences = SharedPreferencesHelper.getSharedPreferences(context)
-        val systemValue = preferences.getString(systemArtworkKey(context, system), ArtworkType.PREF_VALUE_DEFAULT)
+        val systemValue = preferences.getString(systemArtworkKey(context, system), defaultSystemArtwork(system))
         val globalValue = preferences.getString(context.getString(R.string.pref_key_artwork_type), null)
         return ArtworkType.fromPrefValue(systemValue)
             ?: ArtworkType.fromPrefValue(globalValue)
             ?: ArtworkType.DEFAULT
     }
+
+    /** NeoBandit: arcade games' are often flyers: a picture of the game says more. The others have the general one. */
+    fun defaultSystemArtwork(system: GameSystem): String =
+        when (system.id) {
+            SystemID.FBNEO, SystemID.MAME2003PLUS -> ArtworkType.SCREENSHOT.prefValue
+            else -> ArtworkType.PREF_VALUE_DEFAULT
+        }
 
     fun systemArtworkKey(
         context: Context,

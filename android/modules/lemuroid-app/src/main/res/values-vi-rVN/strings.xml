@@ -68,11 +68,7 @@
     <string name="game_context_menu_resume">Chơi</string>
     <string name="game_context_menu_restart">Bắt đầu lại từ đầu</string>
     <string name="game_context_menu_create_shortcut">Thêm vào màn hình chính</string>
-    <string name="home_notification_title">Bật thông báo</string>
     <string name="home_notification_message">NeoBandit sử dụng thông báo để cho bạn biết khi có trò chơi hoặc hoạt động chạy trong nền.</string>
-    <string name="home_notification_action">Bật</string>
-    <string name="home_empty_title">Chọn thư mục chứa ROM</string>
-    <string name="home_empty_message">NeoBandit cần quét một thư mục chứa các tệp ROM.\nViệc này có thể sẽ mất tối đa một vài phút.</string>
     <string name="game_menu_save">Lưu trạng thái</string>
     <string name="game_menu_load">Tải trạng thái</string>
     <string name="game_menu_restart">Bắt đầu lại</string>
@@ -206,9 +202,6 @@
     <string name="import_covers_result">Đã nhập %1$d ảnh bìa từ RetroArch.</string>
     <string name="import_covers_failed">Không tìm thấy thư mục thumbnails của RetroArch, hoặc thư mục NeoBandit chưa được thiết lập.</string>
     <string name="first_launch_setup_title">Chào mừng đến với NeoBandit</string>
-    <string name="first_launch_setup_message">Thiết lập vài thứ trước khi bắt đầu. Bạn có thể mở lại phần này trong Cài đặt > Cài đặt nâng cao.</string>
-    <string name="first_launch_setup_step_done">Xong</string>
-    <string name="first_launch_setup_not_now">Để sau</string>
     <string name="shader_filter_names_hd">Chế độ HD</string>
     <string name="hd_mode_title">Chế độ HD</string>
     <string name="tv_setup_title">NeoBandit trên TV này</string>
@@ -222,10 +215,7 @@
     <string name="settings_description_core_settings">Cài đặt của từng lõi giả lập, dùng chung cho các hệ máy sử dụng lõi đó</string>
     <string name="core_settings_play_first">Hãy chạy một trò chơi bằng lõi này một lần để thấy cài đặt của nó tại đây.</string>
     <string name="settings_title_first_launch_setup">Chạy lại thiết lập lần đầu</string>
-    <string name="settings_description_first_launch_setup">Tiết kiệm dữ liệu, thư mục, quyền và nhập</string>
-    <string name="home_import_saves_title">Nhập dữ liệu lưu</string>
-    <string name="home_import_saves_message">Nhập dữ liệu lưu từ trình giả lập hoặc thư mục khác.</string>
-    <string name="home_import_saves_action">Nhập dữ liệu lưu</string>
+    <string name="settings_description_first_launch_setup">Giao diện, thư mục, bộ lọc video, bản lưu và quyền</string>
     <string name="settings_title_import_saves">Nhập dữ liệu lưu</string>
     <string name="settings_description_import_saves">Từ RetroArch hoặc trình giả lập khác</string>
     <string name="import_saves_result">Đã nhập %1$d dữ liệu lưu và %2$d trạng thái. Bỏ qua %3$d (đã mới nhất hoặc không đọc được).</string>
@@ -285,8 +275,6 @@
     <!-- NeoBandit -->
     <string name="settings_title_immersive_mode">Chế độ đắm chìm</string>
     <string name="settings_description_immersive_mode">Tô màu nền trò chơi theo màu trên màn hình</string>
-    <string name="home_microphone_title">Bật micrô</string>
-    <string name="home_microphone_action">Bật</string>
     <string name="game_menu_tilt_sensor">Cảm biến nghiêng</string>
     <string name="game_menu_center_tilt">Căn giữa độ nghiêng</string>
     <string name="game_menu_center_tilt_description">Cầm thiết bị như khi chơi rồi chạm. Trò chơi tiếp tục với vị trí đó làm tâm.</string>
@@ -328,9 +316,6 @@
     <string name="core_downloading">Đang tải lõi %1$s…</string>
     <string name="core_download_failed">Không thể tải lõi. Hãy kiểm tra kết nối và thử lại.</string>
     <string name="shader_filter_names_scale2x">Điểm ảnh mịn hơn (Scale2x)</string>
-    <string name="setup_data_saver_message">NeoBandit tải ảnh bìa trò chơi và lõi giả lập khi cần đến. Khi bật tiết kiệm dữ liệu, ứng dụng chỉ tải qua Wi-Fi để không dùng dữ liệu di động. Bạn có thể thay đổi sau trong Cài đặt.</string>
-    <string name="data_saver_turn_on">Bật</string>
-    <string name="data_saver_turn_off">Tắt</string>
     <string name="settings_title_video_filter_per_system">Bộ lọc video theo hệ máy</string>
     <string name="downloads_section_included">Có sẵn trong ứng dụng</string>
     <string name="downloads_section_downloaded">Đã tải</string>
@@ -543,4 +528,32 @@
     <string name="settings_category_graphics">Đồ họa</string>
     <string name="settings_title_graphics_api">API đồ họa</string>
     <string name="graphics_api_automatic">Tự động</string>
+    <string name="setup_theme_title">Chọn giao diện</string>
+    <string name="setup_theme_message">Bạn có thể đổi bất cứ lúc nào trong Cài đặt.</string>
+    <string name="setup_games_message">Chọn thư mục chứa ROM của bạn, hoặc đặt chúng vào thư mục NeoBandit.</string>
+    <string name="setup_filter_title">Chọn bộ lọc video</string>
+    <string name="setup_filter_message">Bạn có thể đổi bất cứ lúc nào, kể cả khi đang chơi.</string>
+    <string name="setup_filter_hd">Viền mượt</string>
+    <string name="setup_filter_sharp">Điểm ảnh sắc nét</string>
+    <string name="setup_filter_auto">Như màn hình gốc</string>
+    <string name="setup_saves_title">Nhập bản lưu của bạn</string>
+    <string name="setup_saves_message">Chơi tiếp từ chỗ đã dừng trong RetroArch hoặc trình giả lập khác.</string>
+    <string name="setup_saves_retroarch">Nhập từ RetroArch</string>
+    <string name="setup_permissions_title">Quyền của Android</string>
+    <string name="setup_notifications">Thông báo</string>
+    <string name="setup_ready_title">Sẵn sàng chơi</string>
+    <string name="setup_ready_none">Chưa tìm thấy trò chơi nào. Bạn có thể thêm bất cứ lúc nào.</string>
+    <string name="setup_ready_games">%1$d trò chơi trên %2$d hệ máy.</string>
+    <string name="done">Xong</string>
+    <string name="setup_start">Bắt đầu</string>
+    <string name="bios_needed_title">Một số trò chơi cần tệp BIOS</string>
+    <string name="bios_needed_message">Chúng không khởi động được nếu thiếu: %1$s.</string>
+    <string name="bios_needed_which">Xem tệp nào</string>
+    <string name="bios_check_title">Kiểm tra tệp BIOS cho trò chơi của bạn</string>
+    <string name="bios_check_fine">Trò chơi của bạn đã có đủ tệp BIOS cần thiết.</string>
+    <string name="bios_check_place">Đặt chúng vào bất kỳ thư mục trò chơi nào của bạn rồi quét lại trò chơi.</string>
+    <string name="bios_check_mame">Tệp cho MAME 2003-Plus phải nằm cùng thư mục với trò chơi của nó.</string>
+    <string name="setup_games_title">Chọn thư mục trò chơi của bạn</string>
+    <string name="setup_microphone">Micrô</string>
+    <string name="setup_next">Tiếp theo</string>
 </resources>

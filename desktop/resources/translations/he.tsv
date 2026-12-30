@@ -75,7 +75,6 @@ Remove this folder?	להסיר את התיקייה הזו?
 Removing a folder here doesn't delete any file, and favorites and play time are kept.	הסרת תיקייה מכאן לא מוחקת אף קובץ, והמועדפים וזמן המשחק נשמרים.
 Remove	הסרה
 Add a folder	הוספת תיקייה
-Choose your games folder	בחרו את תיקיית המשחקים שלכם
 Rebuild the library	בניית הספרייה מחדש
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	גם משחקים ב-%1 ובתיקיות שבתוכה נמצאים. משחקים בתיקייה בשם המערכת שלהם ("PSX", "Dreamcast", "FBNeo"...) מזוהים תמיד.
 Download it as games are shown	הורדה כשמשחקים מוצגים
@@ -204,7 +203,6 @@ Turbo off: %1	טורבו כבוי: %1
 %1 connected	%1 התחבר
 %1 disconnected	%1 התנתק
 Insert coin	הכנסת מטבע
-Microphone	מיקרופון
 Close the console	סגירת מכסה הקונסולה
 Button	כפתור
 Buttons	כפתורים
@@ -299,7 +297,6 @@ ZIP files	קובצי ZIP
 RetroArch artwork	התמונות של RetroArch
 Open the NeoBandit folder	פתיחת תיקיית NeoBandit
 State %1	מצב %1
-Next	הבא
 Bigger covers	עטיפות גדולות יותר
 Smaller covers	עטיפות קטנות יותר
 Toolbar	סרגל כלים

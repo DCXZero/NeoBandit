@@ -75,7 +75,6 @@ Remove this folder?	Eltávolítod ezt a mappát?
 Removing a folder here doesn't delete any file, and favorites and play time are kept.	Egy mappa eltávolítása innen nem töröl fájlt, a kedvencek és a játékidő is megmaradnak.
 Remove	Eltávolítás
 Add a folder	Mappa hozzáadása
-Choose your games folder	Válaszd ki a játékmappádat
 Rebuild the library	A könyvtár újraépítése
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	A(z) %1 mappában és a benne lévő mappákban lévő játékokat is megtalálja. A rendszerük nevét viselő mappában lévőket („PSX”, „Dreamcast”, „FBNeo”...) mindig felismeri.
 Download it as games are shown	Letöltés a játékok megjelenésekor
@@ -204,7 +203,6 @@ Turbo off: %1	Turbó ki: %1
 %1 connected	%1 csatlakoztatva
 %1 disconnected	%1 leválasztva
 Insert coin	Érme bedobása
-Microphone	Mikrofon
 Close the console	A konzol összecsukása
 Button	Gomb
 Buttons	Gombok
@@ -299,7 +297,6 @@ ZIP files	ZIP-fájlok
 RetroArch artwork	RetroArch-képek
 Open the NeoBandit folder	A NeoBandit mappa megnyitása
 State %1	%1. állapot
-Next	Következő
 Bigger covers	Nagyobb borítók
 Smaller covers	Kisebb borítók
 Toolbar	Eszköztár

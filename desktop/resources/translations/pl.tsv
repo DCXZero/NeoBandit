@@ -75,7 +75,6 @@ Remove this folder?	Usunąć ten folder?
 Removing a folder here doesn't delete any file, and favorites and play time are kept.	Usunięcie folderu z tej listy nie usuwa żadnych plików, a ulubione i czas gry zostają zachowane.
 Remove	Usuń z listy
 Add a folder	Dodaj folder
-Choose your games folder	Wybierz folder z grami
 Rebuild the library	Zbuduj bibliotekę od nowa
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	Gry w %1 i w folderach wewnątrz też są znajdowane. Te w folderze o nazwie swojego systemu („PSX”, „Dreamcast”, „FBNeo”...) są zawsze rozpoznawane.
 Download it as games are shown	Pobieraj, gdy gry są wyświetlane
@@ -204,7 +203,6 @@ Turbo off: %1	Turbo wyłączone: %1
 %1 connected	Podłączono: %1
 %1 disconnected	Odłączono: %1
 Insert coin	Wrzuć monetę
-Microphone	Mikrofon
 Close the console	Zamknij konsolę
 Button	Przycisk
 Buttons	Przyciski
@@ -299,7 +297,6 @@ ZIP files	Pliki ZIP
 RetroArch artwork	Obrazy z RetroArch
 Open the NeoBandit folder	Otwórz folder NeoBandit
 State %1	Stan %1
-Next	Dalej
 Bigger covers	Większe okładki
 Smaller covers	Mniejsze okładki
 Toolbar	Pasek narzędzi

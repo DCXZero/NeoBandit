@@ -103,6 +103,8 @@ qt_add_executable(neobandit WIN32
         src/session.cpp
         src/settingdata.cpp
         src/settingsdialog.cpp
+        src/setup.cpp
+        src/bigsetup.cpp
         src/card.cpp
         src/menubuttons.cpp
         src/messages.cpp

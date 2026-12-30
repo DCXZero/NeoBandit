@@ -18,6 +18,7 @@
 #include <algorithm>
 #include <memory>
 
+#include "library/arcade.h"
 #include "platform_sdl.h"
 #include "translate.h"
 #include "util/files.h"
@@ -141,18 +142,6 @@ constexpr qint64 DAY = 24 * 60 * 60;
 
 enum class Answer { Found, None, Failed };
 
-/** The set [romset] is a version of, or empty. */
-std::string parentOf(const std::string& romset) {
-    QFile file(":/data/fbneo-romsets.tsv");
-    if (!file.open(QIODevice::ReadOnly)) return {};
-    const auto start = QByteArray::fromStdString(romset) + '\t';
-    while (!file.atEnd()) {
-        const auto line = file.readLine();
-        if (line.startsWith(start)) return line.split('\t').value(1).trimmed().toStdString();
-    }
-    return {};
-}
-
 class FbneoDownload {
 public:
     explicit FbneoDownload(std::string folder) : folder(std::move(folder)) { clock.start(); }
@@ -213,7 +202,8 @@ bool getFbneoCheats(const std::string& fileName, const DataFolder& data) {
     }
     auto answer = download.get(romset);
     // The core uses the parent's for a version with none.
-    if (const auto parent = parentOf(romset); answer == Answer::None && cheats::fbneo::isValidName(parent) && !download.has(parent)) {
+    const auto game = lemuroid::arcade::find("fbneo", romset);
+    if (const auto parent = game ? game->parent : std::string(); answer == Answer::None && cheats::fbneo::isValidName(parent) && !download.has(parent)) {
         answer = download.get(parent);
         if (answer == Answer::Found) logLine("FBNeo's cheats downloaded: " + parent);
         if (answer == Answer::Found) answer = Answer::None;

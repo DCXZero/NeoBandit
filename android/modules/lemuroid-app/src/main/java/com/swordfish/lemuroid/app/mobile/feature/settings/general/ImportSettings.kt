@@ -43,12 +43,14 @@ import kotlinx.coroutines.launch
  *  - RetroArch: its folder (confirmed once in the folder picker, then remembered)
  *  - Folder: any folder with saves, e.g. another emulator's saves folder or a copy of Lemuroid's files
  *  - ZIP file: a ZIP of saves, e.g. Pizza Boy's "export saves"
+ * [only]: the source, when it's already chosen.
  */
 @Composable
 fun ImportSavesDialog(
     show: Boolean,
     onDismiss: () -> Unit,
     onImportStarted: () -> Unit = { },
+    only: ImportSource? = null,
 ) {
     val context = LocalContext.current
     val runImport = { source: Uri ->
@@ -87,18 +89,24 @@ fun ImportSavesDialog(
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 WarningBox(text = stringResource(R.string.import_saves_confirm_warning))
-                Text(
-                    modifier = Modifier.padding(top = 8.dp, bottom = 4.dp),
-                    text = stringResource(R.string.import_saves_confirm_message),
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-                ImportSourceButton(
-                    titleId = R.string.import_source_retroarch,
-                    descriptionId = R.string.import_source_retroarch_description.takeIf { retroArchNeedsPicker },
-                ) { choose { retroArch() } }
-                ImportSourceButton(R.string.import_source_folder) { choose { folder.launchPicker(context, null) } }
-                ImportSourceButton(R.string.import_source_zip) {
-                    choose { zipFile.launchPicker(context, arrayOf("application/zip", "application/x-zip-compressed")) }
+                if (only == null) {
+                    Text(
+                        modifier = Modifier.padding(top = 8.dp, bottom = 4.dp),
+                        text = stringResource(R.string.import_saves_confirm_message),
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                }
+                if (only != ImportSource.FOLDER) {
+                    ImportSourceButton(
+                        titleId = R.string.import_source_retroarch,
+                        descriptionId = R.string.import_source_retroarch_description.takeIf { retroArchNeedsPicker },
+                    ) { choose { retroArch() } }
+                }
+                if (only != ImportSource.RETROARCH) {
+                    ImportSourceButton(R.string.import_source_folder) { choose { folder.launchPicker(context, null) } }
+                    ImportSourceButton(R.string.import_source_zip) {
+                        choose { zipFile.launchPicker(context, ZIP_TYPES) }
+                    }
                 }
             }
         },
@@ -108,6 +116,11 @@ fun ImportSavesDialog(
         },
     )
 }
+
+/** RetroArch, or files from anywhere else. */
+enum class ImportSource { RETROARCH, FOLDER }
+
+private val ZIP_TYPES = arrayOf("application/zip", "application/x-zip-compressed")
 
 /** A full-width tonal button for one import source, with an optional hint under its name. */
 @Composable

@@ -75,7 +75,6 @@ Remove this folder?	Αφαίρεση αυτού του φακέλου;
 Removing a folder here doesn't delete any file, and favorites and play time are kept.	Η αφαίρεση ενός φακέλου από εδώ δεν διαγράφει κανένα αρχείο, και τα αγαπημένα και ο χρόνος παιχνιδιού διατηρούνται.
 Remove	Αφαίρεση
 Add a folder	Προσθήκη φακέλου
-Choose your games folder	Επιλέξτε τον φάκελο παιχνιδιών σας
 Rebuild the library	Αναδόμηση της βιβλιοθήκης
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	Βρίσκονται επίσης τα παιχνίδια στο %1 και στους φακέλους μέσα του. Όσα είναι σε φάκελο με το όνομα του συστήματός τους («PSX», «Dreamcast», «FBNeo»...) αναγνωρίζονται πάντα.
 Download it as games are shown	Λήψη καθώς εμφανίζονται τα παιχνίδια
@@ -204,7 +203,6 @@ Turbo off: %1	Turbo ανενεργό: %1
 %1 connected	Συνδέθηκε: %1
 %1 disconnected	Αποσυνδέθηκε: %1
 Insert coin	Εισαγωγή κέρματος
-Microphone	Μικρόφωνο
 Close the console	Κλείσιμο του καπακιού της κονσόλας
 Button	Κουμπί
 Buttons	Κουμπιά
@@ -299,7 +297,6 @@ ZIP files	Αρχεία ZIP
 RetroArch artwork	Εικόνες του RetroArch
 Open the NeoBandit folder	Άνοιγμα του φακέλου NeoBandit
 State %1	Κατάσταση %1
-Next	Επόμενο
 Bigger covers	Μεγαλύτερα εξώφυλλα
 Smaller covers	Μικρότερα εξώφυλλα
 Toolbar	Γραμμή εργαλείων

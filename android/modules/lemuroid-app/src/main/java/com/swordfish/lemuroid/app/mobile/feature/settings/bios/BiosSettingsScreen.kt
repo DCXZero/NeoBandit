@@ -10,6 +10,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
@@ -20,6 +21,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.LocalDarkTheme
+import com.swordfish.lemuroid.app.shared.loading.LoadingBar
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidCardSettingsGroup
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsMenuLink
 import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsPage
@@ -37,8 +39,19 @@ fun BiosScreen(
         viewModel.files
             .collectAsState()
             .value
+    val checking by viewModel.checking.collectAsState()
+    val needed by viewModel.needed.collectAsState()
+    needed?.let { NeededBiosDialog(it) { viewModel.needed.value = null } }
 
     LemuroidSettingsPage(modifier = modifier.fillMaxSize()) {
+        LemuroidCardSettingsGroup {
+            LemuroidSettingsMenuLink(
+                title = { Text(text = stringResource(R.string.bios_check_title)) },
+                subtitle = { Text(text = stringResource(R.string.bios_needed_title)) },
+                action = if (checking) ({ LoadingBar() }) else null,
+                onClick = viewModel::check,
+            )
+        }
         if (files.isNotEmpty()) {
             val stateWidth = widestState()
             LemuroidCardSettingsGroup {

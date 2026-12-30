@@ -31,12 +31,14 @@ object RomsFolder {
     }
 
     /** True once a ROMs folder (NeoBandit/ROMS or a custom one) has been chosen. */
-    fun isSet(context: Context): Boolean {
-        @Suppress("DEPRECATION")
-        return SharedPreferencesHelper
+    fun isSet(context: Context): Boolean = current(context) != null
+
+    /** Its address, or null. */
+    @Suppress("DEPRECATION")
+    fun current(context: Context): String? =
+        SharedPreferencesHelper
             .getLegacySharedPreferences(context)
-            .getString(context.getString(com.swordfish.lemuroid.lib.R.string.pref_key_extenral_folder), null) != null
-    }
+            .getString(context.getString(com.swordfish.lemuroid.lib.R.string.pref_key_extenral_folder), null)
 
     /** True if the ROMs folder is NeoBandit/ROMS (the default) rather than a custom folder. */
     fun isMainLocation(context: Context): Boolean {

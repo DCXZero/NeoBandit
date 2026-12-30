@@ -75,7 +75,6 @@ Remove this folder?	Vols treure aquesta carpeta?
 Removing a folder here doesn't delete any file, and favorites and play time are kept.	Treure una carpeta d'aquí no suprimeix cap fitxer, i es conserven els preferits i el temps de joc.
 Remove	Treu
 Add a folder	Afegeix una carpeta
-Choose your games folder	Tria la teva carpeta de jocs
 Rebuild the library	Reconstrueix la biblioteca
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	També es troben els jocs de %1 i de les carpetes de dins d'aquestes. Els d'una carpeta amb el nom del seu sistema ("PSX", "Dreamcast", "FBNeo"...) sempre es reconeixen.
 Download it as games are shown	Baixa-les a mesura que es mostren els jocs
@@ -204,7 +203,6 @@ Turbo off: %1	Turbo desactivat: %1
 %1 connected	%1 connectat
 %1 disconnected	%1 desconnectat
 Insert coin	Insereix una moneda
-Microphone	Micròfon
 Close the console	Tanca la consola
 Button	Botó
 Buttons	Botons
@@ -299,7 +297,6 @@ ZIP files	Fitxers ZIP
 RetroArch artwork	Imatges de RetroArch
 Open the NeoBandit folder	Obre la carpeta de NeoBandit
 State %1	Estat %1
-Next	Següent
 Bigger covers	Caràtules més grans
 Smaller covers	Caràtules més petites
 Toolbar	Barra d'eines

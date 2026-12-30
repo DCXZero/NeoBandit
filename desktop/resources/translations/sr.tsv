@@ -75,7 +75,6 @@ Remove this folder?	Уклонити ову фасциклу?
 Removing a folder here doesn't delete any file, and favorites and play time are kept.	Уклањање фасцикле одавде не брише ниједну датотеку, а омиљене и време играња остају.
 Remove	Уклони
 Add a folder	Додај фасциклу
-Choose your games folder	Изаберите фасциклу са играма
 Rebuild the library	Поново изгради библиотеку
 Games in %1, and in folders inside these, are found too. Those in a folder named after their system ("PSX", "Dreamcast", "FBNeo"...) are always recognized.	Проналазе се и игре у %1 и у фасциклама унутар ње. Оне у фасцикли са називом свог система („PSX“, „Dreamcast“, „FBNeo“...) увек се препознају.
 Download it as games are shown	Преузимај их како се игре приказују
@@ -204,7 +203,6 @@ Turbo off: %1	Турбо искључен: %1
 %1 connected	Повезано: %1
 %1 disconnected	Прекинута веза: %1
 Insert coin	Убаци новчић
-Microphone	Микрофон
 Close the console	Затвори поклопац конзоле
 Button	Дугме
 Buttons	Дугмад
@@ -299,7 +297,6 @@ ZIP files	ZIP датотеке
 RetroArch artwork	Слике из RetroArch-а
 Open the NeoBandit folder	Отвори фасциклу NeoBandit
 State %1	Стање %1
-Next	Следеће
 Bigger covers	Већи омоти
 Smaller covers	Мањи омоти
 Toolbar	Трака са алаткама

@@ -55,6 +55,8 @@ signals:
     void controlsMade(ControlsPage* controls);
     void foldersChanged();
     void lookForGames();
+    void checkBios();
+    void runSetup();
     void coversChanged();
     void downloadAllCovers();
     void controllerChanged(const QString& key, const QString& name);

@@ -1,6 +1,7 @@
 package com.swordfish.lemuroid.lib.bios
 
 import com.swordfish.lemuroid.common.kotlin.writeToFile
+import com.swordfish.lemuroid.lib.library.GameSystem
 import com.swordfish.lemuroid.lib.library.SystemCoreConfig
 import com.swordfish.lemuroid.lib.library.SystemID
 import com.swordfish.lemuroid.lib.library.db.entity.Game
@@ -22,7 +23,7 @@ import java.io.InputStream
 class BiosManager(
     private val directoriesManager: DirectoriesManager,
 ) {
-    private fun systemDirectory() = directoriesManager.getSystemDirectory().absolutePath
+    internal fun systemDirectory() = directoriesManager.getSystemDirectory().absolutePath
 
     fun getMissingBiosFiles(
         coreConfig: SystemCoreConfig,
@@ -42,6 +43,28 @@ class BiosManager(
                 Listed(SUPPORTED_BIOS[index], found == 1)
             }
         }
+
+    /** [missingArcadeBios]: the one it needs and that isn't in any of the places where its core looks, or empty. */
+    internal class CheckedGame(
+        val system: GameSystem,
+        val title: String,
+        val missingArcadeBios: String,
+    )
+
+    /** NeoBandit: the BIOS files that [games] need and that aren't there, the required ones first. */
+    internal fun neededFiles(games: List<CheckedGame>): List<NeededBios> {
+        val values =
+            games.flatMap {
+                val core =
+                    it.system.systemCoreConfigs
+                        .first()
+                        .coreID
+                listOf(it.system.id.dbname, core.name, it.title, it.missingArcadeBios)
+            }
+        return nativeNeededFiles(values.toTypedArray(), systemDirectory()).toList().chunked(4).map {
+            NeededBios(GameSystem.findById(it[0]), it[1], it[2] == "1", it[3].toInt())
+        }
+    }
 
     fun tryAddBiosAfter(
         storageFile: StorageFile,
@@ -148,6 +171,11 @@ class BiosManager(
             systemDbName: String,
             coreId: String,
             gameTitle: String,
+            systemDirectory: String,
+        ): Array<String>
+
+        @JvmStatic private external fun nativeNeededFiles(
+            games: Array<String>,
             systemDirectory: String,
         ): Array<String>
 

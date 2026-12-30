@@ -4,6 +4,7 @@
 
 #include <QElapsedTimer>
 #include <QMainWindow>
+#include <QThreadPool>
 #include <QTimer>
 #include <QPointer>
 
@@ -26,10 +27,12 @@
 #include "library.h"
 #include "player.h"
 #include "settings.h"
+#include "settingdata.h"
 #include "updates.h"
 #include "veil.h"
 
 class QActionGroup;
+class QEventLoop;
 class QKeyEvent;
 class QLabel;
 class QLineEdit;
@@ -40,6 +43,8 @@ class QStackedWidget;
 class QToolBar;
 
 namespace app {
+
+class SetupDialog;
 
 struct Options {
     std::string game;
@@ -107,8 +112,19 @@ private:
     void waitFor(const QString& text, const std::function<void()>& task);
     /** Of another emulator: from its folder, or a ZIP file. */
     void chooseSaves(bool zip);
-    void importSaves(const QString& source);
-    void doImportSaves(const QString& source);
+    /** [then]: once it's done, before the news of it. */
+    void importSaves(const QString& source, const std::function<void()>& then = {});
+    void doImportSaves(const QString& source, const std::function<void()>& then);
+    /** The library as it is once it isn't looking for games any more. */
+    void waitForScan();
+    void waitIn(QEventLoop& loop, const QString& text);
+    void showNeededBios(const std::vector<NeededBios>& needed);
+    void withNeededBios(const std::function<void(const std::vector<NeededBios>&)>& then);
+    void checkBios();
+    /** First-launch setup, in the UI that is on. [again]: the user asked for it. */
+    void showSetup(bool again);
+    /** For its last page: setupBios, on another thread. */
+    void findSetupBios();
     void importCovers();
     void importCoversFrom(const QString& folder);
     void fillRecent();
@@ -350,6 +366,11 @@ private:
     CheatList cheatsOn;
     QElapsedTimer closingFor;
 
+    /** Null: it isn't open, or it's the full-screen UI's. */
+    SetupDialog* setupDialog = nullptr;
+    /** Of the library as it is now, once they are known. */
+    std::optional<std::vector<NeededBios>> setupBios;
+    bool findingBios = false, setupAgain = false;
     /** Before the player, which calls it. */
     std::unique_ptr<BigScreen> bigScreen;
     /** The last shortcut was from the keyboard, not from a gamepad. */
@@ -359,6 +380,8 @@ private:
     Keyboards keyboards {this};
     /** Of the keyboards that have a player of their own, by id. */
     std::map<QString, int> keyboardPlayers;
+    /** Last: it ends before anything it uses goes. */
+    QThreadPool checks;
 };
 
 } // namespace app
