@@ -9,7 +9,7 @@ It needs 64-bit Windows 10 or 11, or a 64-bit Linux from 2024 on, such as Linux 
 
 ## Install
 
-- **Windows, installer:** open `NeoBandit-windows-setup.exe`. It installs it for you alone, or for everyone with an administrator's permission.
+- **Windows, installer:** open `NeoBandit-windows-setup.exe`. It installs it for you alone, or for everyone with an administrator's permission, in the folder you choose.
 - **Windows, portable:** extract the .zip anywhere and open `NeoBandit.exe`.
 - **Linux, AppImage:** allow it to run (its Properties > Permissions), and open it.
 - **Linux, portable:** extract the .tar.xz anywhere and start `neobandit`.

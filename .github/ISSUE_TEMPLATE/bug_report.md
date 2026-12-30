@@ -1,44 +1,31 @@
 ---
 name: Bug report
-about: Create a report to help us improve
+about: Something doesn't work in NeoBandit
 title: ''
 labels: ''
 assignees: ''
 
 ---
 
-**Disclamer**
-In order to keep this bug tracker manageable, you need to keep a few things in mind:
-* Any issue not following this template will be closed as invalid
-* Is the issue reproducible on RetroArch with the same core? If so, it's very likely a core issue and the upstream core repository is a better place to file it
-* Is the issue already opened? Try out a search before filing one.
+Before you write, please check the [Problems page](https://dcxzero.github.io/NeoBandit/wiki/problems/) and the open issues.
 
-**Describe the bug**
-A clear and concise description of what the bug is.
+**What happens**
+And what should happen instead.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Go to '...'
-2. Click on '....'
-3. Scroll down to '....'
-4. See error
+**How to make it happen**
+1.
+2.
 
-**Expected behavior**
-A clear and concise description of what you expected to happen.
+**Your device**
+- Device: [phone, TV or PC]
+- System: [Android 14, Windows 11, Linux Mint 22...]
+- NeoBandit's version: [in Settings > About, or Help > About]
+- For slow games or picture problems: the Graphics API, and your graphics card on a PC
 
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
+**The game's system**
+And its core, if you know it. If the same happens in RetroArch with the same core, say so: the problem may be in the core.
 
-**Desktop (please complete the following information):**
- - OS: [e.g. iOS]
- - Browser [e.g. chrome, safari]
- - Version [e.g. 22]
+**Screenshots and logs**
+On Windows and Linux, please add `log.txt` (Help > Show the log), and `log-crash.txt` from the same folder after a crash.
 
-**Smartphone (please complete the following information):**
- - Device: [e.g. iPhone6]
- - OS: [e.g. iOS8.1]
- - Browser [e.g. stock browser, safari]
- - Version [e.g. 22]
-
-**Additional context**
-Add any other context about the problem here.
+Please don't attach games or BIOS files.

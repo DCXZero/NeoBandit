@@ -4,7 +4,7 @@ Multi-system game emulator.<br>
 Light, fast, feature-rich, easy to use.<br>
 30+ systems in one app.
 
-Save states, cheats, fast-forward, video filters and more.<br>
+Save states, cheats, fast-forward, video filters.<br>
 Free and open source. No ads, no tracking.
 
 ## Download

@@ -18,7 +18,8 @@ Keep the answers in sync with [privacy.md](privacy.md).
       `RELEASE_KEY_ALIAS` (`lemuroids`), `RELEASE_KEY_PASSWORD`.
 - [ ] **Play bundle (.aab):** push a `v1.1.0` tag; the Publish workflow builds it (artifact
       `play-bundle`). Locally: set `LEMUROIDS_KEYSTORE`, `LEMUROIDS_KEYSTORE_PASSWORD`,
-      `LEMUROIDS_KEY_ALIAS`, `LEMUROIDS_KEY_PASSWORD`, then `./gradlew bundlePlayDynamicRelease`.
+      `LEMUROIDS_KEY_ALIAS`, `LEMUROIDS_KEY_PASSWORD`, then `./gradlew bundlePlayDynamicRelease` in
+      `android/`.
 - [ ] **Screenshots** (taken on the phone, generic tiles, no game art or console logos): 4–8 phone
       screenshots, 9:16, at least 1080 px wide. For Android TV: at least 1 TV screenshot, 1920×1080.
 
@@ -108,7 +109,8 @@ Video (unlisted YouTube link): start a game, show the notification, leave the ga
 goes away), then start a library rescan and show its notification.
 
 **Permissions:** `RECORD_AUDIO` is optional, only for Nintendo DS games that use the microphone, and
-asked for when such a game starts. No "All files access", location or contacts.
+can be allowed in the first-launch setup or when such a game starts. `WRITE_EXTERNAL_STORAGE` is only for
+Android 10 and older, to create the NeoBandit folder. No "All files access", location or contacts.
 
 ## 6. Google Drive save sync (OAuth)
 
