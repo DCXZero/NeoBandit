@@ -156,7 +156,7 @@ class LemuroidLibrary(
             runCatching {
                 val baseFile = BaseStorageFile(child.name, child.size, child.uri, child.uri.path)
                 val storageFile = DocumentFileParser.parseDocumentFile(appContext, baseFile)
-                appContext.contentResolver.openInputStream(child.uri)?.use {
+                DocumentFileParser.openParsedFile(appContext, baseFile, storageFile)?.use {
                     biosManager.tryAddBiosAfter(storageFile, it, startedAtMs)
                 }
             }.onFailure {
@@ -321,7 +321,7 @@ class LemuroidLibrary(
         // new file: imported as a BIOS, and its game entry removed at the end of the scan.
         if (game != null &&
             storageFile.dataFiles.isEmpty() &&
-            biosManager.isKnownBiosName(storageFile.primaryFile.name, storageFile.primaryFile.size)
+            BiosManager.isKnownBiosName(storageFile.primaryFile.name, storageFile.primaryFile.size)
         ) {
             return ScanEntry.File(storageFile)
         }
@@ -443,7 +443,7 @@ class LemuroidLibrary(
         files.forEach { baseStorageFile ->
             runCatching {
                 val storageFile = safeStorageFile(provider, baseStorageFile) ?: return@runCatching
-                provider.getInputStream(storageFile.uri)?.use { inputStream ->
+                DocumentFileParser.openParsedFile(appContext, baseStorageFile, storageFile)?.use { inputStream ->
                     biosManager.tryAddBiosAfter(storageFile, inputStream, startedAtMs)
                 }
             }.onFailure { Timber.w(it, "Could not check ${baseStorageFile.name}") }

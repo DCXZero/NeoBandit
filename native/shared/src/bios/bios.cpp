@@ -31,7 +31,7 @@ const std::unordered_map<std::string, size_t>& crcLookup() {
         std::unordered_map<std::string, size_t> result;
         const auto& all = supportedBios();
         for (size_t i = 0; i < all.size(); i++) {
-            if (all[i].externalCRC32) result.emplace(*all[i].externalCRC32, i);
+            if (all[i].externalCRC32) result.emplace(files::lowercase(*all[i].externalCRC32), i);
         }
         return result;
     }();
@@ -73,7 +73,7 @@ bool hasCrc(const std::string& path, const std::optional<std::string>& crc) {
 
 std::optional<Match> find(const std::string& name, int64_t size, const std::optional<std::string>& crc) {
     if (crc) {
-        auto found = crcLookup().find(*crc);
+        auto found = crcLookup().find(files::lowercase(*crc));
         if (found != crcLookup().end()) return Match { found->second, true };
     }
     if (auto index = findByName(name, size)) return Match { *index, false };

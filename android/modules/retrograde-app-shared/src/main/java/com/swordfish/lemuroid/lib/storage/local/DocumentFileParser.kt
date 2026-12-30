@@ -3,25 +3,44 @@ package com.swordfish.lemuroid.lib.storage.local
 import android.content.Context
 import com.swordfish.lemuroid.common.kotlin.calculateCrc32
 import com.swordfish.lemuroid.common.kotlin.toStringCRC32
+import com.swordfish.lemuroid.lib.bios.BiosManager
 import com.swordfish.lemuroid.lib.storage.BaseStorageFile
 import com.swordfish.lemuroid.lib.storage.StorageFile
 import com.swordfish.lemuroid.lib.storage.scanner.SerialScanner
 import timber.log.Timber
+import java.io.InputStream
 import java.util.zip.ZipEntry
 import java.util.zip.ZipInputStream
 
 object DocumentFileParser {
+    /** NeoBandit: a zip is the game in it, but an arcade BIOS set is the zip itself, also with only one file in it. */
     fun parseDocumentFile(
         context: Context,
         baseStorageFile: BaseStorageFile,
     ): StorageFile =
-        if (baseStorageFile.extension.equals("zip", ignoreCase = true)) {
+        if (isZip(baseStorageFile) && !BiosManager.isKnownBiosName(baseStorageFile.name, baseStorageFile.size)) {
             Timber.d("Detected zip file. ${baseStorageFile.name}")
             parseZipFile(context, baseStorageFile)
         } else {
             Timber.d("Detected standard file. ${baseStorageFile.name}")
             parseStandardFile(context, baseStorageFile)
         }
+
+    private fun isZip(file: BaseStorageFile) = file.extension.equals("zip", ignoreCase = true)
+
+    /** NeoBandit: what [parsed] stands for: [file] itself, or the one that was found in it when it's a zip. */
+    fun openParsedFile(
+        context: Context,
+        file: BaseStorageFile,
+        parsed: StorageFile,
+    ): InputStream? {
+        val stream = context.contentResolver.openInputStream(file.uri) ?: return null
+        if (parsed.name == file.name) return stream
+        val zip = ZipInputStream(stream)
+        if (findGameEntry(zip, file.size) != null) return zip
+        zip.close()
+        return null
+    }
 
     private fun parseZipFile(
         context: Context,

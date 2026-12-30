@@ -33,6 +33,11 @@ TEST_CASE("CRC32 matches zip's") {
 
 TEST_CASE("BIOS found by CRC, then by name and size") {
     auto byCrc = bios::find("whatever.bin", 1, std::string("8D8CB7E4"));
+    // However its letters are written.
+    CHECK(bios::find("whatever.bin", 1, std::string("8d8cb7e4")).has_value());
+    // An arcade set goes by its own name, not by the only file in it.
+    CHECK(bios::isKnownBiosName("cchip.zip", 3000));
+    CHECK_FALSE(bios::isKnownBiosName("cchip_upd78c11.bin", 4096));
     REQUIRE(byCrc);
     CHECK(byCrc->byCrc);
     CHECK(bios::supportedBios()[byCrc->index].libretroFileName == "scph5501.bin");

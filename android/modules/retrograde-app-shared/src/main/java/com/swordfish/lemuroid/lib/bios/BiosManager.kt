@@ -106,15 +106,6 @@ class BiosManager(
      */
     fun isKnownBios(storageFile: StorageFile): Boolean = find(storageFile) != null
 
-    /**
-     * NeoBandit: whether a file named [name] of [size] bytes is a BIOS by its name, without reading it
-     * (for files already in the library, checked on every scan).
-     */
-    fun isKnownBiosName(
-        name: String,
-        size: Long,
-    ): Boolean = nativeIsKnownBiosName(name, size)
-
     data class Listed(
         val bios: Bios,
         val found: Boolean,
@@ -137,6 +128,12 @@ class BiosManager(
         init {
             SharedNative.load()
         }
+
+        /** NeoBandit: whether a file named [name] of [size] bytes is a BIOS by its name, without reading it. */
+        fun isKnownBiosName(
+            name: String,
+            size: Long,
+        ): Boolean = nativeIsKnownBiosName(name, size)
 
         private val SUPPORTED_BIOS: List<Bios> by lazy {
             Json.decodeFromString<List<BiosData>>(nativeBiosJson()).map {

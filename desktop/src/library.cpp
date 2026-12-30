@@ -196,6 +196,16 @@ bool isIn(const QString& path, const QString& folder) {
     return path.startsWith(folder.endsWith('/') ? folder : folder + '/');
 }
 
+/** A copy of a BIOS file. One known by its contents may be inside a zip; the arcade ones stay zipped. */
+bool copyBiosFile(const QString& path, const lemuroid::bios::Match& match, const QString& to) {
+    if (!match.byCrc || !path.endsWith(".zip", Qt::CaseInsensitive)) return QFile::copy(path, to);
+    const auto crc = lemuroid::bios::supportedBios()[match.index].externalCRC32;
+    const auto entries = lemuroid::zip::list(path.toStdString());
+    if (!crc || !entries) return false;
+    const auto entry = std::ranges::find(*entries, files::lowercase(*crc), [](const auto& one) { return files::crcToHex(one.crc); });
+    return entry != entries->end() && lemuroid::zip::extract(path.toStdString(), *entry, to.toStdString());
+}
+
 } // namespace
 
 Library::Library(QString file, QString playedFile, QString database, QString biosFolder)
@@ -378,7 +388,7 @@ void Library::copyBios(const QString& path, const lemuroid::bios::Match& match) 
     const auto to = QString::fromStdString(*target);
     QDir().mkpath(QFileInfo(to).absolutePath());
     QFile::remove(to + ".tmp");
-    if (!QFile::copy(path, to + ".tmp")) return;
+    if (!copyBiosFile(path, match, to + ".tmp")) return;
     QFile::remove(to);
     QFile::rename(to + ".tmp", to);
     logLine("BIOS copied: " + QFileInfo(path).fileName().toStdString());
