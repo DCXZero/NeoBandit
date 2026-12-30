@@ -31,4 +31,4 @@ What can be downloaded or made again: covers, the games list and the logs. It's 
 
 ## Screenshots
 
-On Windows and Linux: Pictures > Screenshots > NeoBandit, or the folder you choose in Settings > General.
+Pictures > Screenshots > NeoBandit. On Windows and Linux, you can choose another folder in Settings > General. On Android, **Save a screenshot** is in the game's menu.

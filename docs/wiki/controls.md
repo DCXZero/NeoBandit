@@ -42,7 +42,7 @@ F1 shows them in the app, and Settings > Controls changes them.
 Plug them in before or during a game. Xbox, PlayStation, Switch and most others work.
 
 - **The game's menu:** the Guide, PS or Home button on Windows and Linux. On Android, both sticks pressed at once, or Select and Start.
-- **Change the buttons:** Settings > Controls > Physical controllers, also from the game's menu on Windows and Linux.
+- **Change the buttons:** Settings > Controls > Physical controllers, also from the game's menu on Windows, Linux and Android TV.
 - **Shortcuts:** save state, load state, fast-forward and turbo can have a button.
 
 In the full screen UI:
