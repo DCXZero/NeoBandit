@@ -128,12 +128,6 @@
     <string name="tv_game_message_missing_gamepad">Conecta un mando para jugar</string>
     <string name="game_interactory_busy">Espera a que se completen las operaciones pendientes</string>
     <string name="game_interactor_notification_permission_required">Por favor, activa las notificaciones de Inicio para continuar</string>
-    <string name="mobile_settings_help">Ayuda</string>
-    <string name="lemuroid_help_content"><![CDATA[        <b>&#8226;¿Cómo usar NeoBandit?</b><br/>
-        Copia todas tus ROM en un directorio de tu dispositivo y selecciónalo en NeoBandit. Este directorio puede tener subdirectorios. Después de que se complete el escaneo deberías ver tus juegos.<br/><br/>
-        <b>&#8226;¿Por qué no se detectan mis juegos?</b><br/>
-        Si tus juegos están comprimidos, prueba a descomprimirlos. Si esto no funciona, prueba poniendo las ROM en directorios separados, uno por cada sistema con los siguientes nombres: $SYSTEMS.
-    ]]></string>
     <string name="lemuroid_crash_disclamer">Parece que el núcleo de Libretro ha experimentado un problema inesperado. Si esto persiste, por favor, intenta lo siguiente:\n
         \n\u2022 Desactiva el guardado automático y reinicia el juego
         \n\u2022 Ve a los ajustes de Android y limpia el caché de la aplicación

@@ -253,7 +253,6 @@
     <string name="shortcut_binding_update_description">Druk een knoppie, of twee knoppies na mekaar vir \'n kombinasie, op jou \"%1$s\"</string>
     <string name="tv_game_message_missing_gamepad">Koppel \'n beheerder om te speel</string>
     <string name="game_interactory_busy">Wag totdat die hangende bewerkings klaar is</string>
-    <string name="mobile_settings_help">Hulp</string>
     <string name="error_message_incompatible_state">Hierdie gestoorde toestand is nie versoenbaar met die huidige kernweergawe nie. Laai die nuutste stoor binne die speletjie of gebruik \'n vorige NeoBandit-weergawe.</string>
     <string name="shader_filter_names_auto">Outo</string>
     <string name="shader_filter_names_sharp">Skerp (Nearest)</string>

@@ -383,7 +383,7 @@ private fun SetupHeader() {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Image(
-            painter = painterResource(R.drawable.setup_head),
+            painter = painterResource(R.drawable.app_head),
             contentDescription = null,
             modifier = Modifier.size(40.dp),
         )

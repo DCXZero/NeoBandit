@@ -5,9 +5,12 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.ContentTransform
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandHorizontally
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkHorizontally
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -16,13 +19,13 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.outlined.CloudSync
-import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -45,8 +48,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -61,7 +66,6 @@ import com.swordfish.lemuroid.app.shared.savesync.SaveSyncWork
 fun MainTopBar(
     currentRoute: MainRoute,
     navController: NavHostController,
-    onHelpPressed: () -> Unit,
     onUpdateQueryString: (String) -> Unit,
     mainUIState: MainViewModel.UiState,
 ) {
@@ -70,7 +74,6 @@ fun MainTopBar(
             route = currentRoute,
             navController = navController,
             mainUIState = mainUIState,
-            onHelpPressed = onHelpPressed,
             onUpdateQueryString = onUpdateQueryString,
         )
 
@@ -103,7 +106,6 @@ fun LemuroidTopAppBar(
     route: MainRoute,
     navController: NavController,
     mainUIState: MainViewModel.UiState,
-    onHelpPressed: () -> Unit,
     onUpdateQueryString: (String) -> Unit,
 ) {
     val context = LocalContext.current
@@ -111,19 +113,22 @@ fun LemuroidTopAppBar(
     TopAppBar(
         // NeoBandit: the title and buttons crossfade with the screen, as the content does.
         title = {
-            AnimatedContent(
-                targetState = route,
-                contentKey = { (it == MainRoute.SEARCH) to it.titleId },
-                transitionSpec = { topBarFade() },
-                label = "topBarTitle",
-            ) { shownRoute ->
-                if (shownRoute == MainRoute.SEARCH) {
-                    LemuroidSearchView(
-                        mainUIState = mainUIState,
-                        onUpdateQueryString = onUpdateQueryString,
-                    )
-                } else {
-                    Text(text = stringResource(shownRoute.titleId))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                AppHead(visible = route.isTab && route != MainRoute.SEARCH)
+                AnimatedContent(
+                    targetState = route,
+                    contentKey = { (it == MainRoute.SEARCH) to it.titleId },
+                    transitionSpec = { topBarFade() },
+                    label = "topBarTitle",
+                ) { shownRoute ->
+                    if (shownRoute == MainRoute.SEARCH) {
+                        LemuroidSearchView(
+                            mainUIState = mainUIState,
+                            onUpdateQueryString = onUpdateQueryString,
+                        )
+                    } else {
+                        Text(text = stringResource(shownRoute.titleId))
+                    }
                 }
             }
         },
@@ -161,13 +166,34 @@ fun LemuroidTopAppBar(
                     navController = navController,
                     context = context,
                     saveSyncEnabled = mainUIState.saveSyncEnabled,
-                    onHelpPressed = onHelpPressed,
                     operationsInProgress = mainUIState.operationInProgress != null,
                 )
             }
         },
     )
 }
+
+/** NeoBandit: the raccoon, on the tabs. Not on the narrowest phones: the titles need the space. */
+@Composable
+private fun AppHead(visible: Boolean) {
+    if (LocalConfiguration.current.screenWidthDp < HEAD_MIN_SCREEN_DP) return
+    AnimatedVisibility(
+        visible = visible,
+        enter = fadeIn(tween(SCREEN_FADE_MS)) + expandHorizontally(tween(SCREEN_FADE_MS)),
+        exit = fadeOut(tween(SCREEN_FADE_MS)) + shrinkHorizontally(tween(SCREEN_FADE_MS)),
+    ) {
+        Image(
+            painter = painterResource(R.drawable.app_head),
+            contentDescription = null,
+            modifier = Modifier.padding(end = 10.dp).size(28.dp),
+        )
+    }
+}
+
+/** The bottom bar's pages. */
+private val MainRoute.isTab get() = showBottomNavigation && parent == null
+
+private const val HEAD_MIN_SCREEN_DP = 360
 
 private fun topBarFade(): ContentTransform = fadeIn(tween(SCREEN_FADE_MS)) togetherWith fadeOut(tween(SCREEN_FADE_MS))
 
@@ -178,17 +204,8 @@ fun LemuroidTopBarActions(
     context: Context,
     saveSyncEnabled: Boolean,
     operationsInProgress: Boolean,
-    onHelpPressed: () -> Unit,
 ) {
     Row {
-        IconButton(
-            onClick = { onHelpPressed() },
-        ) {
-            Icon(
-                Icons.Outlined.Info,
-                stringResource(R.string.mobile_settings_help),
-            )
-        }
         // NeoBandit: this screen's layout (large tiles, small tiles, list); shows the one in use.
         LemuroidViewMode.forRoute(route)?.let { mode ->
             val layout = mode.rememberLayout().value

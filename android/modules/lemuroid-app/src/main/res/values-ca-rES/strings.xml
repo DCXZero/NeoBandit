@@ -67,7 +67,6 @@
     <string name="library_index_notification_title">Escaneig de ROMs en curs</string>
     <string name="library_index_notification_message">Això pot trigar uns minuts</string>
     <string name="save_sync_notification_message">Això pot trigar uns minuts</string>
-    <string name="mobile_settings_help">Ajuda</string>
     <!-- NeoBandit -->
     <string name="home_frequently_played">Jugats sovint</string>
     <string name="settings_category_fast_forward">Avançament ràpid</string>

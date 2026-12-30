@@ -255,7 +255,6 @@
     <string name="shortcut_binding_update_description">Nyomj meg egy gombot, vagy kombinációhoz két gombot egymás után ezen: „%1$s”</string>
     <string name="tv_game_message_missing_gamepad">A játékhoz csatlakoztass egy kontrollert</string>
     <string name="game_interactory_busy">Várd meg, amíg a folyamatban lévő műveletek befejeződnek</string>
-    <string name="mobile_settings_help">Súgó</string>
     <string name="error_message_incompatible_state">Ez az állapotmentés nem kompatibilis a mag jelenlegi verziójával. Töltsd be a legutóbbi játékon belüli mentést, vagy használj egy korábbi NeoBandit-verziót.</string>
     <string name="shader_filter_names_auto">Automatikus</string>
     <string name="shader_filter_names_sharp">Éles (Nearest)</string>
