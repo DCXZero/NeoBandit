@@ -327,16 +327,11 @@
     <string name="about_features">상태 저장, 치트, 빨리 감기, 비디오 필터.\n무료 오픈 소스. 광고도 추적도 없습니다.</string>
     <string name="about_disclaimer">에뮬레이션하는 기종의 제조사와 관련이 없습니다. 이름은 각 소유자의 상표입니다. 게임이나 BIOS 파일은 포함되어 있지 않습니다.</string>
     <string name="about_website">웹사이트</string>
-    <string name="about_wiki_description">NeoBandit 사용 방법</string>
     <string name="about_report_problem">문제 신고</string>
     <string name="about_report_problem_description">GitHub에서 이슈 열기</string>
     <string name="about_credits">크레딧</string>
-    <string name="about_credits_lemuroid">NeoBandit은 Swordfish90과 기여자들이 만든 Lemuroid를 기반으로 합니다</string>
-    <string name="about_credits_libretro">에뮬레이터 코어, 게임 데이터베이스 및 커버: libretro와 각 제작자</string>
     <string name="about_licenses">타사 라이선스</string>
     <string name="about_cores">에뮬레이터 코어</string>
-    <string name="about_license_noncommercial">비상업적 용도로 무료</string>
-    <string name="about_credits_description">Lemuroid, libretro 및 에뮬레이터 코어</string>
     <string name="settings_title_half_frame_rate">30 FPS 모드</string>
     <string name="settings_description_half_frame_rate">게임을 30 FPS로 실행해 부담을 줄이고 배터리를 절약합니다</string>
     <string name="shortcut_menu">메뉴 열기</string>
@@ -352,7 +347,6 @@
     <string name="settings_gamepad_hide_buttons">탭하여 버튼 숨기기</string>
     <string name="settings_gamepad_default">기본값</string>
     <string name="settings_gamepad_forget">이 컨트롤러 삭제</string>
-    <string name="about_credits_icons">시스템 아이콘: RetroArch의 Retrosystem (libretro), CC BY 4.0 · BAXY Square, MIT</string>
     <string name="game_menu_cheats">치트</string>
     <string name="video_filter_warning">성능에 보통 수준의 영향\n성능이 낮은 기기에서는 게임이 느려질 수 있습니다.</string>
     <string name="core_settings_applies_after_reopening">게임을 다시 열면 적용됩니다.</string>
@@ -369,7 +363,6 @@
     <string name="cheats_delete">치트 삭제</string>
     <string name="cheats_code_lines">코드 %1$d줄</string>
     <string name="cheats_credit">libretro 치트 데이터베이스의 치트, CC BY-SA 4.0. 일부 치트는 게임을 다시 시작해야 꺼집니다.</string>
-    <string name="about_credits_cheats">치트: libretro 치트 데이터베이스 (libretro-database), CC BY-SA 4.0</string>
     <string name="downloads_cheats">모든 게임의 치트</string>
     <string name="downloads_cores_selected">%2$d개 중 %1$d개 다운로드</string>
     <string name="cheats_download_notification_title">치트 다운로드 중</string>
@@ -574,4 +567,16 @@
     <string name="game_menu_quit_message">저장하지 않은 진행 상황은 사라집니다.</string>
     <string name="notice_screenshot_saved">스크린샷 저장됨</string>
     <string name="notice_screenshot_not_saved">스크린샷을 저장하지 못했습니다</string>
+    <string name="settings_category_help">도움말</string>
+    <string name="about_license">라이선스</string>
+    <string name="about_copy_version">버전 정보 복사</string>
+    <string name="about_copy_version_description">신고 내용에 붙여넣으세요</string>
+    <string name="about_copied">복사됨</string>
+    <string name="about_log">로그 보기</string>
+    <string name="about_log_description">앱의 동작 기록, 신고 내용에 첨부하세요</string>
+    <string name="about_share">공유</string>
+    <string name="about_systems">지원 기종</string>
+    <string name="about_systems_description">각 기종과 해당 코어</string>
+    <string name="about_systems_arcade">아케이드</string>
+    <string name="about_systems_others">기타</string>
 </resources>

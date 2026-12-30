@@ -754,7 +754,9 @@ DrawnWith Player::chooseGraphics(GraphicsApi api, const std::string& card) {
     });
 }
 
-void Player::logGraphics() const { logLine(std::string("Graphics: ") + nameOf(drawnWith.api) + ", " + drawnWith.card); }
+void Player::logGraphics() const {
+    tellGraphics(std::string(nameOf(drawnWith.api)) + ", " + drawnWith.card + (drawnWith.driver.empty() ? "" : ", driver " + drawnWith.driver));
+}
 
 void Player::takeScreen(GraphicsApi api, const WantedOpenGl& openGl) {
     const auto screen = getScreen(api, openGl);
@@ -775,7 +777,7 @@ void Player::useOpenGl(const WantedOpenGl& openGl) {
         return std::string(value != nullptr ? value : "?");
     };
     graphicsVendor = text(GL_VENDOR);
-    logLine("Graphics: " + text(GL_RENDERER) + ", OpenGL " + text(GL_VERSION));
+    tellGraphics("OpenGL " + text(GL_VERSION) + ", " + text(GL_RENDERER));
     frameQueue.start(*context);
     graphicsReset = nullptr;
     if (context->format().testOption(QSurfaceFormat::ResetNotification)) {

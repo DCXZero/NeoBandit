@@ -41,6 +41,7 @@ public:
     /** Goes to their page. */
     void showControls();
     void showCores();
+    void showAbout();
     /** At the bottom, as in the main window. Empty: nothing goes on. [all]: 0 when it isn't known. */
     void showActivity(const QString& text, int done, int all);
     /** For a moment, when nothing goes on. */
@@ -90,6 +91,7 @@ private:
     QWidget* biosPage();
     QWidget* drivePage();
     QWidget* advancedPage();
+    QWidget* helpPage();
     QWidget* aboutPage();
     QWidget* percentage(int value, const std::function<void(int)>& change);
     QWidget* steps(const QStringList& names, int value, const std::function<void(int)>& change);

@@ -117,10 +117,40 @@ enum class MainRoute(
         parent = SETTINGS_CONTROLS,
         showBottomNavigation = false,
     ),
+    SETTINGS_HELP(
+        route = "settings/help",
+        titleId = R.string.settings_category_help,
+        parent = SETTINGS,
+        showBottomNavigation = false,
+    ),
+    SETTINGS_LOG(
+        route = "settings/log",
+        titleId = R.string.about_log,
+        parent = SETTINGS_HELP,
+        showBottomNavigation = false,
+    ),
+    SETTINGS_SYSTEMS(
+        route = "settings/systems",
+        titleId = R.string.about_systems,
+        parent = SETTINGS_HELP,
+        showBottomNavigation = false,
+    ),
     SETTINGS_ABOUT(
         route = "settings/about",
         titleId = R.string.settings_title_about,
         parent = SETTINGS,
+        showBottomNavigation = false,
+    ),
+    SETTINGS_CREDITS(
+        route = "settings/credits",
+        titleId = R.string.about_credits,
+        parent = SETTINGS_ABOUT,
+        showBottomNavigation = false,
+    ),
+    SETTINGS_LICENSES(
+        route = "settings/licenses",
+        titleId = R.string.about_license,
+        parent = SETTINGS_ABOUT,
         showBottomNavigation = false,
     ),
     SETTINGS_ARTWORK(

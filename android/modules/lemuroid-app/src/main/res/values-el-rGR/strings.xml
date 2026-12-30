@@ -327,16 +327,11 @@
     <string name="about_features">Αποθηκευμένες καταστάσεις, cheats, γρήγορη προώθηση, φίλτρα βίντεο.\nΔωρεάν και ανοιχτού κώδικα. Χωρίς διαφημίσεις, χωρίς παρακολούθηση.</string>
     <string name="about_disclaimer">Δεν σχετίζεται με τους κατασκευαστές των συστημάτων που εξομοιώνει. Τα ονόματα είναι σήματα των κατόχων τους. Δεν περιλαμβάνονται παιχνίδια ή αρχεία BIOS.</string>
     <string name="about_website">Ιστότοπος</string>
-    <string name="about_wiki_description">Πώς να χρησιμοποιήσετε το NeoBandit</string>
     <string name="about_report_problem">Αναφορά προβλήματος</string>
     <string name="about_report_problem_description">Άνοιγμα ζητήματος στο GitHub</string>
     <string name="about_credits">Ευχαριστίες</string>
-    <string name="about_credits_lemuroid">Το NeoBandit βασίζεται στο Lemuroid του Swordfish90 και των συνεισφερόντων του</string>
-    <string name="about_credits_libretro">Πυρήνες εξομοιωτών, βάσεις δεδομένων παιχνιδιών και εξώφυλλα από το libretro και τους δημιουργούς τους</string>
     <string name="about_licenses">Άδειες τρίτων</string>
     <string name="about_cores">Πυρήνες εξομοιωτών</string>
-    <string name="about_license_noncommercial">Δωρεάν για μη εμπορική χρήση</string>
-    <string name="about_credits_description">Lemuroid, libretro και οι πυρήνες εξομοιωτών</string>
     <string name="settings_title_half_frame_rate">Λειτουργία 30 FPS</string>
     <string name="settings_description_half_frame_rate">Κάντε τα παιχνίδια πιο ελαφριά και εξοικονομήστε μπαταρία τρέχοντάς τα στα 30 FPS</string>
     <string name="shortcut_menu">Άνοιγμα μενού</string>
@@ -352,7 +347,6 @@
     <string name="settings_gamepad_hide_buttons">Πατήστε για απόκρυψη των κουμπιών</string>
     <string name="settings_gamepad_default">Προεπιλογή</string>
     <string name="settings_gamepad_forget">Διαγραφή αυτού του χειριστηρίου</string>
-    <string name="about_credits_icons">Εικονίδια συστημάτων: Retrosystem (libretro), CC BY 4.0 του RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Κωδικοί</string>
     <string name="video_filter_warning">Μέτρια επίδραση στην απόδοση\nΜπορεί να επιβραδύνει τα παιχνίδια σε πιο αδύναμες συσκευές.</string>
     <string name="core_settings_applies_after_reopening">Ισχύει αφού ανοίξετε ξανά το παιχνίδι.</string>
@@ -369,7 +363,6 @@
     <string name="cheats_delete">Διαγραφή κωδικού</string>
     <string name="cheats_code_lines">Γραμμές κώδικα: %1$d</string>
     <string name="cheats_credit">Κωδικοί από τη βάση κωδικών του libretro, CC BY-SA 4.0. Ορισμένοι κωδικοί απενεργοποιούνται μόνο μετά από επανεκκίνηση του παιχνιδιού.</string>
-    <string name="about_credits_cheats">Κωδικοί: βάση κωδικών του libretro (libretro-database), CC BY-SA 4.0</string>
     <string name="downloads_cheats">Κωδικοί για όλα τα παιχνίδια</string>
     <string name="downloads_cores_selected">Για λήψη: %1$d από %2$d</string>
     <string name="cheats_download_notification_title">Λήψη κωδικών</string>
@@ -575,4 +568,16 @@
     <string name="game_menu_quit_message">Η μη αποθηκευμένη πρόοδος θα χαθεί.</string>
     <string name="notice_screenshot_saved">Το στιγμιότυπο αποθηκεύτηκε</string>
     <string name="notice_screenshot_not_saved">Δεν ήταν δυνατή η αποθήκευση του στιγμιότυπου</string>
+    <string name="settings_category_help">Βοήθεια</string>
+    <string name="about_license">Άδειες</string>
+    <string name="about_copy_version">Αντιγραφή πληροφοριών έκδοσης</string>
+    <string name="about_copy_version_description">Επικολλήστε τες στην αναφορά σας</string>
+    <string name="about_copied">Αντιγράφηκε</string>
+    <string name="about_log">Εμφάνιση του αρχείου καταγραφής</string>
+    <string name="about_log_description">Τι έκανε η εφαρμογή, για την αναφορά σας</string>
+    <string name="about_share">Κοινοποίηση</string>
+    <string name="about_systems">Συστήματα που εξομοιώνονται</string>
+    <string name="about_systems_description">Κάθε σύστημα με τον πυρήνα του</string>
+    <string name="about_systems_arcade">Arcade</string>
+    <string name="about_systems_others">Άλλα</string>
 </resources>

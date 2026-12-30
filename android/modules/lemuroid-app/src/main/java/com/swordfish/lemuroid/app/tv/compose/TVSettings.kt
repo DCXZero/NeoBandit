@@ -32,6 +32,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.HelpOutline
 import androidx.compose.material.icons.automirrored.filled.VolumeDown
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Apps
@@ -45,6 +46,7 @@ import androidx.compose.material.icons.filled.CloudSync
 import androidx.compose.material.icons.filled.Contrast
 import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.DeleteForever
+import androidx.compose.material.icons.filled.Description
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.FastForward
 import androidx.compose.material.icons.filled.Folder
@@ -82,6 +84,7 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -119,6 +122,7 @@ import com.swordfish.lemuroid.app.mobile.feature.gamemenu.framerateModeNames
 import com.swordfish.lemuroid.app.mobile.feature.main.AppUpdateRequests
 import com.swordfish.lemuroid.app.mobile.feature.main.MainRoute
 import com.swordfish.lemuroid.app.mobile.feature.settings.SettingsManager
+import com.swordfish.lemuroid.app.mobile.feature.settings.about.HelpAction
 import com.swordfish.lemuroid.app.mobile.feature.settings.general.FactoryResetDialog
 import com.swordfish.lemuroid.app.mobile.feature.settings.general.FactoryResetWarning
 import com.swordfish.lemuroid.app.mobile.feature.settings.general.ImportSavesDialog
@@ -152,6 +156,7 @@ import com.swordfish.lemuroid.app.utils.android.settings.intPreferenceState
 import com.swordfish.lemuroid.app.utils.android.stringListResource
 import com.swordfish.lemuroid.ext.feature.update.AppUpdater
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.launch
 import androidx.compose.material3.AlertDialog as M3AlertDialog
 import androidx.compose.material3.MaterialTheme as M3Theme
 import androidx.compose.material3.Switch as M3Switch
@@ -172,6 +177,7 @@ private enum class TVSettingsCategory(
     GAMES(R.string.title_games, Icons.Filled.VideogameAsset),
     CONTROLS(R.string.settings_category_controls, Icons.Filled.SportsEsports),
     ADVANCED(R.string.settings_category_advanced, Icons.Filled.Build),
+    HELP(R.string.settings_category_help, Icons.AutoMirrored.Filled.HelpOutline),
     ABOUT(R.string.settings_title_about, Icons.Filled.Info, MainRoute.SETTINGS_ABOUT),
 }
 
@@ -278,7 +284,7 @@ internal fun SettingsScreen(
                     if (open != null) {
                         OpenedPage(open, actions, pages::close)
                     } else if (page != null) {
-                        SettingsPage(page, actions, onClose = {})
+                        SettingsPage(page, actions, onClose = {}, pages)
                     } else {
                         val onReset = {
                             actions.pages.settingsInteractor.resetAllSettings()
@@ -699,6 +705,22 @@ private fun LazyListScope.settingsRows(
             item("reset") { FactoryResetRow(onReset) }
         }
 
+        TVSettingsCategory.HELP -> {
+            item("report") { HelpRow(HelpAction.REPORT) }
+            item("copy") { HelpRow(HelpAction.COPY_VERSION) }
+            item("log") {
+                PageRow(pages, MainRoute.SETTINGS_LOG, Icons.Filled.Description, R.string.about_log_description)
+            }
+            item("systems") {
+                PageRow(
+                    pages,
+                    MainRoute.SETTINGS_SYSTEMS,
+                    Icons.Filled.VideogameAsset,
+                    R.string.about_systems_description,
+                )
+            }
+        }
+
         // Only a page.
         TVSettingsCategory.ABOUT -> {}
     }
@@ -804,6 +826,18 @@ private fun LazyListScope.heading(label: Int) {
             style = MaterialTheme.typography.titleSmall,
         )
     }
+}
+
+@Composable
+private fun HelpRow(action: HelpAction) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    TVListRow(
+        stringResource(action.title),
+        { scope.launch { action.does(context) } },
+        supporting = stringResource(action.description),
+        icon = action.icon,
+    )
 }
 
 @Composable

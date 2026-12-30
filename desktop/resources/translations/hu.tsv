@@ -5,17 +5,12 @@ Copy	Másolás
 Paste	Beillesztés
 Delete	Törlés
 Select All	Összes kijelölése
-About NeoBandit	A NeoBandit névjegye
-Version %1 (test version)	%1 verzió (tesztverzió)
-Copy version info	Verzióinformáció másolása
-License	Licenc
 Project	Projekt
 Used for	Mire való
 Thank you to everyone behind these projects. NeoBandit wouldn't exist without them.	Köszönet mindenkinek, aki e projektek mögött áll. Nélkülük a NeoBandit nem létezne.
 System	Rendszer
 Core	Mag
 Open its games folder:	A játékmappája megnyitása:
-Emulated systems	Emulált rendszerek
 Every system NeoBandit plays, and the core that emulates it.	Minden rendszer, amelyet a NeoBandit futtat, és az azt emuláló mag.
 Looking for games	Játékok keresése
 Added to favorites	Hozzáadva a kedvencekhez
@@ -299,7 +294,6 @@ Smaller covers	Kisebb borítók
 Toolbar	Eszköztár
 Full screen UI	Teljes képernyős felület
 Keys	Billentyűk
-Show the log	A napló megjelenítése
 None yet	Még nincs
 Play a game from anywhere	Játék indítása bárhonnan
 Start the game again	A játék újrakezdése
@@ -406,9 +400,7 @@ The shader cache is empty	A shader-gyorsítótár üres
 Open the BIOS folder	A BIOS-mappa megnyitása
 Refresh	Frissítés
 Arcade and Neo Geo	Játéktermi és Neo Geo
-Arcade	Játéktermi
 DOS computers	DOS-számítógépek
-Others	Egyéb
 By	Készítette
 For	Ehhez
 Description	Leírás
@@ -416,6 +408,7 @@ Description	Leírás
 Save	Mentés
 Load	Betöltés
 Add another	Még egy hozzáadása
-Copied	Másolva
 Back (hold)	Vissza (nyomva tartva)
-Help	Súgó
+License	Licenc
+Report	Jelentés
+Show	Mutat

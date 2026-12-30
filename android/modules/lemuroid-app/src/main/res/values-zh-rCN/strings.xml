@@ -327,16 +327,11 @@
     <string name="about_features">即时存档、金手指、快进、视频滤镜。\n免费开源。无广告，无跟踪。</string>
     <string name="about_disclaimer">与所模拟机种的制造商无关。名称均为其所有者的商标。不包含任何游戏或 BIOS 文件。</string>
     <string name="about_website">网站</string>
-    <string name="about_wiki_description">如何使用 NeoBandit</string>
     <string name="about_report_problem">报告问题</string>
     <string name="about_report_problem_description">在 GitHub 上提交 issue</string>
     <string name="about_credits">致谢</string>
-    <string name="about_credits_lemuroid">NeoBandit 基于 Swordfish90 及其贡献者开发的 Lemuroid</string>
-    <string name="about_credits_libretro">模拟器核心、游戏数据库和封面来自 libretro 及其作者</string>
     <string name="about_licenses">第三方许可证</string>
     <string name="about_cores">模拟器核心</string>
-    <string name="about_license_noncommercial">非商业用途免费</string>
-    <string name="about_credits_description">Lemuroid、libretro 和模拟器核心</string>
     <string name="settings_title_half_frame_rate">30 FPS 模式</string>
     <string name="settings_description_half_frame_rate">以 30 FPS 运行游戏，减轻负担并节省电量</string>
     <string name="shortcut_menu">打开菜单</string>
@@ -352,7 +347,6 @@
     <string name="settings_gamepad_hide_buttons">点按隐藏按键</string>
     <string name="settings_gamepad_default">默认</string>
     <string name="settings_gamepad_forget">忘记此控制器</string>
-    <string name="about_credits_icons">系统图标：RetroArch 的 Retrosystem (libretro), CC BY 4.0 · BAXY Square, MIT</string>
     <string name="game_menu_cheats">金手指</string>
     <string name="video_filter_warning">中等性能影响\n在性能较弱的设备上可能会使游戏变慢。</string>
     <string name="core_settings_applies_after_reopening">重新打开游戏后生效。</string>
@@ -369,7 +363,6 @@
     <string name="cheats_delete">删除金手指</string>
     <string name="cheats_code_lines">%1$d 行代码</string>
     <string name="cheats_credit">金手指来自 libretro 金手指数据库，CC BY-SA 4.0。部分金手指需重启游戏后才会关闭。</string>
-    <string name="about_credits_cheats">金手指：libretro 金手指数据库 (libretro-database)，CC BY-SA 4.0</string>
     <string name="downloads_cheats">所有游戏的金手指</string>
     <string name="downloads_cores_selected">待下载 %1$d / %2$d</string>
     <string name="cheats_download_notification_title">正在下载金手指</string>
@@ -574,4 +567,16 @@
     <string name="game_menu_quit_message">未保存的进度会丢失。</string>
     <string name="notice_screenshot_saved">截图已保存</string>
     <string name="notice_screenshot_not_saved">无法保存截图</string>
+    <string name="settings_category_help">帮助</string>
+    <string name="about_license">许可证</string>
+    <string name="about_copy_version">复制版本信息</string>
+    <string name="about_copy_version_description">粘贴到您的报告中</string>
+    <string name="about_copied">已复制</string>
+    <string name="about_log">显示日志</string>
+    <string name="about_log_description">应用的运行记录，可附在您的报告中</string>
+    <string name="about_share">分享</string>
+    <string name="about_systems">支持的机种</string>
+    <string name="about_systems_description">每个机种及其核心</string>
+    <string name="about_systems_arcade">街机</string>
+    <string name="about_systems_others">其他</string>
 </resources>

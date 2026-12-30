@@ -30,7 +30,7 @@ NEEDS
 HELP
 Wiki, with everything else:  https://dcxzero.github.io/NeoBandit/wiki/
 Report a problem:            https://github.com/DCXZero/NeoBandit/issues
-                             Please add log.txt: Help > Show the log.
+                             Please add log.txt: Settings > Help > Show the log.
 
 No games or BIOS files are included. NeoBandit is free software: GNU GPL version 3, in LICENSE.txt.
 The licenses of the cores and libraries are in THIRD-PARTY-LICENSES.txt. Based on Lemuroid, by Swordfish90.

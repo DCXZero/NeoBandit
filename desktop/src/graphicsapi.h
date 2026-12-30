@@ -44,6 +44,8 @@ constexpr bool hasGraphicsApi(GraphicsApi api) {
 struct ApiCard {
     /** Empty: games can't be drawn with it here. */
     std::string name;
+    /** Its driver's version, as its maker writes it; Vulkan's only. */
+    std::string driver = {};
     /** What GraphicsApi::Automatic chooses (for Vulkan, see VulkanDevice::isGood). */
     bool good = false;
 };
@@ -59,5 +61,10 @@ ApiCard cardOf(const libretrodroid::Direct3DWindow& window);
 
 /** The names of those that Vulkan or Direct3D can use. It may take a moment: it starts their drivers. */
 std::vector<std::string> graphicsCards();
+
+/** Something draws with these from now on: for the log and the version info. On any thread. */
+void tellGraphics(const std::string& used);
+/** The last ones; empty: nothing was drawn yet. */
+std::string graphicsUsed();
 
 } // namespace app

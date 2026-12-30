@@ -327,16 +327,11 @@
     <string name="about_features">Speicherstände, Cheats, Vorspulen, Videofilter.\nKostenlos und quelloffen. Keine Werbung, kein Tracking.</string>
     <string name="about_disclaimer">Keine Verbindung zu den Herstellern der emulierten Systeme. Ihre Namen sind Marken ihrer Eigentümer. Spiele oder BIOS-Dateien sind nicht enthalten.</string>
     <string name="about_website">Website</string>
-    <string name="about_wiki_description">So verwendest du NeoBandit</string>
     <string name="about_report_problem">Problem melden</string>
     <string name="about_report_problem_description">Ein Issue auf GitHub eröffnen</string>
     <string name="about_credits">Danksagungen</string>
-    <string name="about_credits_lemuroid">NeoBandit basiert auf Lemuroid von Swordfish90 und seinen Mitwirkenden</string>
-    <string name="about_credits_libretro">Emulator-Cores, Spieldatenbanken und Cover von libretro und ihren Autoren</string>
     <string name="about_licenses">Lizenzen von Drittanbietern</string>
     <string name="about_cores">Emulator-Cores</string>
-    <string name="about_license_noncommercial">Kostenlos für nicht-kommerzielle Nutzung</string>
-    <string name="about_credits_description">Lemuroid, libretro und die Emulator-Cores</string>
     <string name="settings_title_half_frame_rate">30-FPS-Modus</string>
     <string name="settings_description_half_frame_rate">Spiele mit 30 FPS laufen lassen: weniger Last und längere Akkulaufzeit</string>
     <string name="shortcut_menu">Menü öffnen</string>
@@ -352,7 +347,6 @@
     <string name="settings_gamepad_hide_buttons">Tippen, um die Tasten auszublenden</string>
     <string name="settings_gamepad_default">Standard</string>
     <string name="settings_gamepad_forget">Diesen Controller vergessen</string>
-    <string name="about_credits_icons">Systemsymbole: Retrosystem (libretro), CC BY 4.0 von RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Cheats</string>
     <string name="video_filter_warning">Mäßige Auswirkung auf die Leistung\nKann Spiele auf schwächeren Geräten verlangsamen.</string>
     <string name="core_settings_applies_after_reopening">Wirkt nach erneutem Öffnen des Spiels.</string>
@@ -369,7 +363,6 @@
     <string name="cheats_delete">Cheat löschen</string>
     <string name="cheats_code_lines">%1$d Codezeilen</string>
     <string name="cheats_credit">Cheats aus der Cheat-Datenbank von libretro, CC BY-SA 4.0. Manche Cheats werden erst nach einem Neustart des Spiels deaktiviert.</string>
-    <string name="about_credits_cheats">Cheats: Cheat-Datenbank von libretro (libretro-database), CC BY-SA 4.0</string>
     <string name="downloads_cheats">Cheats für alle Spiele</string>
     <string name="downloads_cores_selected">%1$d von %2$d zum Herunterladen</string>
     <string name="cheats_download_notification_title">Cheats werden heruntergeladen</string>
@@ -575,4 +568,16 @@
     <string name="game_menu_quit_message">Nicht gespeicherter Fortschritt geht verloren.</string>
     <string name="notice_screenshot_saved">Screenshot gespeichert</string>
     <string name="notice_screenshot_not_saved">Der Screenshot konnte nicht gespeichert werden</string>
+    <string name="settings_category_help">Hilfe</string>
+    <string name="about_license">Lizenzen</string>
+    <string name="about_copy_version">Versionsinfo kopieren</string>
+    <string name="about_copy_version_description">Zum Einfügen in deine Meldung</string>
+    <string name="about_copied">Kopiert</string>
+    <string name="about_log">Protokoll anzeigen</string>
+    <string name="about_log_description">Was die App getan hat, für deine Meldung</string>
+    <string name="about_share">Teilen</string>
+    <string name="about_systems">Emulierte Systeme</string>
+    <string name="about_systems_description">Jedes System mit seinem Core</string>
+    <string name="about_systems_arcade">Arcade</string>
+    <string name="about_systems_others">Weitere</string>
 </resources>

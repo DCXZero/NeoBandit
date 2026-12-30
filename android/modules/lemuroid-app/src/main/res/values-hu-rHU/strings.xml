@@ -313,16 +313,11 @@
     <string name="about_features">Állásmentések, csalások, gyorsítás, videószűrők.\nIngyenes és nyílt forráskódú. Nincs reklám, nincs követés.</string>
     <string name="about_disclaimer">Nem áll kapcsolatban az emulált rendszerek gyártóival. A nevek a tulajdonosaik védjegyei. Játékokat és BIOS-fájlokat nem tartalmaz.</string>
     <string name="about_website">Webhely</string>
-    <string name="about_wiki_description">A NeoBandit használata</string>
     <string name="about_report_problem">Probléma jelentése</string>
     <string name="about_report_problem_description">Hibajegy nyitása a GitHubon</string>
     <string name="about_credits">Köszönetnyilvánítás</string>
-    <string name="about_credits_lemuroid">A NeoBandit a Swordfish90 és közreműködői által készített Lemuroidra épül</string>
-    <string name="about_credits_libretro">Emulátormagok, játékadatbázisok és borítók: a libretro és szerzőik</string>
     <string name="about_licenses">Harmadik felek licencei</string>
     <string name="about_cores">Emulátormagok</string>
-    <string name="about_license_noncommercial">Nem kereskedelmi célra ingyenes</string>
-    <string name="about_credits_description">Lemuroid, libretro és az emulátormagok</string>
     <string name="settings_title_half_frame_rate">30 FPS mód</string>
     <string name="settings_description_half_frame_rate">Könnyebb futás és kisebb akkumulátorhasználat a játékok 30 FPS-sel futtatásával</string>
     <string name="shortcut_menu">Menü megnyitása</string>
@@ -338,7 +333,6 @@
     <string name="settings_gamepad_hide_buttons">Koppints a gombok elrejtéséhez</string>
     <string name="settings_gamepad_default">Alapértelmezett</string>
     <string name="settings_gamepad_forget">Kontroller elfelejtése</string>
-    <string name="about_credits_icons">Rendszerikonok: a RetroArch Retrosystem (libretro), CC BY 4.0 témája · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Csalások</string>
     <string name="video_filter_warning">Mérsékelt hatás a teljesítményre\nLassíthatja a játékokat gyengébb eszközökön.</string>
     <string name="core_settings_applies_after_reopening">A játék újbóli megnyitása után lép életbe.</string>
@@ -355,7 +349,6 @@
     <string name="cheats_delete">Csalás törlése</string>
     <string name="cheats_code_lines">%1$d kódsor</string>
     <string name="cheats_credit">Csalások a libretro csalásadatbázisából, CC BY-SA 4.0. Néhány csalás csak a játék újraindítása után kapcsol ki.</string>
-    <string name="about_credits_cheats">Csalások: a libretro csalásadatbázisa (libretro-database), CC BY-SA 4.0</string>
     <string name="downloads_cheats">Csalások minden játékhoz</string>
     <string name="downloads_cores_selected">%2$d-ből %1$d letöltendő</string>
     <string name="cheats_download_notification_title">Csalások letöltése</string>
@@ -561,4 +554,16 @@
     <string name="game_menu_quit_message">A nem mentett haladás elvész.</string>
     <string name="notice_screenshot_saved">Képernyőkép mentve</string>
     <string name="notice_screenshot_not_saved">A képernyőképet nem sikerült menteni</string>
+    <string name="settings_category_help">Súgó</string>
+    <string name="about_license">Licencek</string>
+    <string name="about_copy_version">Verzióinformáció másolása</string>
+    <string name="about_copy_version_description">Illeszd be a jelentésedbe</string>
+    <string name="about_copied">Másolva</string>
+    <string name="about_log">A napló megjelenítése</string>
+    <string name="about_log_description">Amit az alkalmazás tett, a jelentésedhez</string>
+    <string name="about_share">Megosztás</string>
+    <string name="about_systems">Emulált rendszerek</string>
+    <string name="about_systems_description">Minden rendszer a magjával</string>
+    <string name="about_systems_arcade">Játéktermi</string>
+    <string name="about_systems_others">Egyéb</string>
 </resources>

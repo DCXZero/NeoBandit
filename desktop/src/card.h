@@ -19,6 +19,8 @@ public:
     explicit Card(const QString& title = {});
 
     void row(const QString& name, QWidget* control);
+    /** With a button that does it, and what that is under its name. */
+    void row(const QString& name, const QString& description, QWidget* button);
     /** Makes the controls of every card in it as wide as the one that needs the most, within the limits of a row. */
     static void evenOut(const QWidget& all);
     void add(QWidget* widget);

@@ -5,17 +5,12 @@ Copy	העתקה
 Paste	הדבקה
 Delete	מחיקה
 Select All	בחירת הכול
-About NeoBandit	אודות NeoBandit
-Version %1 (test version)	גרסה %1 (גרסת בדיקה)
-Copy version info	העתקת פרטי הגרסה
-License	רישיון
 Project	פרויקט
 Used for	משמש עבור
 Thank you to everyone behind these projects. NeoBandit wouldn't exist without them.	תודה לכל מי שעומד מאחורי הפרויקטים האלה. בלעדיהם NeoBandit לא היה קיים.
 System	מערכת
 Core	ליבה
 Open its games folder:	פתיחת תיקיית המשחקים שלה:
-Emulated systems	מערכות מדומות
 Every system NeoBandit plays, and the core that emulates it.	כל המערכות ש-NeoBandit מריץ, והליבה שמדמה אותן.
 Looking for games	מתבצע חיפוש משחקים
 Added to favorites	נוסף למועדפים
@@ -299,7 +294,6 @@ Smaller covers	עטיפות קטנות יותר
 Toolbar	סרגל כלים
 Full screen UI	ממשק מסך מלא
 Keys	מקשים
-Show the log	הצגת היומן
 None yet	עוד אין
 Play a game from anywhere	הפעלת משחק מכל מקום
 Start the game again	התחלת המשחק מחדש
@@ -406,9 +400,7 @@ The shader cache is empty	מטמון השיידרים ריק
 Open the BIOS folder	פתיחת תיקיית ה-BIOS
 Refresh	רענון
 Arcade and Neo Geo	ארקייד ו-Neo Geo
-Arcade	ארקייד
 DOS computers	מחשבי DOS
-Others	אחרים
 By	מאת
 For	עבור
 Description	תיאור
@@ -416,6 +408,7 @@ Description	תיאור
 Save	שמור
 Load	טען
 Add another	הוספת עוד אחד
-Copied	הועתק
 Back (hold)	חזרה (לחיצה ארוכה)
-Help	עזרה
+License	רישיון
+Report	דיווח
+Show	הצגה

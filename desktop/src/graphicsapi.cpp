@@ -16,6 +16,7 @@
 #include <SDL3/SDL_power.h>
 
 #include <algorithm>
+#include <mutex>
 
 #include "platform_sdl.h"
 
@@ -69,12 +70,32 @@ std::shared_ptr<const VulkanWindow> vulkanWindow(unsigned long long id, bool vsy
     return result;
 }
 
+namespace {
+
+/** NVIDIA and, on Windows, Intel have their own way to put it in a number. */
+std::string driverVersion(const VkPhysicalDeviceProperties& about) {
+    constexpr uint32_t NVIDIA = 0x10de;
+    const auto version = about.driverVersion;
+    const auto two = [](uint32_t part) { return (part < 10 ? "0" : "") + std::to_string(part); };
+    if (about.vendorID == NVIDIA) return std::to_string(version >> 22) + '.' + two(version >> 14 & 0xff) + '.' + two(version >> 6 & 0xff);
+#ifdef _WIN32
+    constexpr uint32_t INTEL = 0x8086;
+    if (about.vendorID == INTEL) return std::to_string(version >> 14) + '.' + std::to_string(version & 0x3fff);
+#endif
+    return std::to_string(VK_VERSION_MAJOR(version)) + '.' + std::to_string(VK_VERSION_MINOR(version)) + '.' + std::to_string(VK_VERSION_PATCH(version));
+}
+
+std::mutex usedLock;
+std::string used;
+
+} // namespace
+
 ApiCard cardOf(const VulkanWindow& window) {
     try {
         const libretrodroid::VulkanDevice tried(&window, nullptr, false);
         VkPhysicalDeviceProperties about {};
         tried.vk.vkGetPhysicalDeviceProperties(tried.gpu, &about);
-        return {about.deviceName, tried.isGood()};
+        return {about.deviceName, driverVersion(about), tried.isGood()};
     } catch (const std::exception& problem) {
         logLine(std::string("No Vulkan here: ") + problem.what());
         return {};
@@ -107,7 +128,7 @@ std::shared_ptr<const libretrodroid::Direct3DWindow> direct3DWindow(GraphicsApi 
 
 ApiCard cardOf(const libretrodroid::Direct3DWindow& window) {
     const auto name = libretrodroid::direct3DCard(window);
-    return {name, !name.empty()};
+    return {name, {}, !name.empty()};
 }
 
 #else
@@ -133,6 +154,17 @@ std::vector<std::string> graphicsCards() {
     for (auto& name : libretrodroid::direct3DCards()) if (std::find(names.begin(), names.end(), name) == names.end()) names.push_back(std::move(name));
 #endif
     return names;
+}
+
+void tellGraphics(const std::string& now) {
+    logLine("Graphics: " + now);
+    const std::lock_guard guard(usedLock);
+    used = now;
+}
+
+std::string graphicsUsed() {
+    const std::lock_guard guard(usedLock);
+    return used;
 }
 
 } // namespace app

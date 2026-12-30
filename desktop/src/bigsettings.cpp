@@ -28,6 +28,7 @@
 #include "texts.h"
 #include "theme.h"
 #include "translate.h"
+#include "versionreport.h"
 #include "graphicsapi.h"
 
 // The settings of the full-screen UI: the same as those of the settings' window, but for what is only the desktop version's.
@@ -62,7 +63,8 @@ BigScreen::Page BigScreen::categoryPage(int chosen, Surface on) {
         case 3: return gamesPage(on);
         case 4: return controlsPage(on);
         case 5: return advancedPage();
-        default: return aboutPage(on);
+        case 6: return helpPage(on);
+        default: return aboutPage();
     }
 }
 
@@ -792,24 +794,21 @@ BigScreen::Page BigScreen::statesSyncPage(Surface on) {
     return page;
 }
 
-// About
+// Help and About
 
-BigScreen::Page BigScreen::aboutPage(Surface on) {
-    Page page {.title = tls("About")};
-    page.rows.push_back(link("NeoBandit", [this] { open(Surface::Popup, [this] { return aboutApp(); }); }, {}, tl("Version %1").arg(APP_VERSION)));
-    page.rows.back().detail = text("settings_description_about").toStdString();
-    page.rows.push_back(heading(tl("&Help").remove(QRegularExpression("\\(&.\\)|&"))));
-    page.rows.push_back(action("Wiki", [] { QDesktopServices::openUrl(QUrl(WIKI)); }));
-    page.rows.back().detail = text("about_wiki_description").toStdString();
-    page.rows.push_back(action(text("about_report_problem"), [] { QDesktopServices::openUrl(QUrl(PROBLEMS_PAGE)); }));
-    page.rows.back().detail = text("about_report_problem_description").toStdString();
-    page.rows.push_back(action(tl("Copy version info"), [this] {
-        QGuiApplication::clipboard()->setText(versionReport());
+BigScreen::Page BigScreen::helpPage(Surface on) {
+    Page page {.title = tls("Help")};
+    const auto add = [&page](Row row, const char* description) {
+        row.detail = text(description).toStdString();
+        page.rows.push_back(std::move(row));
+    };
+    add(action(text("about_report_problem"), [] { QDesktopServices::openUrl(QUrl(PROBLEMS_PAGE)); }), "about_report_problem_description");
+    add(action(tl("Copy version info"), [this] {
+        QGuiApplication::clipboard()->setText(versionReport(window.settings, window.gamepads, true));
         toast(tl("Copied"));
-    }));
-    page.rows.push_back(link(tl("Show the &log").remove('&'), [this] { open(Surface::Popup, [this] { return logPage(); }); }));
-    page.rows.push_back(action(tl("Check for updates"), [this] { window.checkForUpdates(true); }));
-    page.rows.push_back(link(tl("Emulated systems"), [this, on] {
+    }), "about_copy_version_description");
+    add(link(tl("Show the log"), [this] { open(Surface::Popup, [this] { return logPage(); }); }), "about_log_description");
+    add(link(tl("Emulated systems"), [this, on] {
         open(on, [this] {
             Page page {.title = tls("Emulated systems")};
             for (const auto& maker : systemsByMaker()) {
@@ -824,21 +823,20 @@ BigScreen::Page BigScreen::aboutPage(Surface on) {
             }
             return page;
         });
-    }));
+    }), "about_systems_description");
     return page;
 }
 
-/** As the window's About. */
-BigScreen::Page BigScreen::aboutApp() {
-    Page page {.title = "NeoBandit", .subtitle = versionLine().toStdString(), .picture = "app", .dialog = true};
+/** As the window's. */
+BigScreen::Page BigScreen::aboutPage() {
+    Page page {.title = "NeoBandit", .subtitle = (tl("Version %1").arg(APP_VERSION) + '\n' + text("about_developer").arg("DCXZero")).toStdString(), .picture = "app", .about = true};
     page.rows.push_back(note(text("about_description")));
     page.rows.back().strong = true;
     page.rows.push_back(note(text("about_features")));
-    page.rows.push_back(note(text("about_disclaimer")));
     page.rows.push_back(action(text("about_website"), [] { QDesktopServices::openUrl(QUrl(WEBSITE)); }, "website"));
-    page.rows.push_back(action("GitHub", [] { QDesktopServices::openUrl(QUrl(PROJECT_PAGE)); }, "source"));
     page.rows.push_back(action(tl("Credits"), [this] { open(Surface::Popup, [this] { return creditsPage(); }); }, "credits"));
-    page.rows.push_back(action(tl("License"), [this] { open(Surface::Popup, [this] { return licensePage(); }); }, "license"));
+    page.rows.push_back(action(tl("Licenses"), [this] { open(Surface::Popup, [this] { return licensePage(); }); }, "license"));
+    page.rows.push_back(note(text("about_disclaimer")));
     return page;
 }
 
@@ -873,7 +871,7 @@ BigScreen::Page BigScreen::creditsPage() {
 }
 
 BigScreen::Page BigScreen::licensePage() {
-    Page page {.title = tls("License"), .subtitle = "NeoBandit"};
+    Page page {.title = tls("Licenses"), .subtitle = "NeoBandit"};
     page.rows.push_back(link(tl("Third-party licenses"), [this] { open(Surface::Popup, [this] { return othersLicensesPage(); }); }));
     QFile file(":/data/COPYING");
     if (file.open(QIODevice::ReadOnly)) addText(page, QString::fromUtf8(file.readAll()));
@@ -916,7 +914,7 @@ BigScreen::Page BigScreen::othersLicensesPage() {
 /** What to look at when something goes wrong: what's newest is first. */
 BigScreen::Page BigScreen::logPage() {
     constexpr int MOST_LINES = 200;
-    Page page {.title = tl("Show the &log").remove('&').toStdString()};
+    Page page {.title = tls("Show the log")};
     const auto path = QString::fromStdString(window.data.logFile());
     page.rows.push_back(action(tl("Show in its folder"), [path] { showInFolder(path); }, "open"));
     QFile file(path);

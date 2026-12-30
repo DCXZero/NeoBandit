@@ -328,16 +328,11 @@
     <string name="about_features">Tilatallennukset, huijauskoodit, pikakelaus, videosuodattimet.\nIlmainen ja avoimen lähdekoodin. Ei mainoksia, ei seurantaa.</string>
     <string name="about_disclaimer">Ei yhteyttä emuloitujen järjestelmien valmistajiin. Nimet ovat omistajiensa tavaramerkkejä. Pelejä tai BIOS-tiedostoja ei sisälly mukaan.</string>
     <string name="about_website">Verkkosivusto</string>
-    <string name="about_wiki_description">NeoBanditin käyttöohje</string>
     <string name="about_report_problem">Ilmoita ongelmasta</string>
     <string name="about_report_problem_description">Avaa issue GitHubissa</string>
     <string name="about_credits">Kiitokset</string>
-    <string name="about_credits_lemuroid">NeoBandit perustuu Swordfish90:n ja sen avustajien Lemuroidiin</string>
-    <string name="about_credits_libretro">Emulaattoriytimet, pelitietokannat ja kannet: libretro ja niiden tekijät</string>
     <string name="about_licenses">Kolmansien osapuolten lisenssit</string>
     <string name="about_cores">Emulaattoriytimet</string>
-    <string name="about_license_noncommercial">Ilmainen ei-kaupalliseen käyttöön</string>
-    <string name="about_credits_description">Lemuroid, libretro ja emulaattoriytimet</string>
     <string name="settings_title_half_frame_rate">30 FPS -tila</string>
     <string name="settings_description_half_frame_rate">Kevennä pelejä ja säästä akkua ajamalla ne 30 FPS:n nopeudella</string>
     <string name="shortcut_menu">Avaa valikko</string>
@@ -353,7 +348,6 @@
     <string name="settings_gamepad_hide_buttons">Piilota painikkeet napauttamalla</string>
     <string name="settings_gamepad_default">Oletus</string>
     <string name="settings_gamepad_forget">Unohda tämä ohjain</string>
-    <string name="about_credits_icons">Järjestelmäkuvakkeet: RetroArchin Retrosystem (libretro), CC BY 4.0 · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Huijauskoodit</string>
     <string name="video_filter_warning">Kohtalainen vaikutus suorituskykyyn\nVoi hidastaa pelejä heikommilla laitteilla.</string>
     <string name="core_settings_applies_after_reopening">Tulee voimaan, kun peli avataan uudelleen.</string>
@@ -370,7 +364,6 @@
     <string name="cheats_delete">Poista huijauskoodi</string>
     <string name="cheats_code_lines">%1$d koodiriviä</string>
     <string name="cheats_credit">Huijauskoodit libretron koodiluettelosta, CC BY-SA 4.0. Jotkin koodit poistuvat käytöstä vasta, kun peli käynnistetään uudelleen.</string>
-    <string name="about_credits_cheats">Huijauskoodit: libretron koodiluettelo (libretro-database), CC BY-SA 4.0</string>
     <string name="downloads_cheats">Huijauskoodit kaikille peleille</string>
     <string name="downloads_cores_selected">Ladattavana %1$d / %2$d</string>
     <string name="cheats_download_notification_title">Ladataan huijauskoodeja</string>
@@ -576,4 +569,16 @@
     <string name="game_menu_quit_message">Tallentamaton edistyminen menetetään.</string>
     <string name="notice_screenshot_saved">Kuvakaappaus tallennettu</string>
     <string name="notice_screenshot_not_saved">Kuvakaappausta ei voitu tallentaa</string>
+    <string name="settings_category_help">Ohje</string>
+    <string name="about_license">Lisenssit</string>
+    <string name="about_copy_version">Kopioi versiotiedot</string>
+    <string name="about_copy_version_description">Liitä ne ilmoitukseesi</string>
+    <string name="about_copied">Kopioitu</string>
+    <string name="about_log">Näytä loki</string>
+    <string name="about_log_description">Mitä sovellus teki, liitettäväksi ilmoitukseesi</string>
+    <string name="about_share">Jaa</string>
+    <string name="about_systems">Emuloidut järjestelmät</string>
+    <string name="about_systems_description">Jokainen järjestelmä ja sen ydin</string>
+    <string name="about_systems_arcade">Kolikkopelit</string>
+    <string name="about_systems_others">Muut</string>
 </resources>

@@ -327,16 +327,11 @@
     <string name="about_features">حالات الحفظ والغش والتسريع ومرشحات الفيديو.\nمجاني ومفتوح المصدر. بلا إعلانات وبلا تتبع.</string>
     <string name="about_disclaimer">لا علاقة له بصانعي الأنظمة التي يحاكيها. الأسماء علامات تجارية لأصحابها. لا يتضمن ألعابًا أو ملفات BIOS.</string>
     <string name="about_website">الموقع الإلكتروني</string>
-    <string name="about_wiki_description">كيفية استخدام NeoBandit</string>
     <string name="about_report_problem">الإبلاغ عن مشكلة</string>
     <string name="about_report_problem_description">افتح مشكلة على GitHub</string>
     <string name="about_credits">شكر وتقدير</string>
-    <string name="about_credits_lemuroid">NeoBandit مبني على Lemuroid من Swordfish90 والمساهمين فيه</string>
-    <string name="about_credits_libretro">نوى المحاكيات وقواعد بيانات الألعاب والأغلفة من libretro ومؤلفيها</string>
     <string name="about_licenses">تراخيص الأطراف الثالثة</string>
     <string name="about_cores">نوى المحاكيات</string>
-    <string name="about_license_noncommercial">مجاني للاستخدام غير التجاري</string>
-    <string name="about_credits_description">Lemuroid وlibretro ونوى المحاكيات</string>
     <string name="settings_title_half_frame_rate">وضع 30 FPS</string>
     <string name="settings_description_half_frame_rate">اجعل الألعاب أخف ووفّر البطارية بتشغيلها بمعدل 30 FPS</string>
     <string name="shortcut_menu">فتح القائمة</string>
@@ -352,7 +347,6 @@
     <string name="settings_gamepad_hide_buttons">اضغط لإخفاء أزراره</string>
     <string name="settings_gamepad_default">افتراضي</string>
     <string name="settings_gamepad_forget">نسيان ذراع التحكم هذا</string>
-    <string name="about_credits_icons">أيقونات الأنظمة: Retrosystem (libretro), CC BY 4.0 من RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">الغش</string>
     <string name="video_filter_warning">تأثير متوسط على الأداء\nقد يبطئ الألعاب على الأجهزة الأضعف.</string>
     <string name="core_settings_applies_after_reopening">يُطبَّق بعد إعادة فتح اللعبة.</string>
@@ -369,7 +363,6 @@
     <string name="cheats_delete">حذف كود الغش</string>
     <string name="cheats_code_lines">أسطر الكود: %1$d</string>
     <string name="cheats_credit">أكواد الغش من قاعدة بيانات الغش في libretro، CC BY-SA 4.0. بعض الأكواد لا تتوقف إلا بعد إعادة تشغيل اللعبة.</string>
-    <string name="about_credits_cheats">أكواد الغش: قاعدة بيانات الغش في libretro (libretro-database)، CC BY-SA 4.0</string>
     <string name="downloads_cheats">أكواد الغش لكل الألعاب</string>
     <string name="downloads_cores_selected">للتنزيل: %1$d من %2$d</string>
     <string name="cheats_download_notification_title">جارٍ تنزيل أكواد الغش</string>
@@ -579,4 +572,16 @@
     <string name="game_menu_quit_message">سيُفقد التقدم غير المحفوظ.</string>
     <string name="notice_screenshot_saved">حُفظت لقطة الشاشة</string>
     <string name="notice_screenshot_not_saved">تعذر حفظ لقطة الشاشة</string>
+    <string name="settings_category_help">مساعدة</string>
+    <string name="about_license">التراخيص</string>
+    <string name="about_copy_version">نسخ معلومات الإصدار</string>
+    <string name="about_copy_version_description">الصقها في بلاغك</string>
+    <string name="about_copied">تم النسخ</string>
+    <string name="about_log">إظهار السجل</string>
+    <string name="about_log_description">ما فعله التطبيق، لإضافته إلى بلاغك</string>
+    <string name="about_share">مشاركة</string>
+    <string name="about_systems">الأنظمة المحاكاة</string>
+    <string name="about_systems_description">كل نظام مع نواته</string>
+    <string name="about_systems_arcade">الأركيد</string>
+    <string name="about_systems_others">أخرى</string>
 </resources>

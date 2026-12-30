@@ -55,6 +55,7 @@ DrawnWith WindowGraphics::choose(GraphicsApi wanted, const std::string& card, bo
         if (automatic) startsOf(api).cancel();
         if (!fits()) continue;
         with.card = known[api].name;
+        with.driver = known[api].driver;
         return with;
     }
     return {};

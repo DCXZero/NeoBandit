@@ -1,6 +1,7 @@
 package com.swordfish.lemuroid.app.mobile.feature.settings.general
 
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.HelpOutline
 import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.Info
@@ -75,6 +76,14 @@ fun SettingsScreen(
                 Icons.Filled.Build,
                 R.string.settings_title_first_launch_setup,
                 R.string.settings_title_reset_settings,
+            )
+            Category(
+                navController,
+                MainRoute.SETTINGS_HELP,
+                Icons.AutoMirrored.Filled.HelpOutline,
+                R.string.about_report_problem,
+                R.string.about_log,
+                R.string.about_systems,
             )
             Category(
                 navController,

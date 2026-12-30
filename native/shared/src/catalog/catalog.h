@@ -20,7 +20,7 @@ namespace lemuroid::catalog {
 struct Core {
     std::string id;               // e.g. "FCEUMM"
     std::string coreName;         // libretro name, e.g. "fceumm"
-    std::string displayName;      // e.g. "FCEUmm"
+    std::string displayName;      // RetroArch's, which its folders have too, e.g. "FCEUmm"
     std::string libretroFileName; // Android library, e.g. "libfceumm_libretro_android.so"
 };
 

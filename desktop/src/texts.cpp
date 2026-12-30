@@ -101,13 +101,6 @@ QString fullSystemName(const lemuroid::catalog::GameSystem& system) {
 
 QString coreTitle(const lemuroid::catalog::GameSystem& system) {
     const auto& id = system.cores.front().coreId;
-    // As in the credits; the catalog has shorter ones.
-    static const QHash<QString, QString> names = {
-        {"MUPEN64_PLUS_NEXT", "Mupen64Plus-Next"}, {"PCSX_REARMED", "PCSX-ReARMed"}, {"FBNEO", "FinalBurn Neo"}, {"MAME2003PLUS", "MAME 2003-Plus"},
-        {"MEDNAFEN_PCE_FAST", "Beetle PCE Fast"}, {"MEDNAFEN_NGP", "Beetle NeoPop"}, {"DOSBOX_PURE", "DOSBox Pure"},
-    };
-    const auto name = names.value(QString::fromStdString(id));
-    if (!name.isEmpty()) return name;
     const auto* core = lemuroid::catalog::findCore(id);
     return core != nullptr ? QString::fromStdString(core->displayName) : QString::fromStdString(id);
 }

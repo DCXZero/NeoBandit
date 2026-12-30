@@ -121,8 +121,13 @@ qt_add_executable(neobandit WIN32
         src/touchdialog.cpp
         src/theme.cpp
         src/updates.cpp
+        src/versionreport.cpp
 )
 target_compile_options(neobandit PRIVATE -Wall -Wextra)
+# The cores that go with this version: the same ones in every release.
+file(STRINGS ${REPO}/android/modules/retrograde-app-shared/src/main/java/com/swordfish/lemuroid/lib/core/CoresRelease.kt CORES_VERSION REGEX "const val VERSION = ")
+string(REGEX REPLACE ".*\"(.*)\".*" "\\1" CORES_VERSION "${CORES_VERSION}")
+set_source_files_properties(src/versionreport.cpp PROPERTIES COMPILE_DEFINITIONS CORES_VERSION="${CORES_VERSION}")
 # Cloud saves: a "Desktop app" client from Google Cloud, of the project that Android's is in. Without it the app doesn't offer them.
 set(NEOBANDIT_GOOGLE_CLIENT_ID "" CACHE STRING "Google's client id")
 set(NEOBANDIT_GOOGLE_CLIENT_SECRET "" CACHE STRING "Google's client secret, which isn't really one in a program people have")

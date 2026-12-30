@@ -5,17 +5,12 @@ Copy	Kopyala
 Paste	Yapıştır
 Delete	Sil
 Select All	Tümünü seç
-About NeoBandit	NeoBandit hakkında
-Version %1 (test version)	Sürüm %1 (deneme sürümü)
-Copy version info	Sürüm bilgisini kopyala
-License	Lisans
 Project	Proje
 Used for	Kullanım amacı
 Thank you to everyone behind these projects. NeoBandit wouldn't exist without them.	Bu projelerin arkasındaki herkese teşekkürler. Onlar olmasa NeoBandit olmazdı.
 System	Sistem
 Core	Çekirdek
 Open its games folder:	Oyun klasörünü aç:
-Emulated systems	Emüle edilen sistemler
 Every system NeoBandit plays, and the core that emulates it.	NeoBandit'in çalıştırdığı tüm sistemler ve onları emüle eden çekirdek.
 Looking for games	Oyunlar aranıyor
 Added to favorites	Favorilere eklendi
@@ -299,7 +294,6 @@ Smaller covers	Daha küçük kapaklar
 Toolbar	Araç çubuğu
 Full screen UI	Tam ekran arayüzü
 Keys	Tuşlar
-Show the log	Günlüğü göster
 None yet	Henüz yok
 Play a game from anywhere	Herhangi bir yerden oyun oyna
 Start the game again	Oyunu yeniden başlat
@@ -406,9 +400,7 @@ The shader cache is empty	Gölgelendirici önbelleği boş
 Open the BIOS folder	BIOS klasörünü aç
 Refresh	Yenile
 Arcade and Neo Geo	Arcade ve Neo Geo
-Arcade	Arcade
 DOS computers	DOS bilgisayarları
-Others	Diğerleri
 By	Yapan
 For	Şunun için
 Description	Açıklama
@@ -416,6 +408,7 @@ Description	Açıklama
 Save	Kaydet
 Load	Yükle
 Add another	Bir tane daha ekle
-Copied	Kopyalandı
 Back (hold)	Geri (basılı tut)
-Help	Yardım
+License	Lisans
+Report	Bildir
+Show	Göster

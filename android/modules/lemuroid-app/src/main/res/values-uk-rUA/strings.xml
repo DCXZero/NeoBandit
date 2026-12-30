@@ -327,16 +327,11 @@
     <string name="about_features">Збереження станів, чити, прискорення, відеофільтри.\nБезкоштовно, з відкритим кодом. Без реклами й стеження.</string>
     <string name="about_disclaimer">Не пов\'язаний із виробниками систем, які емулює. Назви є товарними знаками їхніх власників. Ігри та файли BIOS не входять до складу.</string>
     <string name="about_website">Вебсайт</string>
-    <string name="about_wiki_description">Як користуватися NeoBandit</string>
     <string name="about_report_problem">Повідомити про проблему</string>
     <string name="about_report_problem_description">Відкрити issue на GitHub</string>
     <string name="about_credits">Подяки</string>
-    <string name="about_credits_lemuroid">NeoBandit створено на основі Lemuroid від Swordfish90 та його учасників</string>
-    <string name="about_credits_libretro">Ядра емуляторів, бази даних ігор і обкладинки — від libretro та їхніх авторів</string>
     <string name="about_licenses">Ліцензії сторонніх проєктів</string>
     <string name="about_cores">Ядра емуляторів</string>
-    <string name="about_license_noncommercial">Безкоштовно для некомерційного використання</string>
-    <string name="about_credits_description">Lemuroid, libretro та ядра емуляторів</string>
     <string name="settings_title_half_frame_rate">Режим 30 FPS</string>
     <string name="settings_description_half_frame_rate">Зменште навантаження й заощадьте батарею, запускаючи ігри з частотою 30 FPS</string>
     <string name="shortcut_menu">Відкрити меню</string>
@@ -352,7 +347,6 @@
     <string name="settings_gamepad_hide_buttons">Торкніться, щоб сховати кнопки</string>
     <string name="settings_gamepad_default">За замовчуванням</string>
     <string name="settings_gamepad_forget">Забути цей контролер</string>
-    <string name="about_credits_icons">Значки систем: Retrosystem (libretro), CC BY 4.0 з RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Чити</string>
     <string name="video_filter_warning">Помірний вплив на продуктивність\nМоже сповільнити ігри на слабших пристроях.</string>
     <string name="core_settings_applies_after_reopening">Застосовується після повторного відкриття гри.</string>
@@ -369,7 +363,6 @@
     <string name="cheats_delete">Видалити чит</string>
     <string name="cheats_code_lines">Рядків коду: %1$d</string>
     <string name="cheats_credit">Чити з бази читів libretro, CC BY-SA 4.0. Деякі чити вимикаються лише після перезапуску гри.</string>
-    <string name="about_credits_cheats">Чити: база читів libretro (libretro-database), CC BY-SA 4.0</string>
     <string name="downloads_cheats">Чити для всіх ігор</string>
     <string name="downloads_cores_selected">До завантаження: %1$d з %2$d</string>
     <string name="cheats_download_notification_title">Завантаження читів</string>
@@ -577,4 +570,16 @@
     <string name="game_menu_quit_message">Незбережений прогрес буде втрачено.</string>
     <string name="notice_screenshot_saved">Знімок екрана збережено</string>
     <string name="notice_screenshot_not_saved">Не вдалося зберегти знімок екрана</string>
+    <string name="settings_category_help">Допомога</string>
+    <string name="about_license">Ліцензії</string>
+    <string name="about_copy_version">Копіювати дані про версію</string>
+    <string name="about_copy_version_description">Вставте їх у своє повідомлення</string>
+    <string name="about_copied">Скопійовано</string>
+    <string name="about_log">Показати журнал</string>
+    <string name="about_log_description">Що робив застосунок, для вашого повідомлення</string>
+    <string name="about_share">Поділитися</string>
+    <string name="about_systems">Емульовані системи</string>
+    <string name="about_systems_description">Кожна система та її ядро</string>
+    <string name="about_systems_arcade">Аркади</string>
+    <string name="about_systems_others">Інші</string>
 </resources>

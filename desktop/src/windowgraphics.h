@@ -21,8 +21,8 @@ struct DrawnWith {
     GraphicsApi api = GraphicsApi::OpenGL;
     std::shared_ptr<const libretrodroid::VulkanWindow> vulkan;
     std::shared_ptr<const libretrodroid::Direct3DWindow> direct3D;
-    /** The graphics card's name. */
-    std::string card;
+    /** The graphics card's name, and its driver's version if it's known. */
+    std::string card, driver;
     unsigned long long window = 0;
     bool vsync = true;
     explicit operator bool() const { return api != GraphicsApi::OpenGL; }

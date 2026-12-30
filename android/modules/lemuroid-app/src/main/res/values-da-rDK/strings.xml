@@ -327,16 +327,11 @@
     <string name="about_features">Gemte tilstande, snydekoder, hurtig fremspoling, videofiltre.\nGratis og open source. Ingen reklamer, ingen sporing.</string>
     <string name="about_disclaimer">Ikke tilknyttet producenterne af de systemer, den emulerer. Navnene er deres ejeres varemærker. Spil og BIOS-filer følger ikke med.</string>
     <string name="about_website">Websted</string>
-    <string name="about_wiki_description">Sådan bruger du NeoBandit</string>
     <string name="about_report_problem">Rapportér et problem</string>
     <string name="about_report_problem_description">Opret et issue på GitHub</string>
     <string name="about_credits">Tak til</string>
-    <string name="about_credits_lemuroid">NeoBandit bygger på Lemuroid af Swordfish90 og dets bidragydere</string>
-    <string name="about_credits_libretro">Emulatorkerner, spildatabaser og covers fra libretro og deres forfattere</string>
     <string name="about_licenses">Tredjepartslicenser</string>
     <string name="about_cores">Emulatorkerner</string>
-    <string name="about_license_noncommercial">Gratis til ikke-kommerciel brug</string>
-    <string name="about_credits_description">Lemuroid, libretro og emulatorkernerne</string>
     <string name="settings_title_half_frame_rate">30 FPS-tilstand</string>
     <string name="settings_description_half_frame_rate">Gør spil lettere og spar batteri ved at køre dem ved 30 FPS</string>
     <string name="shortcut_menu">Åbn menu</string>
@@ -352,7 +347,6 @@
     <string name="settings_gamepad_hide_buttons">Tryk for at skjule knapperne</string>
     <string name="settings_gamepad_default">Standard</string>
     <string name="settings_gamepad_forget">Glem denne controller</string>
-    <string name="about_credits_icons">Systemikoner: RetroArchs Retrosystem (libretro), CC BY 4.0 · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Snydekoder</string>
     <string name="video_filter_warning">Moderat påvirkning af ydeevnen\nKan gøre spil langsommere på svagere enheder.</string>
     <string name="core_settings_applies_after_reopening">Træder i kraft, når spillet åbnes igen.</string>
@@ -369,7 +363,6 @@
     <string name="cheats_delete">Slet snydekode</string>
     <string name="cheats_code_lines">%1$d kodelinjer</string>
     <string name="cheats_credit">Snydekoder fra libretros snydekodedatabase, CC BY-SA 4.0. Nogle snydekoder slås først fra, når spillet genstartes.</string>
-    <string name="about_credits_cheats">Snydekoder: libretros snydekodedatabase (libretro-database), CC BY-SA 4.0</string>
     <string name="downloads_cheats">Snydekoder til alle spil</string>
     <string name="downloads_cores_selected">%1$d af %2$d skal downloades</string>
     <string name="cheats_download_notification_title">Downloader snydekoder</string>
@@ -575,4 +568,16 @@
     <string name="game_menu_quit_message">Ikke-gemte fremskridt går tabt.</string>
     <string name="notice_screenshot_saved">Skærmbillede gemt</string>
     <string name="notice_screenshot_not_saved">Skærmbilledet kunne ikke gemmes</string>
+    <string name="settings_category_help">Hjælp</string>
+    <string name="about_license">Licenser</string>
+    <string name="about_copy_version">Kopiér versionsoplysninger</string>
+    <string name="about_copy_version_description">Indsæt dem i din rapport</string>
+    <string name="about_copied">Kopieret</string>
+    <string name="about_log">Vis loggen</string>
+    <string name="about_log_description">Hvad appen gjorde, til din rapport</string>
+    <string name="about_share">Del</string>
+    <string name="about_systems">Emulerede systemer</string>
+    <string name="about_systems_description">Hvert system med sin kerne</string>
+    <string name="about_systems_arcade">Arcade</string>
+    <string name="about_systems_others">Andre</string>
 </resources>

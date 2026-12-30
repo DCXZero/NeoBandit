@@ -327,16 +327,11 @@
     <string name="about_features">Сачувана стања, шифре, убрзавање, видео филтери.\nБесплатно и отвореног кода. Без реклама, без праћења.</string>
     <string name="about_disclaimer">Није повезан са произвођачима система које емулира. Називи су жигови својих власника. Игре и BIOS датотеке нису укључене.</string>
     <string name="about_website">Веб-сајт</string>
-    <string name="about_wiki_description">Како се користи NeoBandit</string>
     <string name="about_report_problem">Пријави проблем</string>
     <string name="about_report_problem_description">Отвори issue на GitHub-у</string>
     <string name="about_credits">Захвалнице</string>
-    <string name="about_credits_lemuroid">NeoBandit је заснован на Lemuroid-у који су направили Swordfish90 и сарадници</string>
-    <string name="about_credits_libretro">Језгра емулатора, базе података игара и омоти од libretro-а и њихових аутора</string>
     <string name="about_licenses">Лиценце трећих страна</string>
     <string name="about_cores">Језгра емулатора</string>
-    <string name="about_license_noncommercial">Бесплатно за некомерцијалну употребу</string>
-    <string name="about_credits_description">Lemuroid, libretro и језгра емулатора</string>
     <string name="settings_title_half_frame_rate">Режим 30 FPS</string>
     <string name="settings_description_half_frame_rate">Олакшајте игре и уштедите батерију покрећући их на 30 FPS</string>
     <string name="shortcut_menu">Отвори мени</string>
@@ -352,7 +347,6 @@
     <string name="settings_gamepad_hide_buttons">Додирните да сакријете тастере</string>
     <string name="settings_gamepad_default">Подразумевано</string>
     <string name="settings_gamepad_forget">Заборави овај контролер</string>
-    <string name="about_credits_icons">Иконе система: Retrosystem (libretro), CC BY 4.0 из RetroArch-а · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Варалице</string>
     <string name="video_filter_warning">Умерен утицај на перформансе\nМоже да успори игре на слабијим уређајима.</string>
     <string name="core_settings_applies_after_reopening">Примењује се након поновног отварања игре.</string>
@@ -369,7 +363,6 @@
     <string name="cheats_delete">Избриши варалицу</string>
     <string name="cheats_code_lines">Редова кода: %1$d</string>
     <string name="cheats_credit">Варалице из базе варалица libretro, CC BY-SA 4.0. Неке варалице се искључују тек после поновног покретања игре.</string>
-    <string name="about_credits_cheats">Варалице: база варалица libretro (libretro-database), CC BY-SA 4.0</string>
     <string name="downloads_cheats">Варалице за све игре</string>
     <string name="downloads_cores_selected">За преузимање: %1$d од %2$d</string>
     <string name="cheats_download_notification_title">Преузимање варалица</string>
@@ -576,4 +569,16 @@
     <string name="game_menu_quit_message">Несачувани напредак биће изгубљен.</string>
     <string name="notice_screenshot_saved">Снимак екрана је сачуван</string>
     <string name="notice_screenshot_not_saved">Снимак екрана није могао да се сачува</string>
+    <string name="settings_category_help">Помоћ</string>
+    <string name="about_license">Лиценце</string>
+    <string name="about_copy_version">Копирај податке о верзији</string>
+    <string name="about_copy_version_description">Налепите их у свој извештај</string>
+    <string name="about_copied">Копирано</string>
+    <string name="about_log">Прикажи дневник</string>
+    <string name="about_log_description">Шта је апликација радила, за ваш извештај</string>
+    <string name="about_share">Дели</string>
+    <string name="about_systems">Емулирани системи</string>
+    <string name="about_systems_description">Сваки систем са својим језгром</string>
+    <string name="about_systems_arcade">Аркаде</string>
+    <string name="about_systems_others">Остало</string>
 </resources>

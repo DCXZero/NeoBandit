@@ -5,17 +5,12 @@ Copy	复制
 Paste	粘贴
 Delete	删除
 Select All	全选
-About NeoBandit	关于 NeoBandit
-Version %1 (test version)	版本 %1（测试版）
-Copy version info	复制版本信息
-License	许可证
 Project	项目
 Used for	用途
 Thank you to everyone behind these projects. NeoBandit wouldn't exist without them.	感谢这些项目背后的每一个人。没有他们就没有 NeoBandit。
 System	机种
 Core	核心
 Open its games folder:	打开它的游戏文件夹：
-Emulated systems	支持的机种
 Every system NeoBandit plays, and the core that emulates it.	NeoBandit 能运行的所有机种，以及模拟它们的核心。
 Looking for games	正在查找游戏
 Added to favorites	已添加到收藏
@@ -299,7 +294,6 @@ Smaller covers	缩小封面
 Toolbar	工具栏
 Full screen UI	全屏界面
 Keys	按键
-Show the log	显示日志
 None yet	暂无
 Play a game from anywhere	运行任意位置的游戏
 Start the game again	重新开始游戏
@@ -406,9 +400,7 @@ The shader cache is empty	着色器缓存为空
 Open the BIOS folder	打开 BIOS 文件夹
 Refresh	刷新
 Arcade and Neo Geo	街机和 Neo Geo
-Arcade	街机
 DOS computers	DOS 电脑
-Others	其他
 By	作者
 For	用于
 Description	说明
@@ -416,6 +408,7 @@ Description	说明
 Save	保存
 Load	载入
 Add another	再添加一个
-Copied	已复制
 Back (hold)	返回（长按）
-Help	帮助
+License	许可证
+Report	报告
+Show	显示

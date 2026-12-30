@@ -176,8 +176,8 @@ private:
     Page controlsPage(Surface on);
     Page drivePage(Surface on);
     Page advancedPage();
-    Page aboutPage(Surface on);
-    Page aboutApp();
+    Page helpPage(Surface on);
+    Page aboutPage();
     Page categoryPage(int category, Surface on);
     /** Each with its own page. */
     Page systemsPage(const QString& title, Surface on, const std::function<Page(const lemuroid::catalog::GameSystem&, Surface)>& page);

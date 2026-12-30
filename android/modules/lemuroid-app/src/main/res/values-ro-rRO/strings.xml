@@ -315,16 +315,11 @@
     <string name="about_features">Stări salvate, coduri, derulare rapidă, filtre video.\nGratuită și cu sursă deschisă. Fără reclame, fără urmărire.</string>
     <string name="about_disclaimer">Fără legătură cu producătorii sistemelor emulate. Numele sunt mărci ale proprietarilor lor. Nu sunt incluse jocuri sau fișiere BIOS.</string>
     <string name="about_website">Site web</string>
-    <string name="about_wiki_description">Cum se folosește NeoBandit</string>
     <string name="about_report_problem">Raportează o problemă</string>
     <string name="about_report_problem_description">Deschide un issue pe GitHub</string>
     <string name="about_credits">Mulțumiri</string>
-    <string name="about_credits_lemuroid">NeoBandit are la bază Lemuroid de Swordfish90 și contributorii săi</string>
-    <string name="about_credits_libretro">Nuclee de emulator, baze de date de jocuri și coperți de la libretro și autorii lor</string>
     <string name="about_licenses">Licențe ale terților</string>
     <string name="about_cores">Nuclee de emulator</string>
-    <string name="about_license_noncommercial">Gratuit pentru uz necomercial</string>
-    <string name="about_credits_description">Lemuroid, libretro și nucleele de emulator</string>
     <string name="settings_title_half_frame_rate">Mod 30 FPS</string>
     <string name="settings_description_half_frame_rate">Fă jocurile mai ușoare și economisește bateria rulându-le la 30 FPS</string>
     <string name="shortcut_menu">Deschide meniul</string>
@@ -340,7 +335,6 @@
     <string name="settings_gamepad_hide_buttons">Atinge pentru a ascunde butoanele</string>
     <string name="settings_gamepad_default">Implicit</string>
     <string name="settings_gamepad_forget">Uită acest controller</string>
-    <string name="about_credits_icons">Pictogramele sistemelor: Retrosystem (libretro), CC BY 4.0 din RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Trucuri</string>
     <string name="video_filter_warning">Impact moderat asupra performanței\nPoate încetini jocurile pe dispozitive mai slabe.</string>
     <string name="core_settings_applies_after_reopening">Se aplică după redeschiderea jocului.</string>
@@ -357,7 +351,6 @@
     <string name="cheats_delete">Șterge trucul</string>
     <string name="cheats_code_lines">%1$d rânduri de cod</string>
     <string name="cheats_credit">Trucuri din baza de date de trucuri libretro, CC BY-SA 4.0. Unele trucuri se dezactivează doar după repornirea jocului.</string>
-    <string name="about_credits_cheats">Trucuri: baza de date de trucuri libretro (libretro-database), CC BY-SA 4.0</string>
     <string name="downloads_cheats">Trucuri pentru toate jocurile</string>
     <string name="downloads_cores_selected">%1$d din %2$d de descărcat</string>
     <string name="cheats_download_notification_title">Se descarcă trucurile</string>
@@ -564,4 +557,16 @@
     <string name="game_menu_quit_message">Progresul nesalvat se va pierde.</string>
     <string name="notice_screenshot_saved">Captură salvată</string>
     <string name="notice_screenshot_not_saved">Captura nu a putut fi salvată</string>
+    <string name="settings_category_help">Ajutor</string>
+    <string name="about_license">Licențe</string>
+    <string name="about_copy_version">Copiază informațiile versiunii</string>
+    <string name="about_copy_version_description">Lipește-le în raportul tău</string>
+    <string name="about_copied">Copiat</string>
+    <string name="about_log">Arată jurnalul</string>
+    <string name="about_log_description">Ce a făcut aplicația, de adăugat la raportul tău</string>
+    <string name="about_share">Distribuie</string>
+    <string name="about_systems">Sisteme emulate</string>
+    <string name="about_systems_description">Fiecare sistem cu nucleul său</string>
+    <string name="about_systems_arcade">Arcade</string>
+    <string name="about_systems_others">Altele</string>
 </resources>

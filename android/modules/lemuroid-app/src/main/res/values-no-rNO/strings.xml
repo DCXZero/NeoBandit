@@ -327,16 +327,11 @@
     <string name="about_features">Lagrede tilstander, juksekoder, spoling, videofiltre.\nGratis og åpen kildekode. Ingen reklame, ingen sporing.</string>
     <string name="about_disclaimer">Ikke tilknyttet produsentene av systemene den emulerer. Navnene er eiernes varemerker. Spill og BIOS-filer følger ikke med.</string>
     <string name="about_website">Nettsted</string>
-    <string name="about_wiki_description">Slik bruker du NeoBandit</string>
     <string name="about_report_problem">Rapporter et problem</string>
     <string name="about_report_problem_description">Opprett en sak på GitHub</string>
     <string name="about_credits">Takk til</string>
-    <string name="about_credits_lemuroid">NeoBandit bygger på Lemuroid av Swordfish90 og bidragsyterne</string>
-    <string name="about_credits_libretro">Emulatorkjerner, spilldatabaser og omslag fra libretro og deres forfattere</string>
     <string name="about_licenses">Tredjepartslisenser</string>
     <string name="about_cores">Emulatorkjerner</string>
-    <string name="about_license_noncommercial">Gratis for ikke-kommersiell bruk</string>
-    <string name="about_credits_description">Lemuroid, libretro og emulatorkjernene</string>
     <string name="settings_title_half_frame_rate">30 FPS-modus</string>
     <string name="settings_description_half_frame_rate">Gjør spill lettere og spar batteri ved å kjøre dem i 30 FPS</string>
     <string name="shortcut_menu">Åpne meny</string>
@@ -352,7 +347,6 @@
     <string name="settings_gamepad_hide_buttons">Trykk for å skjule knappene</string>
     <string name="settings_gamepad_default">Standard</string>
     <string name="settings_gamepad_forget">Glem denne kontrolleren</string>
-    <string name="about_credits_icons">Systemikoner: RetroArchs Retrosystem (libretro), CC BY 4.0 · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Juksekoder</string>
     <string name="video_filter_warning">Moderat påvirkning på ytelsen\nKan gjøre spill tregere på svakere enheter.</string>
     <string name="core_settings_applies_after_reopening">Gjelder når spillet åpnes igjen.</string>
@@ -369,7 +363,6 @@
     <string name="cheats_delete">Slett juksekode</string>
     <string name="cheats_code_lines">%1$d kodelinjer</string>
     <string name="cheats_credit">Juksekoder fra libretros juksekodedatabase, CC BY-SA 4.0. Noen juksekoder slås først av når spillet startes på nytt.</string>
-    <string name="about_credits_cheats">Juksekoder: libretros juksekodedatabase (libretro-database), CC BY-SA 4.0</string>
     <string name="downloads_cheats">Juksekoder for alle spill</string>
     <string name="downloads_cores_selected">%1$d av %2$d skal lastes ned</string>
     <string name="cheats_download_notification_title">Laster ned juksekoder</string>
@@ -575,4 +568,16 @@
     <string name="game_menu_quit_message">Fremgang som ikke er lagret, går tapt.</string>
     <string name="notice_screenshot_saved">Skjermbilde lagret</string>
     <string name="notice_screenshot_not_saved">Skjermbildet kunne ikke lagres</string>
+    <string name="settings_category_help">Hjelp</string>
+    <string name="about_license">Lisenser</string>
+    <string name="about_copy_version">Kopier versjonsinfo</string>
+    <string name="about_copy_version_description">Lim den inn i rapporten din</string>
+    <string name="about_copied">Kopiert</string>
+    <string name="about_log">Vis loggen</string>
+    <string name="about_log_description">Hva appen gjorde, til rapporten din</string>
+    <string name="about_share">Del</string>
+    <string name="about_systems">Emulerte systemer</string>
+    <string name="about_systems_description">Hvert system med kjernen sin</string>
+    <string name="about_systems_arcade">Arkade</string>
+    <string name="about_systems_others">Andre</string>
 </resources>

@@ -1,7 +1,5 @@
 <RCC>
     <qresource prefix="/">
-        <file>about/header-dark.png</file>
-        <file>about/header-light.png</file>
         <file>about/window-dark.png</file>
         <file>about/window-light.png</file>
         <file>fonts/Inter-Medium.otf</file>
@@ -158,6 +156,7 @@
         <file>icons/games.png</file>
         <file>icons/found-dark.png</file>
         <file>icons/found-light.png</file>
+        <file>icons/help.png</file>
         <file>icons/license.png</file>
         <file>icons/list.png</file>
         <file>icons/most.png</file>
@@ -175,7 +174,6 @@
         <file>icons/search.png</file>
         <file>icons/settings.png</file>
         <file>icons/sound.png</file>
-        <file>icons/source.png</file>
         <file>icons/star.png</file>
         <file>icons/star-empty.png</file>
         <file>icons/touch.png</file>

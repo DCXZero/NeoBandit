@@ -10,7 +10,7 @@
 
 /**
  * Per-game button remaps, from RetroArch's remap files (.rmp), named like RetroArch's:
- * <core folder>/<game file name without extension>.rmp, e.g. "FinalBurn Neo/mslug3.rmp". Each
+ * <core's display name>/<game file name without extension>.rmp, e.g. "FinalBurn Neo/mslug3.rmp". Each
  * platform looks for the file (the user's NeoBandit/remaps folder, then the app's own).
  *
  * Only RetroPad buttons are read ("input_playerN_btn_X = id"): button X of player N sends RetroPad
@@ -24,9 +24,6 @@ inline constexpr int NO_BUTTON = -1;
 using Remaps = std::map<int, std::map<int, int>>;
 
 Remaps parseRemaps(const std::string& text);
-
-/** The folders a core's remaps can be in: RetroArch's name for it, then the core's display name. */
-std::vector<std::string> remapFolders(const std::string& coreId);
 
 } // namespace lemuroid::input
 

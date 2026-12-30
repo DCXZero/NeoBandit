@@ -327,16 +327,11 @@
     <string name="about_features">Estados guardados, trucos, avance rápido, filtros de vídeo.\nGratis y de código abierto. Sin anuncios ni rastreo.</string>
     <string name="about_disclaimer">Sin relación con los fabricantes de los sistemas que emula. Sus nombres son marcas de sus dueños. No se incluyen juegos ni archivos BIOS.</string>
     <string name="about_website">Sitio web</string>
-    <string name="about_wiki_description">Cómo usar NeoBandit</string>
     <string name="about_report_problem">Informar de un problema</string>
     <string name="about_report_problem_description">Abrir una incidencia en GitHub</string>
     <string name="about_credits">Créditos</string>
-    <string name="about_credits_lemuroid">NeoBandit está basado en Lemuroid de Swordfish90 y sus colaboradores</string>
-    <string name="about_credits_libretro">Núcleos de emulador, bases de datos de juegos y carátulas de libretro y sus autores</string>
     <string name="about_licenses">Licencias de terceros</string>
     <string name="about_cores">Núcleos de emulador</string>
-    <string name="about_license_noncommercial">Gratis para uso no comercial</string>
-    <string name="about_credits_description">Lemuroid, libretro y los núcleos de emulador</string>
     <string name="settings_title_half_frame_rate">Modo 30 FPS</string>
     <string name="settings_description_half_frame_rate">Haz los juegos más ligeros y ahorra batería ejecutándolos a 30 FPS</string>
     <string name="shortcut_menu">Abrir menú</string>
@@ -352,7 +347,6 @@
     <string name="settings_gamepad_hide_buttons">Toca para ocultar sus botones</string>
     <string name="settings_gamepad_default">Predeterminado</string>
     <string name="settings_gamepad_forget">Olvidar este mando</string>
-    <string name="about_credits_icons">Iconos de sistemas: Retrosystem (libretro), CC BY 4.0 de RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Trucos</string>
     <string name="video_filter_warning">Impacto moderado en el rendimiento\nPuede ralentizar los juegos en dispositivos menos potentes.</string>
     <string name="core_settings_applies_after_reopening">Se aplica al volver a abrir el juego.</string>
@@ -369,7 +363,6 @@
     <string name="cheats_delete">Eliminar truco</string>
     <string name="cheats_code_lines">%1$d líneas de código</string>
     <string name="cheats_credit">Trucos de la base de datos de trucos de libretro, CC BY-SA 4.0. Algunos trucos solo se desactivan al reiniciar el juego.</string>
-    <string name="about_credits_cheats">Trucos: base de datos de trucos de libretro (libretro-database), CC BY-SA 4.0</string>
     <string name="downloads_cheats">Trucos de todos los juegos</string>
     <string name="downloads_cores_selected">%1$d de %2$d por descargar</string>
     <string name="cheats_download_notification_title">Descargando trucos</string>
@@ -576,4 +569,16 @@
     <string name="game_menu_quit_message">Se perderá el progreso no guardado.</string>
     <string name="notice_screenshot_saved">Captura guardada</string>
     <string name="notice_screenshot_not_saved">No se pudo guardar la captura</string>
+    <string name="settings_category_help">Ayuda</string>
+    <string name="about_license">Licencias</string>
+    <string name="about_copy_version">Copiar información de la versión</string>
+    <string name="about_copy_version_description">Pégala en tu informe</string>
+    <string name="about_copied">Copiado</string>
+    <string name="about_log">Mostrar el registro</string>
+    <string name="about_log_description">Lo que hizo la aplicación, para añadirlo a tu informe</string>
+    <string name="about_share">Compartir</string>
+    <string name="about_systems">Sistemas emulados</string>
+    <string name="about_systems_description">Cada sistema con su núcleo</string>
+    <string name="about_systems_arcade">Arcade</string>
+    <string name="about_systems_others">Otros</string>
 </resources>

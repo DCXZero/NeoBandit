@@ -313,16 +313,11 @@
     <string name="about_features">Gestoorde toestande, kullery, vinnig vorentoe, videofilters.\nGratis en oopbron. Geen advertensies, geen nasporing nie.</string>
     <string name="about_disclaimer">Nie verbonde aan die makers van die stelsels wat dit emuleer nie. Hul name is handelsmerke van hul eienaars. Geen speletjies of BIOS-lêers is ingesluit nie.</string>
     <string name="about_website">Webwerf</string>
-    <string name="about_wiki_description">Hoe om NeoBandit te gebruik</string>
     <string name="about_report_problem">Rapporteer \'n probleem</string>
     <string name="about_report_problem_description">Open \'n kwessie op GitHub</string>
     <string name="about_credits">Erkennings</string>
-    <string name="about_credits_lemuroid">NeoBandit is gebou op Lemuroid deur Swordfish90 en sy bydraers</string>
-    <string name="about_credits_libretro">Emulator-kerne, speletjiedatabasisse en omslae deur libretro en hul outeurs</string>
     <string name="about_licenses">Derdepartylisensies</string>
     <string name="about_cores">Emulator-kerne</string>
-    <string name="about_license_noncommercial">Gratis vir nie-kommersiële gebruik</string>
-    <string name="about_credits_description">Lemuroid, libretro en die emulator-kerne</string>
     <string name="settings_title_half_frame_rate">30 FPS-modus</string>
     <string name="settings_description_half_frame_rate">Maak speletjies ligter en spaar battery deur hulle teen 30 FPS te laat loop</string>
     <string name="shortcut_menu">Maak kieslys oop</string>
@@ -338,7 +333,6 @@
     <string name="settings_gamepad_hide_buttons">Tik om sy knoppies te versteek</string>
     <string name="settings_gamepad_default">Verstek</string>
     <string name="settings_gamepad_forget">Vergeet hierdie beheerder</string>
-    <string name="about_credits_icons">Stelselikone: RetroArch se Retrosystem (libretro), CC BY 4.0 · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Kullerkodes</string>
     <string name="video_filter_warning">Matige impak op werkverrigting\nKan speletjies op swakker toestelle stadiger maak.</string>
     <string name="core_settings_applies_after_reopening">Geld nadat die speletjie weer oopgemaak is.</string>
@@ -355,7 +349,6 @@
     <string name="cheats_delete">Vee kullerkode uit</string>
     <string name="cheats_code_lines">%1$d kodereëls</string>
     <string name="cheats_credit">Kullerkodes uit libretro se kullerkode-databasis, CC BY-SA 4.0. Sommige kullerkodes skakel eers af nadat die speletjie herbegin is.</string>
-    <string name="about_credits_cheats">Kullerkodes: libretro se kullerkode-databasis (libretro-database), CC BY-SA 4.0</string>
     <string name="downloads_cheats">Kullerkodes vir alle speletjies</string>
     <string name="downloads_cores_selected">%1$d van %2$d om af te laai</string>
     <string name="cheats_download_notification_title">Laai kullerkodes af</string>
@@ -561,4 +554,16 @@
     <string name="game_menu_quit_message">Ongestoorde vordering gaan verlore.</string>
     <string name="notice_screenshot_saved">Skermskoot gestoor</string>
     <string name="notice_screenshot_not_saved">Die skermskoot kon nie gestoor word nie</string>
+    <string name="settings_category_help">Hulp</string>
+    <string name="about_license">Lisensies</string>
+    <string name="about_copy_version">Kopieer weergawe-inligting</string>
+    <string name="about_copy_version_description">Plak dit in jou verslag</string>
+    <string name="about_copied">Gekopieer</string>
+    <string name="about_log">Wys die log</string>
+    <string name="about_log_description">Wat die app gedoen het, om by jou verslag te voeg</string>
+    <string name="about_share">Deel</string>
+    <string name="about_systems">Geëmuleerde stelsels</string>
+    <string name="about_systems_description">Elke stelsel met sy kern</string>
+    <string name="about_systems_arcade">Arkade</string>
+    <string name="about_systems_others">Ander</string>
 </resources>

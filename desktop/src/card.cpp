@@ -42,6 +42,19 @@ void Card::row(const QString& name, QWidget* control) {
     rows->addLayout(line);
 }
 
+void Card::row(const QString& name, const QString& description, QWidget* button) {
+    auto* texts = new QVBoxLayout;
+    texts->setSpacing(1);
+    texts->addWidget(new QLabel(name));
+    texts->addWidget(noteLabel(description));
+    auto* line = new QHBoxLayout;
+    line->setSpacing(16);
+    line->addLayout(texts, 1);
+    button->setAccessibleName(name);
+    line->addWidget(button);
+    rows->addLayout(line);
+}
+
 void Card::evenOut(const QWidget& all) {
     QList<QWidget*> controls;
     int wide = CONTROL;

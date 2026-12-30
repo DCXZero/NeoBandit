@@ -66,8 +66,6 @@ object NativeInput {
         return result
     }
 
-    fun remapFolders(coreId: String): List<String> = nativeRemapFolders(coreId).toList()
-
     /** How long a turbo press lasts, then its release, in milliseconds. */
     val turboTimings: Pair<Long, Long> by lazy { nativeTurboTimings().let { it[0].toLong() to it[1].toLong() } }
 
@@ -216,8 +214,6 @@ object NativeInput {
     @JvmStatic private external fun nativeWonderSwanVertical(footer: ByteArray): Int
 
     @JvmStatic private external fun nativeParseRemaps(text: String): IntArray
-
-    @JvmStatic private external fun nativeRemapFolders(coreId: String): Array<String>
 
     @JvmStatic private external fun nativeTurboTimings(): IntArray
 

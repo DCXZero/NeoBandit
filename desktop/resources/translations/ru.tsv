@@ -5,17 +5,12 @@ Copy	Копировать
 Paste	Вставить
 Delete	Удалить
 Select All	Выделить всё
-About NeoBandit	О NeoBandit
-Version %1 (test version)	Версия %1 (тестовая версия)
-Copy version info	Копировать сведения о версии
-License	Лицензия
 Project	Проект
 Used for	Для чего
 Thank you to everyone behind these projects. NeoBandit wouldn't exist without them.	Спасибо всем, кто стоит за этими проектами. Без них NeoBandit не существовал бы.
 System	Система
 Core	Ядро
 Open its games folder:	Открыть её папку с играми:
-Emulated systems	Эмулируемые системы
 Every system NeoBandit plays, and the core that emulates it.	Все системы, которые поддерживает NeoBandit, и ядро, которое их эмулирует.
 Looking for games	Поиск игр
 Added to favorites	Добавлено в избранное
@@ -299,7 +294,6 @@ Smaller covers	Обложки мельче
 Toolbar	Панель инструментов
 Full screen UI	Полноэкранный интерфейс
 Keys	Клавиши
-Show the log	Показать журнал
 None yet	Пока нет
 Play a game from anywhere	Запустить игру из любого места
 Start the game again	Начать игру заново
@@ -406,9 +400,7 @@ The shader cache is empty	Кэш шейдеров пуст
 Open the BIOS folder	Открыть папку BIOS
 Refresh	Обновить
 Arcade and Neo Geo	Аркады и Neo Geo
-Arcade	Аркады
 DOS computers	Компьютеры DOS
-Others	Другие
 By	Автор
 For	Для
 Description	Описание
@@ -416,6 +408,7 @@ Description	Описание
 Save	Сохранить
 Load	Загрузить
 Add another	Добавить ещё
-Copied	Скопировано
 Back (hold)	Назад (удерживать)
-Help	Помощь
+License	Лицензия
+Report	Сообщить
+Show	Показать

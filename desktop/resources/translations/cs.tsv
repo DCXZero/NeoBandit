@@ -5,17 +5,12 @@ Copy	Kopírovat
 Paste	Vložit
 Delete	Smazat
 Select All	Vybrat vše
-About NeoBandit	O aplikaci NeoBandit
-Version %1 (test version)	Verze %1 (testovací verze)
-Copy version info	Kopírovat informace o verzi
-License	Licence
 Project	Projekt
 Used for	Použití
 Thank you to everyone behind these projects. NeoBandit wouldn't exist without them.	Děkujeme všem, kdo za těmito projekty stojí. Bez nich by NeoBandit neexistoval.
 System	Systém
 Core	Jádro
 Open its games folder:	Otevřít jeho složku s hrami:
-Emulated systems	Emulované systémy
 Every system NeoBandit plays, and the core that emulates it.	Všechny systémy, které NeoBandit umí, a jádro, které je emuluje.
 Looking for games	Hledání her
 Added to favorites	Přidáno do oblíbených
@@ -299,7 +294,6 @@ Smaller covers	Menší obaly
 Toolbar	Panel nástrojů
 Full screen UI	Celoobrazovkové rozhraní
 Keys	Klávesy
-Show the log	Zobrazit protokol
 None yet	Zatím žádné
 Play a game from anywhere	Spustit hru odkudkoli
 Start the game again	Začít hru znovu
@@ -406,9 +400,7 @@ The shader cache is empty	Mezipaměť shaderů je prázdná
 Open the BIOS folder	Otevřít složku BIOS
 Refresh	Obnovit
 Arcade and Neo Geo	Arkády a Neo Geo
-Arcade	Arkády
 DOS computers	Počítače DOS
-Others	Ostatní
 By	Autor
 For	Pro
 Description	Popis
@@ -416,6 +408,7 @@ Description	Popis
 Save	Uložit
 Load	Načíst
 Add another	Přidat další
-Copied	Zkopírováno
 Back (hold)	Zpět (podržet)
-Help	Nápověda
+License	Licence
+Report	Nahlásit
+Show	Zobrazit

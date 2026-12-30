@@ -102,9 +102,6 @@ TEST_CASE("Button remaps") {
     CHECK(remaps[0] == std::map<int, int>{{8, 9}, {0, NO_BUTTON}});
     CHECK(remaps[1] == std::map<int, int>{{9, 8}});
     CHECK(parseRemaps("").empty());
-
-    CHECK(remapFolders("FBNEO") == std::vector<std::string>{"FinalBurn Neo", "FBNeo"});
-    CHECK(remapFolders("PPSSPP") == std::vector<std::string>{"PPSSPP"});
 }
 
 TEST_CASE("Turbo") {

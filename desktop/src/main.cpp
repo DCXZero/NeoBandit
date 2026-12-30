@@ -30,6 +30,7 @@
 #include "util/files.h"
 #include "settings.h"
 #include "translate.h"
+#include "versionreport.h"
 
 #ifdef _WIN32
 #include <windows.h>
@@ -179,6 +180,7 @@ int main(int argc, char** argv) {
         if (!gamesToList.empty()) result = listGames(gamesToList, *data, program);
         else if (!savesToImport.empty()) result = importSaves(savesToImport, *data, program);
         else {
+            app::logLine(app::computerReport().toStdString());
             app::MainWindow window(options, *data, program);
             window.start();
             if (!problem.empty() && !options.frames) app::warn(&window, QString::fromStdString(problem));

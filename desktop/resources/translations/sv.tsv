@@ -5,17 +5,12 @@ Copy	Kopiera
 Paste	Klistra in
 Delete	Ta bort
 Select All	Markera allt
-About NeoBandit	Om NeoBandit
-Version %1 (test version)	Version %1 (testversion)
-Copy version info	Kopiera versionsinfo
-License	Licens
 Project	Projekt
 Used for	Används till
 Thank you to everyone behind these projects. NeoBandit wouldn't exist without them.	Tack till alla bakom dessa projekt. Utan dem skulle NeoBandit inte finnas.
 System	System
 Core	Core
 Open its games folder:	Öppna dess spelmapp:
-Emulated systems	Emulerade system
 Every system NeoBandit plays, and the core that emulates it.	Alla system som NeoBandit spelar, och den core som emulerar dem.
 Looking for games	Letar efter spel
 Added to favorites	Tillagd i favoriter
@@ -299,7 +294,6 @@ Smaller covers	Mindre omslag
 Toolbar	Verktygsfält
 Full screen UI	Helskärmsgränssnitt
 Keys	Tangenter
-Show the log	Visa loggen
 None yet	Inga än
 Play a game from anywhere	Spela ett spel varifrån som helst
 Start the game again	Starta spelet på nytt
@@ -406,9 +400,7 @@ The shader cache is empty	Shadercachen är tom
 Open the BIOS folder	Öppna BIOS-mappen
 Refresh	Uppdatera
 Arcade and Neo Geo	Arkad och Neo Geo
-Arcade	Arkad
 DOS computers	DOS-datorer
-Others	Övriga
 By	Av
 For	För
 Description	Beskrivning
@@ -416,6 +408,7 @@ Description	Beskrivning
 Save	Spara
 Load	Ladda
 Add another	Lägg till en till
-Copied	Kopierat
 Back (hold)	Tillbaka (håll inne)
-Help	Hjälp
+License	Licens
+Report	Rapportera
+Show	Visa

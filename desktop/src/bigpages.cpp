@@ -157,7 +157,8 @@ void BigScreen::start(const std::optional<bigscreen::Where>& place) {
     prepare();
     updateLibrary();
     std::vector<bigscreen::Category> categories {{tls("General"), "settings"}, {tls("Library"), "games"}, {tls("Video and sound"), "filter"}, {tls("Games"), "play"},
-                                                 {tls("Controls"), "controls"}, {text("settings_category_advanced").toStdString(), "build"}, {tls("About"), "credits"}};
+                                                 {tls("Controls"), "controls"}, {text("settings_category_advanced").toStdString(), "build"},
+                                                 {tls("Help"), "help"}, {tls("About"), "credits"}};
     window.player->withBigScreen([categories = std::move(categories)](Ui& ui) mutable { ui.setCategories(std::move(categories)); });
     window.player->withBigScreen([place = place.value_or(bigscreen::Where {bigscreen::Tab(window.settings.bigScreenTab()), {}, {}, {}})](Ui& ui) { ui.goTo(place); });
     updateViews();

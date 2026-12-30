@@ -41,8 +41,8 @@ constexpr float MENU_GROWS = 1.125f, MENU_ROOM = 640;
 constexpr float LEAST_SCALE = 1.13f;
 /** In a warning's box: around its text, and its picture with the space after it. */
 constexpr float WARNING_EDGE = 14, WARNING_ICON = 32;
-/** Of a dialog: the band with its picture and title, and the icons of its buttons. */
-constexpr float BAND = 148, BUTTON_ICON = 20, BUTTON_ICON_SPACE = 28;
+/** The icons of a dialog's buttons. */
+constexpr float BUTTON_ICON = 20, BUTTON_ICON_SPACE = 28;
 /** Under a tile: its game's name, in one line or two, and system. */
 constexpr float TEXTS = 46, NAME_LINE = 17, TWO_LINES = TEXTS + NAME_LINE;
 /** About how wide the tiles are: they fill the row. */
@@ -642,6 +642,7 @@ void Ui::drawSettings(const Box& area) {
     Box inside {panel.x + 10, panel.y + 10, panel.w - 20, panel.h - 20};
     const auto first = hits.size();
     entering(settings.entrance, [&] {
+        if (settings.page.about) return drawAbout(panel, settings, onPage && !onTabs);
         if (settings.depth > 1) {
             const float wide = canvas.text(inside.x + 18, inside.y + 18, settings.page.title, {.size = 19, .color = look.text, .bold = true, .most = inside.w * 0.6f});
             canvas.text(inside.x + 32 + wide, inside.y + 19, settings.page.subtitle, {.size = 14, .color = look.muted, .most = inside.w - wide - 60});
@@ -656,6 +657,53 @@ void Ui::drawSettings(const Box& area) {
             was();
         };
     }
+}
+
+void Ui::drawAbout(const Box& panel, PageView& view, bool active) {
+    constexpr float EDGE = 28, BETWEEN = 14, HIGH = 50, SMALL = 12.5f, NAME = 42, LINE = 17, BESIDE = 44, PARAGRAPH = 14, MOST_ICON = 300;
+    const auto& page = view.page;
+    drawPicture(look.dark ? "about:window-dark" : "about:window-light", panel, WHITE, BIG_ROUND);
+
+    // From the bottom up: what's after the buttons, and these.
+    const float inside = panel.w - 2 * EDGE, buttons = float(std::ranges::count_if(page.rows, &Row::canFocus)), each = (inside - BETWEEN * (buttons - 1)) / buttons;
+    float low = panel.bottom() - 18;
+    for (auto row = page.rows.rbegin(); row != page.rows.rend() && !row->canFocus(); ++row) {
+        low -= canvas.heightOf(row->text, inside, SMALL);
+        canvas.paragraph(panel.x + EDGE, low, inside, row->text, SMALL, look.muted, false, true);
+    }
+    low -= 14 + HIGH;
+
+    // The texts beside the picture, all of it in the middle of the room that's left.
+    struct Part { std::string_view text; float size, space; bool strong, bold; };
+    std::vector<Part> parts {{page.title, NAME, 4, true, true}, {page.subtitle, LINE, PARAGRAPH, false, false}};
+    view.places.clear();
+    for (int i = 0; i < int(page.rows.size()); i++) {
+        const auto& row = page.rows[size_t(i)];
+        if (!row.canFocus()) {
+            if (parts.size() - 2 == size_t(i)) parts.push_back({row.text, LINE, PARAGRAPH, row.strong, false});
+            view.places.push_back({0, 0, 0, 0});
+            continue;
+        }
+        const float before = float(std::ranges::count_if(view.places, [](const Box& place) { return place.w > 0; }));
+        view.places.push_back({panel.x + EDGE + before * (each + BETWEEN), low, each, HIGH});
+        drawButton(view.places.back(), row, active && i == view.focus);
+        hit(view.places.back(), [&view, i] { view.focus = i; });
+    }
+    const float room = low - panel.y, icon = std::min({MOST_ICON, room - 2 * EDGE, inside * 0.4f}), most = inside - icon - BESIDE;
+    float wide = 0, high = -PARAGRAPH;
+    for (const auto& part : parts) {
+        for (size_t at = 0; at <= part.text.size();) {
+            const auto end = std::min(part.text.find('\n', at), part.text.size());
+            wide = std::max(wide, canvas.widthOf(part.text.substr(at, end - at), part.size, part.bold));
+            at = end + 1;
+        }
+    }
+    wide = std::min(wide + 2, most);
+    for (const auto& part : parts) high += canvas.heightOf(part.text, wide, part.size, part.bold) + part.space;
+    const float x = panel.x + (panel.w - icon - BESIDE - wide) / 2;
+    drawPicture(page.picture, {x, panel.y + (room - icon) / 2, icon, icon});
+    float y = panel.y + (room - high) / 2;
+    for (const auto& part : parts) y += canvas.paragraph(x + icon + BESIDE, y, wide, part.text, part.size, part.strong ? look.text : look.muted, part.bold) + part.space;
 }
 
 // Pages.
@@ -678,26 +726,21 @@ float Ui::layOut(PageView& view, float wide) {
     };
     if (view.page.dialog) {
         constexpr float EDGE = 18, BETWEEN = 10, HIGH = 44;
-        const float most = wide - 2 * EDGE, between = view.page.picture.empty() ? 14 : 0;
-        const bool pictured = !view.page.picture.empty();
+        const float most = wide - 2 * EDGE, between = 14;
         const auto wideOf = [this](const Row& row) { return canvas.widthOf(row.text, 16, true) + 44 + (row.icon.empty() ? 0 : BUTTON_ICON_SPACE); };
-        float top = 0, each = 110, buttons = 0, all = 0;
-        for (const auto& row : rows) if (row.canFocus()) buttons++, each = std::max(each, wideOf(row)), all += wideOf(row);
+        float top = 0, each = 110, buttons = 0;
+        for (const auto& row : rows) if (row.canFocus()) buttons++, each = std::max(each, wideOf(row));
         const float room = most - BETWEEN * (buttons - 1);
-        // Under a picture they take the whole width: all the same, or as their texts need.
-        const bool same = each * buttons <= room, aside = same || (pictured && all <= room);
-        if (same && pictured) each = room / buttons;
-        float x = same ? wide - EDGE - (each + BETWEEN) * buttons + BETWEEN : EDGE;
-        bool first = true;
+        const bool aside = each * buttons <= room;
+        float x = wide - EDGE - (each + BETWEEN) * buttons + BETWEEN;
         for (const auto& row : rows) {
-            if (row.canFocus() && std::exchange(first, false)) top += 14 - between;
             if (!row.canFocus()) {
                 // A text has the edge in it already (see drawRow), a warning's box hasn't.
                 const float edge = row.danger ? EDGE : 0;
                 view.places.push_back({edge, top, wide - 2 * edge, highOf(row, wide - 2 * edge)});
                 top = view.places.back().bottom() + between;
             } else if (aside) {
-                view.places.push_back({x, top, same ? each : wideOf(row) + (room - all) / buttons, HIGH});
+                view.places.push_back({x, top, each, HIGH});
                 x = view.places.back().right() + BETWEEN;
             } else {
                 view.places.push_back({EDGE, top, most, HIGH});
@@ -1064,13 +1107,12 @@ void Ui::drawPopup(PageView& view, const std::function<void()>& close) {
     canvas.fill(screen, !view.page.busy ? SHADE : look.dark ? LAYER : LIGHT_LAYER);
     hit(screen, nullptr, close);
     const bool wide = std::ranges::any_of(view.page.rows, [](const Row& row) { return row.kind != Row::Kind::Action || !row.detail.empty() || !row.value.empty(); });
-    const bool pictured = view.page.dialog && !view.page.picture.empty();
-    const float w = std::min(pictured ? 760.0f : view.page.dialog ? 540.0f : wide ? 640.0f : 450.0f, canvas.width() - 40);
+    const float w = std::min(view.page.dialog ? 540.0f : wide ? 640.0f : 450.0f, canvas.width() - 40);
     constexpr float START = 18;
     const float texts = w - 60;
-    float top = pictured ? BAND + 10 : START;
-    if (!pictured && !view.page.title.empty()) top += canvas.heightOf(view.page.title, texts, 19, true) + 6;
-    if (!pictured && !view.page.subtitle.empty()) top += canvas.heightOf(view.page.subtitle, texts, 14) + 6;
+    float top = START;
+    if (!view.page.title.empty()) top += canvas.heightOf(view.page.title, texts, 19, true) + 6;
+    if (!view.page.subtitle.empty()) top += canvas.heightOf(view.page.subtitle, texts, 14) + 6;
     constexpr float LOADING = 72, LOADING_AROUND = 16;
     const float loadingTop = top + LOADING_AROUND;
     if (view.page.busy) top += LOADING * lemuroid::loading::HIGH + 2 * LOADING_AROUND;
@@ -1082,23 +1124,9 @@ void Ui::drawPopup(PageView& view, const std::function<void()>& close) {
     canvas.fill(box, raised, BIG_ROUND);
     // A click on it doesn't close it.
     hit(box, nullptr, [] {});
-    if (pictured) {
-        // A band with the art of the About page, with the round corners of the box only at the top.
-        const Box band {box.x, box.y, w, BAND};
-        canvas.clip(band);
-        canvas.fill({band.x, band.y, band.w, band.h + BIG_ROUND}, look.window, BIG_ROUND);
-        drawPicture(look.dark ? "about:header-dark" : "about:header-light", band, WHITE, BIG_ROUND);
-        canvas.unclip();
-        constexpr float EDGE = 24, SIZE = BAND - 2 * EDGE;
-        drawPicture(view.page.picture, {band.x + 30, band.y + EDGE, SIZE, SIZE});
-        const float x = band.x + 30 + SIZE + 24, most = band.right() - 30 - x, middle = band.y + BAND / 2;
-        canvas.text(x, middle - 14, view.page.title, {.size = 34, .color = look.text, .bold = true, .most = most});
-        canvas.text(x, middle + 20, view.page.subtitle, {.size = 15, .color = faded(look.text, 0.75f), .most = most});
-    } else {
-        float y = box.y + START;
-        if (!view.page.title.empty()) y += canvas.paragraph(box.x + 30, y, texts, view.page.title, 19, look.text, true) + 6;
-        if (!view.page.subtitle.empty()) canvas.paragraph(box.x + 30, y, texts, view.page.subtitle, 14, look.muted);
-    }
+    float y = box.y + START;
+    if (!view.page.title.empty()) y += canvas.paragraph(box.x + 30, y, texts, view.page.title, 19, look.text, true) + 6;
+    if (!view.page.subtitle.empty()) canvas.paragraph(box.x + 30, y, texts, view.page.subtitle, 14, look.muted);
     canvas.outline(box, soft(0.1f), BIG_ROUND, 1);
     if (view.page.busy) drawLoading({box.x + (w - LOADING) / 2, box.y + loadingTop, LOADING, LOADING * lemuroid::loading::HIGH}, view.page.counts ? activityDone : -1);
     drawPage({box.x + 12, box.y + top, w - 24, rows}, view, true);

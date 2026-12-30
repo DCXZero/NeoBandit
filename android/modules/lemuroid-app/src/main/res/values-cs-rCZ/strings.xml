@@ -326,16 +326,11 @@
     <string name="about_features">Uložené stavy, cheaty, zrychlení, filtry obrazu.\nZdarma a s otevřeným zdrojovým kódem. Bez reklam a sledování.</string>
     <string name="about_disclaimer">Bez vazby na výrobce emulovaných systémů. Názvy jsou ochranné známky svých vlastníků. Hry ani soubory BIOS nejsou součástí.</string>
     <string name="about_website">Webové stránky</string>
-    <string name="about_wiki_description">Jak používat NeoBandit</string>
     <string name="about_report_problem">Nahlásit problém</string>
     <string name="about_report_problem_description">Založit issue na GitHubu</string>
     <string name="about_credits">Poděkování</string>
-    <string name="about_credits_lemuroid">NeoBandit je postaven na aplikaci Lemuroid od Swordfish90 a jejích přispěvatelů</string>
-    <string name="about_credits_libretro">Jádra emulátorů, databáze her a obaly od libretro a jejich autorů</string>
     <string name="about_licenses">Licence třetích stran</string>
     <string name="about_cores">Jádra emulátorů</string>
-    <string name="about_license_noncommercial">Zdarma pro nekomerční použití</string>
-    <string name="about_credits_description">Lemuroid, libretro a jádra emulátorů</string>
     <string name="settings_title_half_frame_rate">Režim 30 FPS</string>
     <string name="settings_description_half_frame_rate">Odlehčete hrám a ušetřete baterii jejich spuštěním při 30 FPS</string>
     <string name="shortcut_menu">Otevřít nabídku</string>
@@ -351,7 +346,6 @@
     <string name="settings_gamepad_hide_buttons">Klepnutím skryjete tlačítka</string>
     <string name="settings_gamepad_default">Výchozí</string>
     <string name="settings_gamepad_forget">Zapomenout tento ovladač</string>
-    <string name="about_credits_icons">Ikony systémů: Retrosystem (libretro), CC BY 4.0 z RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Cheaty</string>
     <string name="video_filter_warning">Mírný dopad na výkon\nMůže zpomalit hry na slabších zařízeních.</string>
     <string name="core_settings_applies_after_reopening">Projeví se po opětovném otevření hry.</string>
@@ -368,7 +362,6 @@
     <string name="cheats_delete">Smazat cheat</string>
     <string name="cheats_code_lines">Řádky kódu: %1$d</string>
     <string name="cheats_credit">Cheaty z databáze cheatů libretro, CC BY-SA 4.0. Některé cheaty se vypnou až po restartu hry.</string>
-    <string name="about_credits_cheats">Cheaty: databáze cheatů libretro (libretro-database), CC BY-SA 4.0</string>
     <string name="downloads_cheats">Cheaty pro všechny hry</string>
     <string name="downloads_cores_selected">Ke stažení: %1$d z %2$d</string>
     <string name="cheats_download_notification_title">Stahování cheatů</string>
@@ -576,4 +569,16 @@
     <string name="game_menu_quit_message">Neuložený postup bude ztracen.</string>
     <string name="notice_screenshot_saved">Snímek obrazovky uložen</string>
     <string name="notice_screenshot_not_saved">Snímek obrazovky se nepodařilo uložit</string>
+    <string name="settings_category_help">Nápověda</string>
+    <string name="about_license">Licence</string>
+    <string name="about_copy_version">Kopírovat informace o verzi</string>
+    <string name="about_copy_version_description">Vložte je do svého hlášení</string>
+    <string name="about_copied">Zkopírováno</string>
+    <string name="about_log">Zobrazit protokol</string>
+    <string name="about_log_description">Co aplikace dělala, pro vaše hlášení</string>
+    <string name="about_share">Sdílet</string>
+    <string name="about_systems">Emulované systémy</string>
+    <string name="about_systems_description">Každý systém a jeho jádro</string>
+    <string name="about_systems_arcade">Arkády</string>
+    <string name="about_systems_others">Ostatní</string>
 </resources>

@@ -5,17 +5,12 @@ Copy	Copiază
 Paste	Lipește
 Delete	Șterge
 Select All	Selectează tot
-About NeoBandit	Despre NeoBandit
-Version %1 (test version)	Versiunea %1 (versiune de test)
-Copy version info	Copiază informațiile versiunii
-License	Licență
 Project	Proiect
 Used for	Folosit pentru
 Thank you to everyone behind these projects. NeoBandit wouldn't exist without them.	Mulțumiri tuturor celor din spatele acestor proiecte. NeoBandit nu ar exista fără ei.
 System	Sistem
 Core	Nucleu
 Open its games folder:	Deschide dosarul lui de jocuri:
-Emulated systems	Sisteme emulate
 Every system NeoBandit plays, and the core that emulates it.	Toate sistemele pe care le rulează NeoBandit și nucleul care le emulează.
 Looking for games	Se caută jocuri
 Added to favorites	Adăugat la favorite
@@ -299,7 +294,6 @@ Smaller covers	Coperți mai mici
 Toolbar	Bară de instrumente
 Full screen UI	Interfață pe tot ecranul
 Keys	Taste
-Show the log	Arată jurnalul
 None yet	Încă niciuna
 Play a game from anywhere	Joacă un joc de oriunde
 Start the game again	Începe jocul din nou
@@ -406,9 +400,7 @@ The shader cache is empty	Memoria cache de shadere este goală
 Open the BIOS folder	Deschide dosarul BIOS
 Refresh	Reîmprospătează
 Arcade and Neo Geo	Arcade și Neo Geo
-Arcade	Arcade
 DOS computers	Calculatoare DOS
-Others	Altele
 By	De
 For	Pentru
 Description	Descriere
@@ -416,6 +408,7 @@ Description	Descriere
 Save	Salvare
 Load	Încărcare
 Add another	Adaugă încă unul
-Copied	Copiat
 Back (hold)	Înapoi (ține apăsat)
-Help	Ajutor
+License	Licență
+Report	Raportează
+Show	Arată

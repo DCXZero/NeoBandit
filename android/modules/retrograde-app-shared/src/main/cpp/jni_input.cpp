@@ -140,11 +140,6 @@ JNIEXPORT jintArray JNICALL Java_com_swordfish_lemuroid_lib_nativelib_NativeInpu
     });
 }
 
-JNIEXPORT jobjectArray JNICALL Java_com_swordfish_lemuroid_lib_nativelib_NativeInput_nativeRemapFolders(
-        JNIEnv* env, jclass, jstring coreId) {
-    return jni::stringsToJava(env, input::remapFolders(jni::fromJava(env, coreId)));
-}
-
 JNIEXPORT jintArray JNICALL Java_com_swordfish_lemuroid_lib_nativelib_NativeInput_nativeTurboTimings(JNIEnv* env, jclass) {
     return jni::intsToJava(env, {input::TURBO_PRESS_MS, input::TURBO_RELEASE_MS});
 }

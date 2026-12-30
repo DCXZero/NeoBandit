@@ -5,17 +5,12 @@ Copy	Kopioi
 Paste	Liitä
 Delete	Poista
 Select All	Valitse kaikki
-About NeoBandit	Tietoja NeoBanditista
-Version %1 (test version)	Versio %1 (testiversio)
-Copy version info	Kopioi versiotiedot
-License	Lisenssi
 Project	Projekti
 Used for	Käyttö
 Thank you to everyone behind these projects. NeoBandit wouldn't exist without them.	Kiitos kaikille näiden projektien tekijöille. Ilman heitä NeoBanditia ei olisi.
 System	Järjestelmä
 Core	Ydin
 Open its games folder:	Avaa sen pelikansio:
-Emulated systems	Emuloidut järjestelmät
 Every system NeoBandit plays, and the core that emulates it.	Kaikki NeoBanditin tukemat järjestelmät ja ydin, joka emuloi niitä.
 Looking for games	Etsitään pelejä
 Added to favorites	Lisätty suosikkeihin
@@ -299,7 +294,6 @@ Smaller covers	Pienemmät kansikuvat
 Toolbar	Työkalupalkki
 Full screen UI	Koko näytön käyttöliittymä
 Keys	Näppäimet
-Show the log	Näytä loki
 None yet	Ei vielä yhtään
 Play a game from anywhere	Pelaa peliä mistä tahansa
 Start the game again	Aloita peli uudelleen
@@ -406,9 +400,7 @@ The shader cache is empty	Varjostinvälimuisti on tyhjä
 Open the BIOS folder	Avaa BIOS-kansio
 Refresh	Päivitä
 Arcade and Neo Geo	Kolikkopelit ja Neo Geo
-Arcade	Kolikkopelit
 DOS computers	DOS-tietokoneet
-Others	Muut
 By	Tekijä
 For	Kohde
 Description	Kuvaus
@@ -416,6 +408,7 @@ Description	Kuvaus
 Save	Tallenna
 Load	Lataa
 Add another	Lisää toinen
-Copied	Kopioitu
 Back (hold)	Takaisin (pidä painettuna)
-Help	Ohje
+License	Lisenssi
+Report	Ilmoita
+Show	Näytä

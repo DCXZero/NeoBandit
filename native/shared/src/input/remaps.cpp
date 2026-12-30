@@ -4,8 +4,6 @@
 
 #include <optional>
 
-#include "catalog/catalog.h"
-
 namespace lemuroid::input {
 
 namespace {
@@ -115,32 +113,6 @@ Remaps parseRemaps(const std::string& text) {
         position = newline + 1;
     }
     return result;
-}
-
-std::vector<std::string> remapFolders(const std::string& coreId) {
-    static const std::map<std::string, std::string> retroArchNames = {
-            {"FBNEO", "FinalBurn Neo"},
-            {"MAME2003PLUS", "MAME 2003-Plus"},
-            {"SNES9X", "Snes9x"},
-            {"FCEUMM", "FCEUmm"},
-            {"GENESIS_PLUS_GX", "Genesis Plus GX"},
-            {"GAMBATTE", "Gambatte"},
-            {"MGBA", "mGBA"},
-            {"MUPEN64_PLUS_NEXT", "Mupen64Plus-Next"},
-            {"PCSX_REARMED", "PCSX-ReARMed"},
-            {"PPSSPP", "PPSSPP"},
-            {"MELONDS", "melonDS DS"},
-            {"STELLA", "Stella"},
-            {"PICODRIVE", "PicoDrive"},
-            {"FLYCAST", "Flycast"},
-    };
-    std::vector<std::string> folders;
-    auto found = retroArchNames.find(coreId);
-    if (found != retroArchNames.end()) folders.push_back(found->second);
-    if (const auto* core = catalog::findCore(coreId)) {
-        if (folders.empty() || folders.front() != core->displayName) folders.push_back(core->displayName);
-    }
-    return folders;
 }
 
 } // namespace lemuroid::input

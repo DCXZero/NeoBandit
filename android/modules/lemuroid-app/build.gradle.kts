@@ -6,6 +6,12 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
+val aboutFiles: File =
+    layout.buildDirectory
+        .dir("aboutFiles")
+        .get()
+        .asFile
+
 android {
     defaultConfig {
         // NeoBandit: versionCode = major * 10000 + minor * 100 + patch (1.1.0 -> 10100); each
@@ -125,7 +131,21 @@ android {
     }
 
     namespace = "com.swordfish.lemuroid"
+
+    // NeoBandit: the credits and licenses that the app shows: the same files as in the desktop app.
+    sourceSets["main"].assets.srcDir(aboutFiles)
 }
+
+val copyAboutFiles by tasks.registering(Copy::class) {
+    val repo = rootProject.file("..")
+    from(
+        repo.resolve("COPYING"),
+        repo.resolve("desktop/resources/credits.tsv"),
+        repo.resolve("desktop/THIRD-PARTY-LICENSES.txt"),
+    )
+    into(aboutFiles.resolve("about"))
+}
+tasks.named("preBuild") { dependsOn(copyAboutFiles) }
 
 dependencies {
     implementation(project(":retrograde-util"))

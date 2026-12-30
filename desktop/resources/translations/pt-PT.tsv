@@ -5,17 +5,12 @@ Copy	Copiar
 Paste	Colar
 Delete	Eliminar
 Select All	Selecionar tudo
-About NeoBandit	Acerca do NeoBandit
-Version %1 (test version)	Versão %1 (versão de teste)
-Copy version info	Copiar informações da versão
-License	Licença
 Project	Projeto
 Used for	Usado para
 Thank you to everyone behind these projects. NeoBandit wouldn't exist without them.	Obrigado a todas as pessoas por trás destes projetos. O NeoBandit não existiria sem elas.
 System	Sistema
 Core	Núcleo
 Open its games folder:	Abrir a respetiva pasta de jogos:
-Emulated systems	Sistemas emulados
 Every system NeoBandit plays, and the core that emulates it.	Todos os sistemas que o NeoBandit suporta, e o núcleo que os emula.
 Looking for games	A procurar jogos
 Added to favorites	Adicionado aos favoritos
@@ -299,7 +294,6 @@ Smaller covers	Capas menores
 Toolbar	Barra de ferramentas
 Full screen UI	Interface de ecrã inteiro
 Keys	Teclas
-Show the log	Mostrar o registo
 None yet	Ainda nenhum
 Play a game from anywhere	Jogar um jogo de qualquer lugar
 Start the game again	Recomeçar o jogo
@@ -406,9 +400,7 @@ The shader cache is empty	A cache de shaders está vazia
 Open the BIOS folder	Abrir a pasta de BIOS
 Refresh	Atualizar
 Arcade and Neo Geo	Arcade e Neo Geo
-Arcade	Arcade
 DOS computers	Computadores DOS
-Others	Outros
 By	Por
 For	Para
 Description	Descrição
@@ -416,6 +408,7 @@ Description	Descrição
 Save	Guardar
 Load	Carregar
 Add another	Adicionar outro
-Copied	Copiado
 Back (hold)	Voltar (manter premido)
-Help	Ajuda
+License	Licença
+Report	Comunicar
+Show	Mostrar

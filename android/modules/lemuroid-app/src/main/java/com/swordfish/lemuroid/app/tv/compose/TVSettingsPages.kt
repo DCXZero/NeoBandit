@@ -30,6 +30,10 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.swordfish.lemuroid.app.mobile.feature.main.MainRoute
 import com.swordfish.lemuroid.app.mobile.feature.settings.about.AboutScreen
+import com.swordfish.lemuroid.app.mobile.feature.settings.about.CreditsScreen
+import com.swordfish.lemuroid.app.mobile.feature.settings.about.LicensesScreen
+import com.swordfish.lemuroid.app.mobile.feature.settings.about.LogScreen
+import com.swordfish.lemuroid.app.mobile.feature.settings.about.SystemsListScreen
 import com.swordfish.lemuroid.app.mobile.feature.settings.artwork.ArtworkSettingsScreen
 import com.swordfish.lemuroid.app.mobile.feature.settings.bios.BiosScreen
 import com.swordfish.lemuroid.app.mobile.feature.settings.bios.BiosSettingsViewModel
@@ -102,6 +106,14 @@ internal fun rememberTVPageState(): TVPageState {
     return state
 }
 
+/** Of what opens [route]: it gets the focus back when that closes. */
+@Composable
+private fun TVPageState.opener(route: MainRoute): Modifier {
+    if (last != route) return Modifier
+    LaunchedEffect(Unit) { if (hasClosed()) row.focusWhenReady() }
+    return Modifier.focusRequester(row)
+}
+
 /** A row that opens one of the bigger pages. */
 @Composable
 internal fun PageRow(
@@ -111,16 +123,14 @@ internal fun PageRow(
     description: Int? = null,
     trailing: (@Composable () -> Unit)? = null,
 ) {
-    val opened = pages.last == route
     TVListRow(
         stringResource(route.titleId),
         { pages.show(route) },
-        modifier = if (opened) Modifier.focusRequester(pages.row) else Modifier,
+        modifier = pages.opener(route),
         supporting = description?.let { stringResource(it) },
         icon = icon,
         trailing = trailing,
     )
-    if (opened) LaunchedEffect(Unit) { if (pages.hasClosed()) pages.row.focusWhenReady() }
 }
 
 /** One of the bigger pages, opened from a row: it has the focus. */
@@ -151,6 +161,8 @@ internal fun SettingsPage(
     route: MainRoute,
     actions: TVActions,
     onClose: () -> Unit,
+    /** For a page with buttons that open others. */
+    pages: TVPageState? = null,
 ) {
     val sources = actions.pages
     val context = actions.appContext
@@ -207,8 +219,24 @@ internal fun SettingsPage(
                 SaveSyncSettingsScreen(viewModel = viewModel(factory = saveSync))
             }
 
+            MainRoute.SETTINGS_LOG -> {
+                LogScreen()
+            }
+
+            MainRoute.SETTINGS_SYSTEMS -> {
+                SystemsListScreen()
+            }
+
+            MainRoute.SETTINGS_CREDITS -> {
+                CreditsScreen()
+            }
+
+            MainRoute.SETTINGS_LICENSES -> {
+                LicensesScreen()
+            }
+
             else -> {
-                AboutScreen()
+                AboutScreen(onOpen = { pages?.show(it) }, opener = { pages?.opener(it) ?: Modifier })
             }
         }
     }

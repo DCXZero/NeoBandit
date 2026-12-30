@@ -5,17 +5,12 @@ Copy	Sao chép
 Paste	Dán
 Delete	Xóa
 Select All	Chọn tất cả
-About NeoBandit	Giới thiệu về NeoBandit
-Version %1 (test version)	Phiên bản %1 (bản thử nghiệm)
-Copy version info	Sao chép thông tin phiên bản
-License	Giấy phép
 Project	Dự án
 Used for	Dùng cho
 Thank you to everyone behind these projects. NeoBandit wouldn't exist without them.	Cảm ơn tất cả những người đứng sau các dự án này. Không có họ sẽ không có NeoBandit.
 System	Hệ máy
 Core	Lõi
 Open its games folder:	Mở thư mục trò chơi của hệ máy:
-Emulated systems	Các hệ máy được giả lập
 Every system NeoBandit plays, and the core that emulates it.	Mọi hệ máy NeoBandit chơi được, và lõi giả lập chúng.
 Looking for games	Đang tìm trò chơi
 Added to favorites	Đã thêm vào mục yêu thích
@@ -299,7 +294,6 @@ Smaller covers	Ảnh bìa nhỏ hơn
 Toolbar	Thanh công cụ
 Full screen UI	Giao diện toàn màn hình
 Keys	Phím
-Show the log	Hiện nhật ký
 None yet	Chưa có
 Play a game from anywhere	Chơi trò chơi từ bất kỳ đâu
 Start the game again	Chơi lại từ đầu
@@ -406,9 +400,7 @@ The shader cache is empty	Bộ nhớ đệm shader trống
 Open the BIOS folder	Mở thư mục BIOS
 Refresh	Làm mới
 Arcade and Neo Geo	Arcade và Neo Geo
-Arcade	Arcade
 DOS computers	Máy tính DOS
-Others	Khác
 By	Bởi
 For	Cho
 Description	Mô tả
@@ -416,6 +408,7 @@ Description	Mô tả
 Save	Lưu
 Load	Tải
 Add another	Thêm một nút nữa
-Copied	Đã sao chép
 Back (hold)	Quay lại (nhấn giữ)
-Help	Trợ giúp
+License	Giấy phép
+Report	Báo cáo
+Show	Hiện

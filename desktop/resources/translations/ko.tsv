@@ -5,17 +5,12 @@ Copy	복사
 Paste	붙여넣기
 Delete	삭제
 Select All	모두 선택
-About NeoBandit	NeoBandit 정보
-Version %1 (test version)	버전 %1 (테스트 버전)
-Copy version info	버전 정보 복사
-License	라이선스
 Project	프로젝트
 Used for	용도
 Thank you to everyone behind these projects. NeoBandit wouldn't exist without them.	이 프로젝트들을 만든 모든 분께 감사드립니다. 그분들이 없었다면 NeoBandit도 없었을 것입니다.
 System	기종
 Core	코어
 Open its games folder:	이 기종의 게임 폴더 열기:
-Emulated systems	지원 기종
 Every system NeoBandit plays, and the core that emulates it.	NeoBandit에서 실행되는 모든 기종과 이를 에뮬레이션하는 코어입니다.
 Looking for games	게임 찾는 중
 Added to favorites	즐겨찾기에 추가됨
@@ -299,7 +294,6 @@ Smaller covers	커버 작게
 Toolbar	도구 모음
 Full screen UI	전체 화면 인터페이스
 Keys	키
-Show the log	로그 보기
 None yet	아직 없음
 Play a game from anywhere	아무 곳에서나 게임 플레이
 Start the game again	게임을 처음부터 시작
@@ -406,9 +400,7 @@ The shader cache is empty	셰이더 캐시가 비어 있음
 Open the BIOS folder	BIOS 폴더 열기
 Refresh	새로 고침
 Arcade and Neo Geo	아케이드 및 네오지오
-Arcade	아케이드
 DOS computers	DOS 컴퓨터
-Others	기타
 By	제작
 For	대상
 Description	설명
@@ -416,6 +408,7 @@ Description	설명
 Save	저장
 Load	불러오기
 Add another	하나 더 추가
-Copied	복사됨
 Back (hold)	뒤로 (길게 누르기)
-Help	도움말
+License	라이선스
+Report	신고
+Show	보기

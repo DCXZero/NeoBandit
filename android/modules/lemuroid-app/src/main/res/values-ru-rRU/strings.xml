@@ -327,16 +327,11 @@
     <string name="about_features">Сохранение состояний, читы, ускорение, видеофильтры.\nБесплатно, с открытым исходным кодом. Без рекламы и слежки.</string>
     <string name="about_disclaimer">Не связан с производителями эмулируемых систем. Названия — товарные знаки их владельцев. Игры и файлы BIOS не включены.</string>
     <string name="about_website">Веб-сайт</string>
-    <string name="about_wiki_description">Как пользоваться NeoBandit</string>
     <string name="about_report_problem">Сообщить о проблеме</string>
     <string name="about_report_problem_description">Открыть issue на GitHub</string>
     <string name="about_credits">Благодарности</string>
-    <string name="about_credits_lemuroid">NeoBandit основан на Lemuroid от Swordfish90 и его участников</string>
-    <string name="about_credits_libretro">Ядра эмуляторов, базы данных игр и обложки — от libretro и их авторов</string>
     <string name="about_licenses">Лицензии сторонних проектов</string>
     <string name="about_cores">Ядра эмуляторов</string>
-    <string name="about_license_noncommercial">Бесплатно для некоммерческого использования</string>
-    <string name="about_credits_description">Lemuroid, libretro и ядра эмуляторов</string>
     <string name="settings_title_half_frame_rate">Режим 30 FPS</string>
     <string name="settings_description_half_frame_rate">Снизьте нагрузку и сэкономьте батарею, запуская игры с частотой 30 FPS</string>
     <string name="shortcut_menu">Открыть меню</string>
@@ -352,7 +347,6 @@
     <string name="settings_gamepad_hide_buttons">Нажмите, чтобы скрыть кнопки</string>
     <string name="settings_gamepad_default">По умолчанию</string>
     <string name="settings_gamepad_forget">Забыть этот контроллер</string>
-    <string name="about_credits_icons">Значки систем: Retrosystem (libretro), CC BY 4.0 из RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Читы</string>
     <string name="video_filter_warning">Умеренное влияние на производительность\nМожет замедлить игры на слабых устройствах.</string>
     <string name="core_settings_applies_after_reopening">Применяется после повторного открытия игры.</string>
@@ -369,7 +363,6 @@
     <string name="cheats_delete">Удалить чит</string>
     <string name="cheats_code_lines">Строк кода: %1$d</string>
     <string name="cheats_credit">Читы из базы читов libretro, CC BY-SA 4.0. Некоторые читы отключаются только после перезапуска игры.</string>
-    <string name="about_credits_cheats">Читы: база читов libretro (libretro-database), CC BY-SA 4.0</string>
     <string name="downloads_cheats">Читы для всех игр</string>
     <string name="downloads_cores_selected">К загрузке: %1$d из %2$d</string>
     <string name="cheats_download_notification_title">Загрузка читов</string>
@@ -577,4 +570,16 @@
     <string name="game_menu_quit_message">Несохранённый прогресс будет потерян.</string>
     <string name="notice_screenshot_saved">Снимок экрана сохранён</string>
     <string name="notice_screenshot_not_saved">Не удалось сохранить снимок экрана</string>
+    <string name="settings_category_help">Помощь</string>
+    <string name="about_license">Лицензии</string>
+    <string name="about_copy_version">Копировать сведения о версии</string>
+    <string name="about_copy_version_description">Вставьте их в своё сообщение</string>
+    <string name="about_copied">Скопировано</string>
+    <string name="about_log">Показать журнал</string>
+    <string name="about_log_description">Что делало приложение, для вашего сообщения</string>
+    <string name="about_share">Поделиться</string>
+    <string name="about_systems">Эмулируемые системы</string>
+    <string name="about_systems_description">Каждая система и её ядро</string>
+    <string name="about_systems_arcade">Аркады</string>
+    <string name="about_systems_others">Другие</string>
 </resources>

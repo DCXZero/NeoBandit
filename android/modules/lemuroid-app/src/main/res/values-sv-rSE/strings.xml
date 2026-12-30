@@ -327,16 +327,11 @@
     <string name="about_features">Sparade tillstånd, fusk, snabbspolning, videofilter.\nGratis och öppen källkod. Ingen reklam, ingen spårning.</string>
     <string name="about_disclaimer">Inte ansluten till tillverkarna av systemen den emulerar. Namnen är deras ägares varumärken. Inga spel eller BIOS-filer ingår.</string>
     <string name="about_website">Webbplats</string>
-    <string name="about_wiki_description">Så använder du NeoBandit</string>
     <string name="about_report_problem">Rapportera ett problem</string>
     <string name="about_report_problem_description">Öppna ett ärende på GitHub</string>
     <string name="about_credits">Tack till</string>
-    <string name="about_credits_lemuroid">NeoBandit bygger på Lemuroid av Swordfish90 och dess bidragsgivare</string>
-    <string name="about_credits_libretro">Emulatorkärnor, speldatabaser och omslag från libretro och deras upphovspersoner</string>
     <string name="about_licenses">Tredjepartslicenser</string>
     <string name="about_cores">Emulatorkärnor</string>
-    <string name="about_license_noncommercial">Gratis för icke-kommersiell användning</string>
-    <string name="about_credits_description">Lemuroid, libretro och emulatorkärnorna</string>
     <string name="settings_title_half_frame_rate">30 FPS-läge</string>
     <string name="settings_description_half_frame_rate">Gör spelen lättare och spara batteri genom att köra dem i 30 FPS</string>
     <string name="shortcut_menu">Öppna meny</string>
@@ -352,7 +347,6 @@
     <string name="settings_gamepad_hide_buttons">Tryck för att dölja knapparna</string>
     <string name="settings_gamepad_default">Standard</string>
     <string name="settings_gamepad_forget">Glöm den här handkontrollen</string>
-    <string name="about_credits_icons">Systemikoner: RetroArchs Retrosystem (libretro), CC BY 4.0 · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Fusk</string>
     <string name="video_filter_warning">Måttlig påverkan på prestandan\nKan göra spel långsammare på svagare enheter.</string>
     <string name="core_settings_applies_after_reopening">Gäller när spelet har öppnats igen.</string>
@@ -369,7 +363,6 @@
     <string name="cheats_delete">Ta bort fusk</string>
     <string name="cheats_code_lines">%1$d kodrader</string>
     <string name="cheats_credit">Fusk från libretros fuskdatabas, CC BY-SA 4.0. Vissa fusk stängs av först när spelet startas om.</string>
-    <string name="about_credits_cheats">Fusk: libretros fuskdatabas (libretro-database), CC BY-SA 4.0</string>
     <string name="downloads_cheats">Fusk för alla spel</string>
     <string name="downloads_cores_selected">%1$d av %2$d att ladda ner</string>
     <string name="cheats_download_notification_title">Laddar ner fusk</string>
@@ -575,4 +568,16 @@
     <string name="game_menu_quit_message">Osparade framsteg går förlorade.</string>
     <string name="notice_screenshot_saved">Skärmbild sparad</string>
     <string name="notice_screenshot_not_saved">Skärmbilden kunde inte sparas</string>
+    <string name="settings_category_help">Hjälp</string>
+    <string name="about_license">Licenser</string>
+    <string name="about_copy_version">Kopiera versionsinfo</string>
+    <string name="about_copy_version_description">Klistra in den i din rapport</string>
+    <string name="about_copied">Kopierat</string>
+    <string name="about_log">Visa loggen</string>
+    <string name="about_log_description">Vad appen gjorde, till din rapport</string>
+    <string name="about_share">Dela</string>
+    <string name="about_systems">Emulerade system</string>
+    <string name="about_systems_description">Varje system med sin kärna</string>
+    <string name="about_systems_arcade">Arkad</string>
+    <string name="about_systems_others">Övriga</string>
 </resources>

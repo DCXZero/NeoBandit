@@ -24,10 +24,9 @@ object ButtonRemaps {
         coreID: CoreID,
     ): Map<Int, Map<Int, Int?>> {
         val gameName = game.fileName.substringBeforeLast('.')
-        val text =
-            coreFolderNames(coreID).firstNotNullOfOrNull { core ->
-                readUserFile(context, core, gameName) ?: readAppFile(context, core, gameName)
-            } ?: return emptyMap()
+        // RetroArch names them after the core too.
+        val core = coreID.coreDisplayName
+        val text = readUserFile(context, core, gameName) ?: readAppFile(context, core, gameName) ?: return emptyMap()
         return parse(text).also { if (it.isNotEmpty()) Timber.i("Button remaps for ${game.fileName}: $it") }
     }
 
@@ -62,9 +61,6 @@ object ButtonRemaps {
                 .bufferedReader()
                 .use { it.readText() }
         }.getOrNull()
-
-    /** RetroArch names remap folders after the core's library name; the display name as a fallback. */
-    private fun coreFolderNames(coreID: CoreID): List<String> = NativeInput.remapFolders(coreID.name)
 
     private const val REMAPS_FOLDER = "remaps"
 }

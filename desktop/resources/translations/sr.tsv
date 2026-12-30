@@ -5,17 +5,12 @@ Copy	Копирај
 Paste	Налепи
 Delete	Избриши
 Select All	Изабери све
-About NeoBandit	О програму NeoBandit
-Version %1 (test version)	Верзија %1 (пробна верзија)
-Copy version info	Копирај податке о верзији
-License	Лиценца
 Project	Пројекат
 Used for	Користи се за
 Thank you to everyone behind these projects. NeoBandit wouldn't exist without them.	Хвала свима који стоје иза ових пројеката. Без њих NeoBandit не би постојао.
 System	Систем
 Core	Језгро
 Open its games folder:	Отвори његову фасциклу са играма:
-Emulated systems	Емулирани системи
 Every system NeoBandit plays, and the core that emulates it.	Сви системи које NeoBandit покреће, и језгро које их емулира.
 Looking for games	Тражење игара
 Added to favorites	Додато у омиљене
@@ -299,7 +294,6 @@ Smaller covers	Мањи омоти
 Toolbar	Трака са алаткама
 Full screen UI	Интерфејс преко целог екрана
 Keys	Тастери
-Show the log	Прикажи дневник
 None yet	Још нема
 Play a game from anywhere	Покрените игру са било ког места
 Start the game again	Почните игру поново
@@ -406,9 +400,7 @@ The shader cache is empty	Кеш шејдера је празан
 Open the BIOS folder	Отвори BIOS фасциклу
 Refresh	Освежи
 Arcade and Neo Geo	Аркаде и Neo Geo
-Arcade	Аркаде
 DOS computers	DOS рачунари
-Others	Остало
 By	Аутор
 For	За
 Description	Опис
@@ -416,6 +408,7 @@ Description	Опис
 Save	Сачувај
 Load	Учитај
 Add another	Додај још један
-Copied	Копирано
 Back (hold)	Назад (задржите)
-Help	Помоћ
+License	Лиценца
+Report	Пријави
+Show	Прикажи

@@ -327,16 +327,11 @@
     <string name="about_features">Durum kayıtları, hileler, hızlı ileri sarma, video filtreleri.\nÜcretsiz ve açık kaynak. Reklam yok, takip yok.</string>
     <string name="about_disclaimer">Emüle ettiği sistemlerin üreticileriyle bağlantısı yoktur. Adlar sahiplerinin markalarıdır. Oyun veya BIOS dosyası içermez.</string>
     <string name="about_website">Web sitesi</string>
-    <string name="about_wiki_description">NeoBandit nasıl kullanılır</string>
     <string name="about_report_problem">Sorun bildir</string>
     <string name="about_report_problem_description">GitHub\'da bir issue aç</string>
     <string name="about_credits">Emeği geçenler</string>
-    <string name="about_credits_lemuroid">NeoBandit, Swordfish90 ve katkıda bulunanların Lemuroid\'i üzerine kuruludur</string>
-    <string name="about_credits_libretro">Emülatör çekirdekleri, oyun veritabanları ve kapaklar: libretro ve yazarları</string>
     <string name="about_licenses">Üçüncü taraf lisansları</string>
     <string name="about_cores">Emülatör çekirdekleri</string>
-    <string name="about_license_noncommercial">Ticari olmayan kullanım için ücretsiz</string>
-    <string name="about_credits_description">Lemuroid, libretro ve emülatör çekirdekleri</string>
     <string name="settings_title_half_frame_rate">30 FPS modu</string>
     <string name="settings_description_half_frame_rate">Oyunları 30 FPS ile çalıştırarak hafifletin ve pil tasarrufu yapın</string>
     <string name="shortcut_menu">Menüyü aç</string>
@@ -352,7 +347,6 @@
     <string name="settings_gamepad_hide_buttons">Düğmelerini gizlemek için dokunun</string>
     <string name="settings_gamepad_default">Varsayılan</string>
     <string name="settings_gamepad_forget">Bu kumandayı unut</string>
-    <string name="about_credits_icons">Sistem simgeleri: RetroArch\'ın Retrosystem (libretro), CC BY 4.0 teması · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Hileler</string>
     <string name="video_filter_warning">Orta düzeyde performans etkisi\nDaha zayıf cihazlarda oyunları yavaşlatabilir.</string>
     <string name="core_settings_applies_after_reopening">Oyun yeniden açıldıktan sonra uygulanır.</string>
@@ -369,7 +363,6 @@
     <string name="cheats_delete">Hileyi sil</string>
     <string name="cheats_code_lines">%1$d kod satırı</string>
     <string name="cheats_credit">Hileler libretro hile veritabanından, CC BY-SA 4.0. Bazı hileler yalnızca oyun yeniden başlatıldıktan sonra kapanır.</string>
-    <string name="about_credits_cheats">Hileler: libretro hile veritabanı (libretro-database), CC BY-SA 4.0</string>
     <string name="downloads_cheats">Tüm oyunların hileleri</string>
     <string name="downloads_cores_selected">%2$d çekirdekten %1$d indirilecek</string>
     <string name="cheats_download_notification_title">Hileler indiriliyor</string>
@@ -575,4 +568,16 @@
     <string name="game_menu_quit_message">Kaydedilmemiş ilerleme kaybolur.</string>
     <string name="notice_screenshot_saved">Ekran görüntüsü kaydedildi</string>
     <string name="notice_screenshot_not_saved">Ekran görüntüsü kaydedilemedi</string>
+    <string name="settings_category_help">Yardım</string>
+    <string name="about_license">Lisanslar</string>
+    <string name="about_copy_version">Sürüm bilgisini kopyala</string>
+    <string name="about_copy_version_description">Bildiriminize yapıştırın</string>
+    <string name="about_copied">Kopyalandı</string>
+    <string name="about_log">Günlüğü göster</string>
+    <string name="about_log_description">Uygulamanın yaptıkları, bildiriminize eklemek için</string>
+    <string name="about_share">Paylaş</string>
+    <string name="about_systems">Emüle edilen sistemler</string>
+    <string name="about_systems_description">Her sistem ve çekirdeği</string>
+    <string name="about_systems_arcade">Arcade</string>
+    <string name="about_systems_others">Diğerleri</string>
 </resources>

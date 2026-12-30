@@ -5,17 +5,12 @@ Copy	Kopieer
 Paste	Plak
 Delete	Skrap
 Select All	Kies alles
-About NeoBandit	Oor NeoBandit
-Version %1 (test version)	Weergawe %1 (toetsweergawe)
-Copy version info	Kopieer weergawe-inligting
-License	Lisensie
 Project	Projek
 Used for	Gebruik vir
 Thank you to everyone behind these projects. NeoBandit wouldn't exist without them.	Dankie aan almal agter hierdie projekte. NeoBandit sou nie sonder hulle bestaan nie.
 System	Stelsel
 Core	Kern
 Open its games folder:	Maak sy speletjiegids oop:
-Emulated systems	Geëmuleerde stelsels
 Every system NeoBandit plays, and the core that emulates it.	Elke stelsel wat NeoBandit speel, en die kern wat dit emuleer.
 Looking for games	Soek tans speletjies
 Added to favorites	By gunstelinge gevoeg
@@ -299,7 +294,6 @@ Smaller covers	Kleiner omslae
 Toolbar	Nutsbalk
 Full screen UI	Volskermkoppelvlak
 Keys	Sleutels
-Show the log	Wys die log
 None yet	Nog geen
 Play a game from anywhere	Speel 'n speletjie van enige plek af
 Start the game again	Begin die speletjie weer
@@ -406,9 +400,7 @@ The shader cache is empty	Die shader-kas is leeg
 Open the BIOS folder	Maak die BIOS-gids oop
 Refresh	Verfris
 Arcade and Neo Geo	Arkade en Neo Geo
-Arcade	Arkade
 DOS computers	DOS-rekenaars
-Others	Ander
 By	Deur
 For	Vir
 Description	Beskrywing
@@ -416,6 +408,7 @@ Description	Beskrywing
 Save	Stoor
 Load	Laai
 Add another	Voeg nog een by
-Copied	Gekopieer
 Back (hold)	Terug (hou in)
-Help	Hulp
+License	Lisensie
+Report	Rapporteer
+Show	Wys

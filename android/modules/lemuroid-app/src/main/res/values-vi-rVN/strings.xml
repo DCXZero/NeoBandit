@@ -325,16 +325,11 @@
     <string name="about_features">Lưu trạng thái, mã gian lận, tua nhanh, bộ lọc video.\nMiễn phí và mã nguồn mở. Không quảng cáo, không theo dõi.</string>
     <string name="about_disclaimer">Không liên kết với nhà sản xuất các hệ máy được giả lập. Tên gọi là nhãn hiệu của chủ sở hữu. Không kèm trò chơi hay tệp BIOS.</string>
     <string name="about_website">Trang web</string>
-    <string name="about_wiki_description">Cách sử dụng NeoBandit</string>
     <string name="about_report_problem">Báo cáo sự cố</string>
     <string name="about_report_problem_description">Mở issue trên GitHub</string>
     <string name="about_credits">Ghi công</string>
-    <string name="about_credits_lemuroid">NeoBandit được xây dựng dựa trên Lemuroid của Swordfish90 và những người đóng góp</string>
-    <string name="about_credits_libretro">Lõi giả lập, cơ sở dữ liệu trò chơi và ảnh bìa từ libretro và các tác giả</string>
     <string name="about_licenses">Giấy phép của bên thứ ba</string>
     <string name="about_cores">Lõi giả lập</string>
-    <string name="about_license_noncommercial">Miễn phí cho mục đích phi thương mại</string>
-    <string name="about_credits_description">Lemuroid, libretro và các lõi giả lập</string>
     <string name="settings_title_half_frame_rate">Chế độ 30 FPS</string>
     <string name="settings_description_half_frame_rate">Giúp trò chơi nhẹ hơn và tiết kiệm pin bằng cách chạy ở 30 FPS</string>
     <string name="shortcut_menu">Mở menu</string>
@@ -350,7 +345,6 @@
     <string name="settings_gamepad_hide_buttons">Nhấn để ẩn các nút</string>
     <string name="settings_gamepad_default">Mặc định</string>
     <string name="settings_gamepad_forget">Quên tay cầm này</string>
-    <string name="about_credits_icons">Biểu tượng hệ máy: Retrosystem (libretro), CC BY 4.0 của RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Mã gian lận</string>
     <string name="video_filter_warning">Ảnh hưởng hiệu năng ở mức vừa\nCó thể làm chậm trò chơi trên thiết bị yếu hơn.</string>
     <string name="core_settings_applies_after_reopening">Áp dụng sau khi mở lại trò chơi.</string>
@@ -367,7 +361,6 @@
     <string name="cheats_delete">Xóa mã gian lận</string>
     <string name="cheats_code_lines">%1$d dòng mã</string>
     <string name="cheats_credit">Mã gian lận từ cơ sở dữ liệu của libretro, CC BY-SA 4.0. Một số mã chỉ tắt sau khi khởi động lại trò chơi.</string>
-    <string name="about_credits_cheats">Mã gian lận: cơ sở dữ liệu mã gian lận của libretro (libretro-database), CC BY-SA 4.0</string>
     <string name="downloads_cheats">Mã gian lận cho mọi trò chơi</string>
     <string name="downloads_cores_selected">Cần tải %1$d/%2$d</string>
     <string name="cheats_download_notification_title">Đang tải mã gian lận</string>
@@ -572,4 +565,16 @@
     <string name="game_menu_quit_message">Tiến trình chưa lưu sẽ bị mất.</string>
     <string name="notice_screenshot_saved">Đã lưu ảnh chụp màn hình</string>
     <string name="notice_screenshot_not_saved">Không lưu được ảnh chụp màn hình</string>
+    <string name="settings_category_help">Trợ giúp</string>
+    <string name="about_license">Giấy phép</string>
+    <string name="about_copy_version">Sao chép thông tin phiên bản</string>
+    <string name="about_copy_version_description">Dán vào báo cáo của bạn</string>
+    <string name="about_copied">Đã sao chép</string>
+    <string name="about_log">Hiện nhật ký</string>
+    <string name="about_log_description">Những gì ứng dụng đã làm, để thêm vào báo cáo của bạn</string>
+    <string name="about_share">Chia sẻ</string>
+    <string name="about_systems">Các hệ máy được giả lập</string>
+    <string name="about_systems_description">Từng hệ máy và lõi của nó</string>
+    <string name="about_systems_arcade">Arcade</string>
+    <string name="about_systems_others">Khác</string>
 </resources>

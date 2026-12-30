@@ -54,6 +54,11 @@ import com.swordfish.lemuroid.app.mobile.feature.home.HomeViewModel
 import com.swordfish.lemuroid.app.mobile.feature.search.SearchScreen
 import com.swordfish.lemuroid.app.mobile.feature.search.SearchViewModel
 import com.swordfish.lemuroid.app.mobile.feature.settings.about.AboutScreen
+import com.swordfish.lemuroid.app.mobile.feature.settings.about.CreditsScreen
+import com.swordfish.lemuroid.app.mobile.feature.settings.about.HelpScreen
+import com.swordfish.lemuroid.app.mobile.feature.settings.about.LicensesScreen
+import com.swordfish.lemuroid.app.mobile.feature.settings.about.LogScreen
+import com.swordfish.lemuroid.app.mobile.feature.settings.about.SystemsListScreen
 import com.swordfish.lemuroid.app.mobile.feature.settings.artwork.ArtworkSettingsScreen
 import com.swordfish.lemuroid.app.mobile.feature.settings.bios.BiosScreen
 import com.swordfish.lemuroid.app.mobile.feature.settings.bios.BiosSettingsViewModel
@@ -441,7 +446,22 @@ class MainActivity :
                         ControlsSettingsScreen(modifier = Modifier.padding(padding), navController = navController)
                     }
                     composable(MainRoute.SETTINGS_ABOUT) {
-                        AboutScreen(modifier = Modifier.padding(padding))
+                        AboutScreen(modifier = Modifier.padding(padding), onOpen = navController::navigateToRoute)
+                    }
+                    composable(MainRoute.SETTINGS_HELP) {
+                        HelpScreen(modifier = Modifier.padding(padding), onOpen = navController::navigateToRoute)
+                    }
+                    composable(MainRoute.SETTINGS_LOG) {
+                        LogScreen(modifier = Modifier.padding(padding))
+                    }
+                    composable(MainRoute.SETTINGS_SYSTEMS) {
+                        SystemsListScreen(modifier = Modifier.padding(padding))
+                    }
+                    composable(MainRoute.SETTINGS_CREDITS) {
+                        CreditsScreen(modifier = Modifier.padding(padding))
+                    }
+                    composable(MainRoute.SETTINGS_LICENSES) {
+                        LicensesScreen(modifier = Modifier.padding(padding))
                     }
                     composable(MainRoute.SETTINGS_CORES) {
                         CoreSettingsScreen(modifier = Modifier.padding(padding))

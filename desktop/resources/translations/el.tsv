@@ -5,17 +5,12 @@ Copy	Αντιγραφή
 Paste	Επικόλληση
 Delete	Διαγραφή
 Select All	Επιλογή όλων
-About NeoBandit	Σχετικά με το NeoBandit
-Version %1 (test version)	Έκδοση %1 (δοκιμαστική έκδοση)
-Copy version info	Αντιγραφή πληροφοριών έκδοσης
-License	Άδεια
 Project	Έργο
 Used for	Χρησιμοποιείται για
 Thank you to everyone behind these projects. NeoBandit wouldn't exist without them.	Ευχαριστούμε όλους όσοι βρίσκονται πίσω από αυτά τα έργα. Χωρίς αυτούς το NeoBandit δεν θα υπήρχε.
 System	Σύστημα
 Core	Πυρήνας
 Open its games folder:	Άνοιγμα του φακέλου παιχνιδιών του:
-Emulated systems	Συστήματα που εξομοιώνονται
 Every system NeoBandit plays, and the core that emulates it.	Κάθε σύστημα που παίζει το NeoBandit, και ο πυρήνας που το εξομοιώνει.
 Looking for games	Αναζήτηση παιχνιδιών
 Added to favorites	Προστέθηκε στα αγαπημένα
@@ -299,7 +294,6 @@ Smaller covers	Μικρότερα εξώφυλλα
 Toolbar	Γραμμή εργαλείων
 Full screen UI	Περιβάλλον πλήρους οθόνης
 Keys	Πλήκτρα
-Show the log	Εμφάνιση του αρχείου καταγραφής
 None yet	Κανένα ακόμα
 Play a game from anywhere	Παίξτε ένα παιχνίδι από οπουδήποτε
 Start the game again	Ξεκινήστε πάλι το παιχνίδι
@@ -406,9 +400,7 @@ The shader cache is empty	Η προσωρινή μνήμη shader είναι κ�
 Open the BIOS folder	Άνοιγμα του φακέλου BIOS
 Refresh	Ανανέωση
 Arcade and Neo Geo	Arcade και Neo Geo
-Arcade	Arcade
 DOS computers	Υπολογιστές DOS
-Others	Άλλα
 By	Από
 For	Για
 Description	Περιγραφή
@@ -416,6 +408,7 @@ Description	Περιγραφή
 Save	Αποθήκευση
 Load	Φόρτωση
 Add another	Προσθήκη ακόμη ενός
-Copied	Αντιγράφηκε
 Back (hold)	Πίσω (παρατεταμένα)
-Help	Βοήθεια
+License	Άδεια
+Report	Αναφορά
+Show	Εμφάνιση

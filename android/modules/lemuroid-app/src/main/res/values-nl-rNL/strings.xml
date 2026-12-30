@@ -327,16 +327,11 @@
     <string name="about_features">Opgeslagen standen, cheats, vooruitspoelen, videofilters.\nGratis en open source. Geen advertenties, geen tracking.</string>
     <string name="about_disclaimer">Niet verbonden aan de makers van de systemen die het emuleert. Hun namen zijn merken van hun eigenaren. Games en BIOS-bestanden zijn niet inbegrepen.</string>
     <string name="about_website">Website</string>
-    <string name="about_wiki_description">Zo gebruik je NeoBandit</string>
     <string name="about_report_problem">Een probleem melden</string>
     <string name="about_report_problem_description">Een issue openen op GitHub</string>
     <string name="about_credits">Dankwoord</string>
-    <string name="about_credits_lemuroid">NeoBandit is gebaseerd op Lemuroid van Swordfish90 en zijn bijdragers</string>
-    <string name="about_credits_libretro">Emulatorcores, gamedatabases en covers van libretro en hun makers</string>
     <string name="about_licenses">Licenties van derden</string>
     <string name="about_cores">Emulatorcores</string>
-    <string name="about_license_noncommercial">Gratis voor niet-commercieel gebruik</string>
-    <string name="about_credits_description">Lemuroid, libretro en de emulatorcores</string>
     <string name="settings_title_half_frame_rate">30 FPS-modus</string>
     <string name="settings_description_half_frame_rate">Maak games lichter en bespaar batterij door ze op 30 FPS te draaien</string>
     <string name="shortcut_menu">Menu openen</string>
@@ -352,7 +347,6 @@
     <string name="settings_gamepad_hide_buttons">Tik om de knoppen te verbergen</string>
     <string name="settings_gamepad_default">Standaard</string>
     <string name="settings_gamepad_forget">Deze controller vergeten</string>
-    <string name="about_credits_icons">Systeempictogrammen: Retrosystem (libretro), CC BY 4.0 van RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">Cheats</string>
     <string name="video_filter_warning">Matige invloed op prestaties\nKan games vertragen op zwakkere apparaten.</string>
     <string name="core_settings_applies_after_reopening">Geldt nadat de game opnieuw is geopend.</string>
@@ -369,7 +363,6 @@
     <string name="cheats_delete">Cheat verwijderen</string>
     <string name="cheats_code_lines">%1$d coderegels</string>
     <string name="cheats_credit">Cheats uit de cheatdatabase van libretro, CC BY-SA 4.0. Sommige cheats gaan pas uit nadat je het spel opnieuw start.</string>
-    <string name="about_credits_cheats">Cheats: cheatdatabase van libretro (libretro-database), CC BY-SA 4.0</string>
     <string name="downloads_cheats">Cheats voor alle spellen</string>
     <string name="downloads_cores_selected">%1$d van %2$d te downloaden</string>
     <string name="cheats_download_notification_title">Cheats downloaden</string>
@@ -575,4 +568,16 @@
     <string name="game_menu_quit_message">Niet-opgeslagen voortgang gaat verloren.</string>
     <string name="notice_screenshot_saved">Schermafbeelding opgeslagen</string>
     <string name="notice_screenshot_not_saved">De schermafbeelding kon niet worden opgeslagen</string>
+    <string name="settings_category_help">Help</string>
+    <string name="about_license">Licenties</string>
+    <string name="about_copy_version">Versie-info kopiëren</string>
+    <string name="about_copy_version_description">Plak het in je melding</string>
+    <string name="about_copied">Gekopieerd</string>
+    <string name="about_log">Het logboek tonen</string>
+    <string name="about_log_description">Wat de app deed, voor bij je melding</string>
+    <string name="about_share">Delen</string>
+    <string name="about_systems">Geëmuleerde systemen</string>
+    <string name="about_systems_description">Elk systeem met zijn core</string>
+    <string name="about_systems_arcade">Arcade</string>
+    <string name="about_systems_others">Overige</string>
 </resources>

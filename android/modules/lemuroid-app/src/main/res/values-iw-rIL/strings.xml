@@ -319,16 +319,11 @@
     <string name="about_features">מצבי שמירה, צ׳יטים, הרצה מהירה, מסנני וידאו.\nחינם ובקוד פתוח. ללא פרסומות וללא מעקב.</string>
     <string name="about_disclaimer">ללא קשר ליצרני המערכות המדומות. השמות הם סימנים מסחריים של בעליהם. לא כלולים משחקים או קובצי BIOS.</string>
     <string name="about_website">אתר</string>
-    <string name="about_wiki_description">איך להשתמש ב-NeoBandit</string>
     <string name="about_report_problem">דיווח על בעיה</string>
     <string name="about_report_problem_description">פתיחת דיווח ב-GitHub</string>
     <string name="about_credits">קרדיטים</string>
-    <string name="about_credits_lemuroid">NeoBandit מבוסס על Lemuroid של Swordfish90 והתורמים שלו</string>
-    <string name="about_credits_libretro">ליבות אמולטור, מסדי נתוני משחקים ועטיפות מאת libretro והיוצרים שלהם</string>
     <string name="about_licenses">רישיונות צד שלישי</string>
     <string name="about_cores">ליבות אמולטור</string>
-    <string name="about_license_noncommercial">חינמי לשימוש לא מסחרי</string>
-    <string name="about_credits_description">Lemuroid, libretro וליבות האמולטור</string>
     <string name="settings_title_half_frame_rate">מצב 30 FPS</string>
     <string name="settings_description_half_frame_rate">משחקים קלים יותר וחיסכון בסוללה על ידי הרצתם ב-30 FPS</string>
     <string name="shortcut_menu">פתיחת התפריט</string>
@@ -344,7 +339,6 @@
     <string name="settings_gamepad_hide_buttons">הקש כדי להסתיר את הכפתורים</string>
     <string name="settings_gamepad_default">ברירת מחדל</string>
     <string name="settings_gamepad_forget">שכח את הבקר הזה</string>
-    <string name="about_credits_icons">סמלי מערכות: Retrosystem (libretro), CC BY 4.0 של RetroArch · BAXY Square, MIT</string>
     <string name="game_menu_cheats">צ\'יטים</string>
     <string name="video_filter_warning">השפעה בינונית על הביצועים\nעלול להאט משחקים במכשירים חלשים יותר.</string>
     <string name="core_settings_applies_after_reopening">ייכנס לתוקף לאחר פתיחת המשחק מחדש.</string>
@@ -361,7 +355,6 @@
     <string name="cheats_delete">מחק צ\'יט</string>
     <string name="cheats_code_lines">שורות קוד: %1$d</string>
     <string name="cheats_credit">צ\'יטים ממאגר הצ\'יטים של libretro, CC BY-SA 4.0. חלק מהצ\'יטים נכבים רק אחרי הפעלה מחדש של המשחק.</string>
-    <string name="about_credits_cheats">צ\'יטים: מאגר הצ\'יטים של libretro (libretro-database), CC BY-SA 4.0</string>
     <string name="downloads_cheats">צ\'יטים לכל המשחקים</string>
     <string name="downloads_cores_selected">להורדה: %1$d מתוך %2$d</string>
     <string name="cheats_download_notification_title">מוריד צ\'יטים</string>
@@ -568,4 +561,16 @@
     <string name="game_menu_quit_message">התקדמות שלא נשמרה תאבד.</string>
     <string name="notice_screenshot_saved">צילום המסך נשמר</string>
     <string name="notice_screenshot_not_saved">לא ניתן היה לשמור את צילום המסך</string>
+    <string name="settings_category_help">עזרה</string>
+    <string name="about_license">רישיונות</string>
+    <string name="about_copy_version">העתקת פרטי הגרסה</string>
+    <string name="about_copy_version_description">להדבקה בדיווח שלך</string>
+    <string name="about_copied">הועתק</string>
+    <string name="about_log">הצגת היומן</string>
+    <string name="about_log_description">מה שהאפליקציה עשתה, לצירוף לדיווח שלך</string>
+    <string name="about_share">שיתוף</string>
+    <string name="about_systems">מערכות מדומות</string>
+    <string name="about_systems_description">כל מערכת עם הליבה שלה</string>
+    <string name="about_systems_arcade">ארקייד</string>
+    <string name="about_systems_others">אחרים</string>
 </resources>

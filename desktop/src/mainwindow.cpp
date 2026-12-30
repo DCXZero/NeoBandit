@@ -454,11 +454,11 @@ void MainWindow::createMenus() {
 
     auto* help = menuBar()->addMenu(tl("&Help"));
     keysAction = help->addAction(tl("&Keys"), QKeySequence(Qt::Key_F1), this, &MainWindow::showKeys);
-    help->addAction("&Wiki", this, [] { QDesktopServices::openUrl(QUrl(WIKI)); });
+    help->addAction(text("about_website"), this, [] { QDesktopServices::openUrl(QUrl(WEBSITE)); });
     help->addAction(text("about_report_problem"), this, [] { QDesktopServices::openUrl(QUrl(PROBLEMS_PAGE)); });
     help->addSeparator();
     help->addAction(tl("Check for &updates"), this, [this] { checkForUpdates(true); });
-    help->addAction(tl("&About"), this, &MainWindow::showAbout);
+    help->addAction(tl("&About"), this, [this] { showSettings(SettingsPage::About); });
     // As the toolbar's buttons.
     for (auto* menu : {file, gameMenu, viewMenu, help}) connect(menu, &QMenu::aboutToShow, this, [this] { bigScreen->closeMenu(); });
     // With the menu bar hidden (full screen) their shortcuts still work.
@@ -1236,6 +1236,7 @@ void MainWindow::showSettings(SettingsPage page) {
     });
     if (page == SettingsPage::Controls) dialog.showControls();
     if (page == SettingsPage::Cores) dialog.showCores();
+    if (page == SettingsPage::About) dialog.showAbout();
     dialog.exec();
 }
 
@@ -1357,10 +1358,6 @@ void MainWindow::showContextMenu(const QPoint& place) {
     menu.addSeparator();
     menu.addAction(tl("Show in its folder"), this, [game] { showInFolder(game.path); });
     menu.exec(grid->viewport()->mapToGlobal(place));
-}
-
-void MainWindow::showAbout() {
-    AboutDialog(this).exec();
 }
 
 void MainWindow::setCoverSize(int size) {

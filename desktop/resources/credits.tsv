@@ -48,6 +48,15 @@ OpenGL headers	The Khronos Group	Graphics	MIT	https://registry.khronos.org/OpenG
 Vulkan headers	The Khronos Group	Graphics	Apache 2.0	https://github.com/KhronosGroup/Vulkan-Headers
 Inno Setup	Jordan Russell, Martijn Laan	The installer for Windows	Inno Setup License	https://jrsoftware.org/isinfo.php
 AppImage runtime	probonopd and contributors	Opens the AppImage on Linux	MIT	https://github.com/AppImage/type2-runtime
+# Libraries of the Android app
+AndroidX, Jetpack Compose, Material	The Android Open Source Project	The app's screens	Apache-2.0	https://developer.android.com/jetpack
+Kotlin	JetBrains	The app's language	Apache-2.0	https://kotlinlang.org
+Oboe	Google	Sound	Apache-2.0	https://github.com/google/oboe
+OkHttp, Okio, Retrofit, Dagger	Square, Google	Downloads, and how the app's parts are put together	Apache-2.0	https://square.github.io
+Coil	Coil Contributors	Covers	Apache-2.0	https://coil-kt.github.io/coil
+Compose Settings	Bernat Borrás Paronella	Settings	MIT	https://github.com/alorma/Compose-Settings
+Timber	Jake Wharton	The log	Apache-2.0	https://github.com/JakeWharton/timber
+Flow Preferences, Harmony	Fred Porciuncula, Pablo Baxter	Settings' values	Apache-2.0	https://github.com/pablobaxter/Harmony
 # Data and pictures
 Inter	Rasmus Andersson and contributors	The full screen UI's letters	SIL OFL 1.1	https://rsms.me/inter/
 libretro-database	libretro and contributors	Names of games, cheats	CC BY-SA 4.0	https://github.com/libretro/libretro-database

@@ -329,16 +329,11 @@
     <string name="about_features">ステートセーブ、チート、早送り、映像フィルター。\n無料のオープンソース。広告も追跡もありません。</string>
     <string name="about_disclaimer">エミュレートする機種のメーカーとは関係ありません。名称は各所有者の商標です。ゲームや BIOS ファイルは含まれません。</string>
     <string name="about_website">ウェブサイト</string>
-    <string name="about_wiki_description">NeoBandit の使い方</string>
     <string name="about_report_problem">問題を報告</string>
     <string name="about_report_problem_description">GitHub で Issue を作成</string>
     <string name="about_credits">クレジット</string>
-    <string name="about_credits_lemuroid">NeoBandit は Swordfish90 と貢献者による Lemuroid をもとに作られています</string>
-    <string name="about_credits_libretro">エミュレーターコア、ゲームデータベース、カバー画像は libretro と各作者によるものです</string>
     <string name="about_licenses">サードパーティのライセンス</string>
     <string name="about_cores">エミュレーターコア</string>
-    <string name="about_license_noncommercial">非商用利用は無料</string>
-    <string name="about_credits_description">Lemuroid、libretro、エミュレーターコア</string>
     <string name="settings_title_half_frame_rate">30 FPSモード</string>
     <string name="settings_description_half_frame_rate">ゲームを30 FPSで動かして負荷を軽くし、バッテリーを節約します</string>
     <string name="shortcut_menu">メニューを開く</string>
@@ -354,7 +349,6 @@
     <string name="settings_gamepad_hide_buttons">タップしてボタンを非表示</string>
     <string name="settings_gamepad_default">デフォルト</string>
     <string name="settings_gamepad_forget">このコントローラーを削除</string>
-    <string name="about_credits_icons">システムアイコン: RetroArch の Retrosystem (libretro), CC BY 4.0 · BAXY Square, MIT</string>
     <string name="game_menu_cheats">チート</string>
     <string name="video_filter_warning">パフォーマンスへの影響：中\n性能の低い端末ではゲームが遅くなることがあります。</string>
     <string name="core_settings_applies_after_reopening">ゲームを開き直すと反映されます。</string>
@@ -371,7 +365,6 @@
     <string name="cheats_delete">チートを削除</string>
     <string name="cheats_code_lines">コード %1$d 行</string>
     <string name="cheats_credit">libretro のチートデータベースより、CC BY-SA 4.0。一部のチートはゲームを再起動するまでオフになりません。</string>
-    <string name="about_credits_cheats">チート: libretro のチートデータベース (libretro-database)、CC BY-SA 4.0</string>
     <string name="downloads_cheats">すべてのゲームのチート</string>
     <string name="downloads_cores_selected">%2$d 個中 %1$d 個をダウンロード</string>
     <string name="cheats_download_notification_title">チートをダウンロード中</string>
@@ -576,4 +569,16 @@
     <string name="game_menu_quit_message">保存していない進行状況は失われます。</string>
     <string name="notice_screenshot_saved">スクリーンショットを保存しました</string>
     <string name="notice_screenshot_not_saved">スクリーンショットを保存できませんでした</string>
+    <string name="settings_category_help">ヘルプ</string>
+    <string name="about_license">ライセンス</string>
+    <string name="about_copy_version">バージョン情報をコピー</string>
+    <string name="about_copy_version_description">報告に貼り付けてください</string>
+    <string name="about_copied">コピーしました</string>
+    <string name="about_log">ログを表示</string>
+    <string name="about_log_description">アプリの動作の記録。報告に添えてください</string>
+    <string name="about_share">共有</string>
+    <string name="about_systems">対応機種</string>
+    <string name="about_systems_description">各機種と使用するコア</string>
+    <string name="about_systems_arcade">アーケード</string>
+    <string name="about_systems_others">その他</string>
 </resources>
