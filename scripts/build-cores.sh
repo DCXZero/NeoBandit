@@ -24,7 +24,9 @@ read -r REPO COMMIT < <(awk -v core="$CORE" '$1 == core {print $2, $3}' "$SCRIPT
 if [[ ! -d "$SOURCE/.git" ]]; then git clone -q --filter=blob:none --no-checkout "$REPO" "$SOURCE"; fi
 cd "$SOURCE"
 git checkout -q -f "$COMMIT"
-git submodule -q update --init --recursive --depth 1 || git submodule -q update --init --recursive
+if [[ -f .gitmodules ]]; then
+    git submodule -q update --init --recursive --depth 1 || git submodule -q update --init --recursive
+fi
 for patch in "$SCRIPTS/core-patches/${CORE//_/-}"/*.patch; do
     if [[ -f "$patch" ]]; then git apply "$patch"; fi
 done

@@ -65,7 +65,9 @@ jobs:
             git config --global --add safe.directory "*"
             missing=; for tool in git zip cmake make python3 perl; do command -v $tool > /dev/null || missing="$missing $tool"; done
             if [ -n "$missing" ]; then echo "Installing$missing"; apt-get update -q && apt-get install -yq --no-install-recommends $missing; fi
-            scripts/build-cores.sh "$CORE" switch work out'
+            # Its own is too old for some.
+            curl -sfL --retry 4 https://github.com/Kitware/CMake/releases/download/v3.31.6/cmake-3.31.6-linux-x86_64.tar.gz | tar -xz -C /opt
+            PATH="/opt/cmake-3.31.6-linux-x86_64/bin:$PATH" scripts/build-cores.sh "$CORE" switch work out'
       - name: Set up MSYS2
         if: runner.os == 'Windows'
         uses: msys2/setup-msys2@v2
