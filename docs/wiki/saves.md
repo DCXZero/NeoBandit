@@ -26,7 +26,7 @@ Each game has its own, so they never fill up. PlayStation and Dreamcast games ha
 
 ## Cloud saves
 
-Settings > Cloud saves links your Google account. Your saves are then the same on every device with that account: Android, Windows and Linux.
+Settings > Games > Cloud saves links your Google account. Your saves are then the same on every device with that account: Android, Windows and Linux.
 
 - They go to a hidden folder of the app in your Google Drive. NeoBandit can't see the rest of your Drive.
 - Save states are optional, for each system: some are big, and both devices need the same version of the core.

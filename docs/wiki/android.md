@@ -20,7 +20,7 @@ The first time, NeoBandit asks for:
 
 Only the NeoBandit folder is needed: the rest can be skipped and changed later.
 
-Settings > General > Rerun first-launch setup shows these steps again.
+Settings > Advanced > Rerun first-launch setup shows these steps again.
 
 ## Cores
 

@@ -20,7 +20,7 @@ Windows may warn that the app isn't known: More info > Run anyway.
 
 The first time, NeoBandit asks for a theme, your games folder, a video filter, and saves to import from RetroArch or another emulator. All of it can be skipped and changed later.
 
-Settings > General > Rerun first-launch setup shows these steps again.
+Settings > Advanced > Rerun first-launch setup shows these steps again.
 
 ## The two UIs
 
