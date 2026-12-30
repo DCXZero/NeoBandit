@@ -292,20 +292,6 @@ private fun TVContent(
 
     val focus = remember { TVFocus() }
 
-    // Back: closes a console's games (back to its tile), then goes to the tabs, then asks before
-    // leaving the app. Later handlers take precedence.
-    BackHandler(enabled = openSystem == null && focus.tabsHaveFocus) {
-        confirmExit = true
-    }
-    BackHandler(enabled = openSystem == null && !focus.tabsHaveFocus) {
-        focus.focusTabs()
-    }
-    BackHandler(enabled = openSystem != null) {
-        if (!focus.tabsHaveFocus) focus.holdPageFocus()
-        focus.returnToSystem = openSystem
-        openSystem = null
-    }
-
     val callbacks =
         remember(actions) { GameCallbacks({ actions.gameInteractor.onGamePlay(it) }, { optionsFor = it }) }
     val focusPage = rememberFocusPage(focus)
@@ -322,6 +308,33 @@ private fun TVContent(
         }
         section = item
         focus.selected = item
+    }
+
+    // Back: closes a console's games (back to its tile), then goes to the start screen's tab, then
+    // asks before leaving the app. In the start screen's own page it goes up to the tabs first.
+    // Later handlers take precedence.
+    BackHandler(enabled = openSystem == null) {
+        // Read now: it may have been changed in Settings.
+        val start = startSection(context)
+        when {
+            section != start -> {
+                openTab(start, false)
+                focus.focusTabs()
+            }
+
+            focus.tabsHaveFocus -> {
+                confirmExit = true
+            }
+
+            else -> {
+                focus.focusTabs()
+            }
+        }
+    }
+    BackHandler(enabled = openSystem != null) {
+        if (!focus.tabsHaveFocus) focus.holdPageFocus()
+        focus.returnToSystem = openSystem
+        openSystem = null
     }
 
     val rightToLeft = LocalLayoutDirection.current == LayoutDirection.Rtl
@@ -389,7 +402,8 @@ private fun TVContent(
                     }
                 }
             }
-            TVFooter(buttons, nameInProgress)
+            val onStart = remember(section) { section == startSection(context) }
+            TVFooter(buttons, nameInProgress, backExits = onStart && openSystem == null && focus.tabsHaveFocus)
         }
     }
 
@@ -706,6 +720,7 @@ private fun rememberClock(): String {
 private fun TVFooter(
     buttons: TVButtons,
     inProgress: Int?,
+    backExits: Boolean,
 ) {
     val focus = LocalTVFocus.current
     val gamepad = buttons != TVButtons.REMOTE
@@ -725,7 +740,7 @@ private fun TVFooter(
                 if (gamepad) add(TVButton.FAVORITE to R.string.tv_favorite)
             }
             if (gamepad && focus.view != null) add(TVButton.VIEW to R.string.tv_view)
-            add(TVButton.BACK to if (focus.tabsHaveFocus) R.string.tv_exit else R.string.back)
+            add(TVButton.BACK to if (backExits) R.string.tv_exit else R.string.back)
         }
     val dark = LocalDarkTheme.current
     Row(
