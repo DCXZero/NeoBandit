@@ -426,8 +426,11 @@ object FbneoCheats {
             .build()
     }
 
-    private const val DATABASE_URL = "https://raw.githubusercontent.com/finalburnneo/FBNeo-cheats/master/cheats/"
-    private const val ARCHIVE_URL = "https://github.com/finalburnneo/FBNeo-cheats/archive/refs/heads/master.zip"
+    // The last version with a file per game (Oct 20, 2026): the newer ones are a single cheat.7z,
+    // which our FBNeo core can't read. The same one as on the desktop (cheatstore.cpp).
+    private const val VERSION = "c72c882746580b38d8e93da27bbc41999024c08f"
+    private const val DATABASE_URL = "https://raw.githubusercontent.com/finalburnneo/FBNeo-cheats/$VERSION/cheats/"
+    private const val ARCHIVE_URL = "https://github.com/finalburnneo/FBNeo-cheats/archive/$VERSION.zip"
     private const val ARCHIVE_NAME = "fbneo-cheats.zip"
     private const val ARCHIVE_MAX_AGE_MILLIS = 30L * 24 * 60 * 60 * 1000
     private const val MIN_ARCHIVE_FILES = 1000

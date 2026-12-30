@@ -72,8 +72,9 @@ private:
 /**
  * Gets the game's file from FBNeo's own cheats, if it isn't there yet: the core reads it when the game
  * starts, and offers each cheat as an option. Waits for it, some seconds at most; for any thread. False: there was no connection.
+ * [asked]: also a game that had none the last time.
  */
-bool getFbneoCheats(const std::string& fileName, const DataFolder& data);
+bool getFbneoCheats(const std::string& fileName, const DataFolder& data, bool asked = false);
 
 /** The cheats of every game in the library that doesn't have them yet. */
 class CheatDownloads : public QObject {

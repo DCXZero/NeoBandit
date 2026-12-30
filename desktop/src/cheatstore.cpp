@@ -31,7 +31,9 @@ namespace app {
 namespace {
 
 const QString DATABASE = "https://raw.githubusercontent.com/libretro/libretro-database/master/cht/";
-const QString FBNEO_DATABASE = "https://raw.githubusercontent.com/finalburnneo/FBNeo-cheats/master/cheats/";
+// The last version with a file per game (Oct 20, 2026): the newer ones are a single cheat.7z, which our
+// FBNeo core can't read. The same one as on Android (FbneoCheats.kt).
+const QString FBNEO_DATABASE = "https://raw.githubusercontent.com/finalburnneo/FBNeo-cheats/c72c882746580b38d8e93da27bbc41999024c08f/cheats/";
 
 QNetworkRequest request(const QString& address, int timeout) {
     QNetworkRequest query(QUrl::fromEncoded(address.toLatin1()));
@@ -186,7 +188,7 @@ private:
 
 } // namespace
 
-bool getFbneoCheats(const std::string& fileName, const DataFolder& data) {
+bool getFbneoCheats(const std::string& fileName, const DataFolder& data, bool asked) {
     const auto romset = cheats::fbneo::romset(fileName);
     if (romset.empty()) return true;
     const auto folder = files::join(files::join(data.bios(), "fbneo"), "cheats");
@@ -195,7 +197,7 @@ bool getFbneoCheats(const std::string& fileName, const DataFolder& data) {
     if (download.has(romset)) return true;
     // Games with none aren't asked for each time: once a month, or in an hour if there was no connection.
     const auto noteFile = files::join(folder, romset + ".none");
-    if (const auto note = readFile(noteFile)) {
+    if (const auto note = asked ? std::nullopt : readFile(noteFile)) {
         const auto until = QByteArray(reinterpret_cast<const char*>(note->data()), qsizetype(note->size())).toLongLong();
         const auto now = QDateTime::currentSecsSinceEpoch();
         if (until > now && until - now <= 30 * DAY) return true;
@@ -261,7 +263,7 @@ void CheatDownloads::start(const std::vector<Game>& games) {
     worker.reset(QThread::create([this, round = round] {
         for (const auto& name : arcade) {
             if (QThread::currentThread()->isInterruptionRequested()) return;
-            const bool got = getFbneoCheats(name, data);
+            const bool got = getFbneoCheats(name, data, true);
             QMetaObject::invokeMethod(this, [this, got, round] { ended(!got, round); }, Qt::QueuedConnection);
         }
     }));
