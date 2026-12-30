@@ -181,25 +181,6 @@ fun GameMenuHomeScreen(
             )
         }
 
-        val coreID = gameMenuRequest.coreConfig.coreID
-        val showCheats = CheatStore.supports(coreID) || FbneoCheats.supports(coreID)
-        // FBNeo games without a cheat file: the row stays, greyed, saying so.
-        val noCheats = FbneoCheats.supports(coreID) && FbneoCheatSession.options().isEmpty()
-        if (showCheats) {
-            LemuroidSettingsMenuLink(
-                enabled = !noCheats,
-                title = { Text(text = stringResource(id = R.string.game_menu_cheats)) },
-                subtitle = if (noCheats) ({ Text(text = stringResource(id = R.string.cheats_none_short)) }) else null,
-                icon = {
-                    Icon(
-                        imageVector = Icons.Filled.Code,
-                        contentDescription = stringResource(id = R.string.game_menu_cheats),
-                    )
-                },
-                onClick = { navController.navigateToRoute(GameMenuRoute.CHEATS) },
-            )
-        }
-
         if (gameMenuRequest.fastForwardSupported) FastForwardItems(gameMenuRequest, onSetting)
 
         LemuroidSettingsMenuLink(
@@ -282,6 +263,26 @@ fun GameMenuHomeScreen(
         } else {
             TouchControlsItems(gameMenuRequest, onResult, onSetting)
         }
+
+        val coreID = gameMenuRequest.coreConfig.coreID
+        val showCheats = CheatStore.supports(coreID) || FbneoCheats.supports(coreID)
+        // FBNeo games without a cheat file: the row stays, greyed, saying so.
+        val noCheats = FbneoCheats.supports(coreID) && FbneoCheatSession.options().isEmpty()
+        if (showCheats) {
+            LemuroidSettingsMenuLink(
+                enabled = !noCheats,
+                title = { Text(text = stringResource(id = R.string.game_menu_cheats)) },
+                subtitle = if (noCheats) ({ Text(text = stringResource(id = R.string.cheats_none_short)) }) else null,
+                icon = {
+                    Icon(
+                        imageVector = Icons.Filled.Code,
+                        contentDescription = stringResource(id = R.string.game_menu_cheats),
+                    )
+                },
+                onClick = { navController.navigateToRoute(GameMenuRoute.CHEATS) },
+            )
+        }
+
         val showCoreSettings =
             gameMenuRequest.advancedCoreOptions.isNotEmpty() || gameMenuRequest.coreOptions.isNotEmpty()
         if (showCoreSettings) {
