@@ -10,6 +10,7 @@ import com.swordfish.lemuroid.lib.library.db.entity.DataFile
 import com.swordfish.lemuroid.lib.library.db.entity.Game
 import com.swordfish.lemuroid.lib.preferences.SharedPreferencesHelper
 import com.swordfish.lemuroid.lib.storage.BaseStorageFile
+import com.swordfish.lemuroid.lib.storage.DocumentFolder
 import com.swordfish.lemuroid.lib.storage.RomFiles
 import com.swordfish.lemuroid.lib.storage.StorageFile
 import com.swordfish.lemuroid.lib.storage.StorageProvider
@@ -48,12 +49,7 @@ class StorageAccessFrameworkProvider(
         flow {
             val directoryDocumentIds = mutableListOf<String>()
             // The ROMs folder can be a picked folder or a subfolder inside one (e.g. NeoBandit/ROMS).
-            val rootDocumentId =
-                if (DocumentsContract.isDocumentUri(context, rootUri)) {
-                    DocumentsContract.getDocumentId(rootUri)
-                } else {
-                    DocumentsContract.getTreeDocumentId(rootUri)
-                }
+            val rootDocumentId = DocumentsContract.getDocumentId(DocumentFolder.documentUri(rootUri))
             rootDocumentId?.let { directoryDocumentIds.add(it) }
             var failedFolders = 0
             var firstError: Throwable? = null

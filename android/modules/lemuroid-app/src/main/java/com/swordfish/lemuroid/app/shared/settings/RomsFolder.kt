@@ -70,16 +70,7 @@ object RomsFolder {
                 .getString(context.getString(com.swordfish.lemuroid.lib.R.string.pref_key_extenral_folder), null)
                 ?.let { Uri.parse(it) } ?: return null
         return runCatching {
-            val documentUri =
-                if (android.provider.DocumentsContract.isDocumentUri(context, folderUri)) {
-                    folderUri
-                } else {
-                    android.provider.DocumentsContract.buildDocumentUriUsingTree(
-                        folderUri,
-                        android.provider.DocumentsContract.getTreeDocumentId(folderUri),
-                    )
-                }
-            DocumentFolder(context.contentResolver, documentUri)
+            DocumentFolder(context.contentResolver, DocumentFolder.documentUri(folderUri))
         }.getOrNull()
     }
 
@@ -113,18 +104,9 @@ object RomsFolder {
                 .getLegacySharedPreferences(context)
                 .getString(context.getString(com.swordfish.lemuroid.lib.R.string.pref_key_extenral_folder), null)
                 ?.let { Uri.parse(it) } ?: return
-        val documentUri =
-            if (android.provider.DocumentsContract.isDocumentUri(context, folderUri)) {
-                folderUri
-            } else {
-                android.provider.DocumentsContract.buildDocumentUriUsingTree(
-                    folderUri,
-                    android.provider.DocumentsContract.getTreeDocumentId(folderUri),
-                )
-            }
         runCatching {
             MainFolder.createMissingSystemFolders(
-                DocumentFolder(context.contentResolver, documentUri),
+                DocumentFolder(context.contentResolver, DocumentFolder.documentUri(folderUri)),
                 onlyIfOrganized = location != LOCATION_MAIN,
             )
         }.onFailure { Timber.w(it, "Could not create system folders") }

@@ -7,6 +7,7 @@ import android.database.CursorWrapper
 import android.database.MatrixCursor
 import android.database.MergeCursor
 import android.net.Uri
+import android.os.Binder
 import android.os.CancellationSignal
 import android.os.Handler
 import android.os.Looper
@@ -128,7 +129,7 @@ class LemuroidDocumentsProvider : DocumentsProvider() {
                     if (main != null) {
                         MAIN_SHOWN.forEach { name ->
                             runCatching {
-                                val uri = MainFolder(appContext).folder(name)?.uri ?: return@runCatching
+                                val uri = asApp { MainFolder(appContext).folder(name)?.uri } ?: return@runCatching
                                 tree {
                                     copyRows(
                                         resolver.query(uri, withNeeded(columns), null, null, null),
@@ -272,7 +273,7 @@ class LemuroidDocumentsProvider : DocumentsProvider() {
      */
     private inline fun <T> tree(block: () -> T): T =
         try {
-            block()
+            asApp(block)
         } catch (e: SecurityException) {
             throw FileNotFoundException(e.message)
         } catch (e: IllegalArgumentException) {
@@ -280,6 +281,19 @@ class LemuroidDocumentsProvider : DocumentsProvider() {
         } catch (e: IllegalStateException) {
             throw FileNotFoundException(e.message)
         }
+
+    /**
+     * The app's own folders (FileFolders) are answered in this same process, where a request would still count as
+     * the file manager's, which has no access to them.
+     */
+    private inline fun <T> asApp(block: () -> T): T {
+        val caller = Binder.clearCallingIdentity()
+        return try {
+            block()
+        } finally {
+            Binder.restoreCallingIdentity(caller)
+        }
+    }
 
     /** The columns asked for plus id and flags, which the rows we pass on need. */
     private fun withNeeded(columns: Array<out String>): Array<String> =
@@ -289,7 +303,7 @@ class LemuroidDocumentsProvider : DocumentsProvider() {
     private fun mainShownIds(): List<String> =
         MAIN_SHOWN
             .mapNotNull { name ->
-                runCatching { MainFolder(appContext).folder(name, create = false)?.uri }.getOrNull()
+                runCatching { asApp { MainFolder(appContext).folder(name, create = false)?.uri } }.getOrNull()
             }.map { DocumentsContract.getDocumentId(it) }
 
     /** The entry's top folder and the NeoBandit folder's saves/states folders: kept as they are. */
@@ -304,7 +318,7 @@ class LemuroidDocumentsProvider : DocumentsProvider() {
     /** The NeoBandit folder's document uri, or null when it isn't set or can't be reached. */
     private fun mainFolder(): Uri? {
         val main = MainFolder(appContext)
-        if (main.checkAccess() != MainFolder.Access.OK) return null
+        if (asApp { main.checkAccess() } != MainFolder.Access.OK) return null
         return main.getRoot()?.uri
     }
 
@@ -316,7 +330,7 @@ class LemuroidDocumentsProvider : DocumentsProvider() {
         val id = documentId.removePrefix(TREE)
         // NeoBandit: "saves/../ROMS", "saves/." or "saves/" would pass the path check below while the
         // storage resolves them to another folder.
-        val segments = id.substringAfter(':').split('/')
+        val segments = (if (id.startsWith('/')) id else id.substringAfter(':')).split('/')
         if (id.endsWith("/") || segments.any { it == "." || it == ".." } || segments.drop(1).any { it.isEmpty() }) {
             throw FileNotFoundException(documentId)
         }

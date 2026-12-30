@@ -207,12 +207,7 @@ class MainFolder(
             context: Context,
             uri: Uri,
         ): String? {
-            val documentUri =
-                if (DocumentsContract.isDocumentUri(context, uri)) {
-                    uri
-                } else {
-                    DocumentsContract.buildDocumentUriUsingTree(uri, DocumentsContract.getTreeDocumentId(uri))
-                }
+            val documentUri = DocumentFolder.documentUri(uri)
             val projection = arrayOf(DocumentsContract.Document.COLUMN_DISPLAY_NAME)
             return runCatching {
                 context.contentResolver.query(documentUri, projection, null, null, null)?.use { cursor ->

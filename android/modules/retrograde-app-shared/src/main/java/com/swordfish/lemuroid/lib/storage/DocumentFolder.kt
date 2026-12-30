@@ -263,6 +263,19 @@ class DocumentFolder(
         }.getOrDefault(false)
 
     companion object {
+        /**
+         * The folder [uri] stands for: a subfolder's address as it is, or the picked folder's own. (Android's
+         * isDocumentUri only knows providers that file managers list, which FileFolders' isn't.)
+         */
+        fun documentUri(uri: Uri): Uri =
+            if (DOCUMENT in listOf(uri.pathSegments.getOrNull(0), uri.pathSegments.getOrNull(2))) {
+                uri
+            } else {
+                DocumentsContract.buildDocumentUriUsingTree(uri, DocumentsContract.getTreeDocumentId(uri))
+            }
+
+        private const val DOCUMENT = "document"
+
         const val MIME_TYPE_BINARY = "application/octet-stream"
         const val TEMP_SUFFIX = ".tmp"
         private const val EXTERNAL_STORAGE_AUTHORITY = "com.android.externalstorage.documents"
