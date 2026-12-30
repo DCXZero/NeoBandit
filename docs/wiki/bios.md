@@ -19,4 +19,15 @@ In the `bios` folder of your NeoBandit folder, or in any of your games folders. 
 
 Most files are recognized by what's in them, so their name doesn't matter. Arcade ones need their exact name and stay in their .zip.
 
-The settings show which ones were found: Library > BIOS.
+## Arcade games
+
+An arcade game may have its BIOS inside its own .zip (common in non-merged sets). If it doesn't, it needs the BIOS .zip, such as `neogeo.zip`:
+
+- **FBNeo:** next to the games, or in the `bios` folder.
+- **MAME 2003-Plus:** always in the same folder as the games.
+
+Games from split sets also need their parent's .zip next to them.
+
+## Which ones you need
+
+Settings > Library > BIOS shows which ones were found. **Check BIOS files for your games**, in the same place, lists only those that your own games need and that are missing.

@@ -16,6 +16,12 @@ It needs 64-bit Windows 10 or 11, or a 64-bit Linux from 2024 on, such as Linux 
 
 Windows may warn that the app isn't known: More info > Run anyway.
 
+## First steps
+
+The first time, NeoBandit asks for a theme, your games folder, a video filter, and saves to import from RetroArch or another emulator. All of it can be skipped and changed later.
+
+Settings > General > Rerun first-launch setup shows these steps again.
+
 ## The two UIs
 
 The **window** has the library, menus and settings for a mouse and keyboard. The **full screen UI** is for gamepads and TVs, and works with mouse, keys and touch too. F11 or Alt+Enter changes between them at any time, also during a game.

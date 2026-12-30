@@ -12,9 +12,13 @@ It needs Android 7 or newer. The [download page](../../download/) says how to in
 The first time, NeoBandit asks for:
 
 - **The NeoBandit folder:** where your saves, covers and, if you want, your games are. Choose a place you can find again: it stays if you uninstall the app.
+- **A theme** and its color.
 - **Your games folder:** the NeoBandit folder's `ROMS`, or any other.
-- **Data saver:** covers and cores are downloaded over Wi-Fi only.
-- Notifications and microphone, which are optional.
+- **A video filter:** how games look on your screen.
+- **Your saves** from RetroArch or another emulator, to import them.
+- **Permissions**, on phones: Data saver (covers and cores are downloaded over Wi-Fi only), notifications and microphone.
+
+Only the NeoBandit folder is needed: the rest can be skipped and changed later.
 
 Settings > General > Rerun first-launch setup shows these steps again.
 
