@@ -270,29 +270,31 @@ internal fun SettingsScreen(
                     .focusRequester(panel)
                     .focusGroup(),
         ) {
-            // Each category starts at its top.
-            key(category) {
-                val rows = rememberLazyListState()
-                val open = pages.open
-                val page = category.page
-                if (open != null) {
-                    OpenedPage(open, actions, pages::close)
-                } else if (page != null) {
-                    SettingsPage(page, actions, onClose = {})
-                } else {
-                    val onReset = {
-                        actions.pages.settingsInteractor.resetAllSettings()
-                        categories.getValue(category).tryFocus()
-                        resets += 1
-                    }
-                    // They are read again after a factory reset.
-                    key(resets) {
-                        LazyColumn(
-                            modifier = Modifier.fillMaxSize().focusRestorer(),
-                            state = rows,
-                            contentPadding = PaddingValues(10.dp),
-                            verticalArrangement = Arrangement.spacedBy(2.dp),
-                        ) { settingsRows(category, home, actions, pages, onReset) { choice = it } }
+            Box(modifier = Modifier.fillMaxSize().entering(category to pages.open, ::wayBetween)) {
+                // Each category starts at its top.
+                key(category) {
+                    val rows = rememberLazyListState()
+                    val open = pages.open
+                    val page = category.page
+                    if (open != null) {
+                        OpenedPage(open, actions, pages::close)
+                    } else if (page != null) {
+                        SettingsPage(page, actions, onClose = {})
+                    } else {
+                        val onReset = {
+                            actions.pages.settingsInteractor.resetAllSettings()
+                            categories.getValue(category).tryFocus()
+                            resets += 1
+                        }
+                        // They are read again after a factory reset.
+                        key(resets) {
+                            LazyColumn(
+                                modifier = Modifier.fillMaxSize().focusRestorer(),
+                                state = rows,
+                                contentPadding = PaddingValues(10.dp),
+                                verticalArrangement = Arrangement.spacedBy(2.dp),
+                            ) { settingsRows(category, home, actions, pages, onReset) { choice = it } }
+                        }
                     }
                 }
             }
@@ -301,6 +303,16 @@ internal fun SettingsScreen(
 
     choice?.let { ChoiceDialog(it) { choice = null } }
 }
+
+/** Categories are one below another; a page comes from the end side, and the rows come back from the other. */
+private fun wayBetween(
+    last: Pair<TVSettingsCategory, MainRoute?>,
+    now: Pair<TVSettingsCategory, MainRoute?>,
+): Way =
+    when {
+        last.first != now.first -> Way(y = if (now.first > last.first) 1 else -1)
+        else -> Way(x = if (now.second != null) 1 else -1)
+    }
 
 @Composable
 private fun CategoryRow(

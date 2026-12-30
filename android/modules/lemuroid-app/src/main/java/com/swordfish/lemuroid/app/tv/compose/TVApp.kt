@@ -4,6 +4,8 @@ import android.app.Activity
 import android.content.Context
 import android.text.format.DateFormat
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -381,9 +383,11 @@ private fun TVContent(
                         .focusRequester(focus.page)
                         .focusable(),
             ) {
-                SectionPage(section, openSystem, home, retrogradeDb, callbacks, actions) { system ->
-                    focus.holdPageFocus()
-                    openSystem = system
+                Box(modifier = Modifier.fillMaxSize().entering(section to openSystem, ::wayBetween)) {
+                    SectionPage(section, openSystem, home, retrogradeDb, callbacks, actions) { system ->
+                        focus.holdPageFocus()
+                        openSystem = system
+                    }
                 }
             }
             TVFooter(buttons, nameInProgress)
@@ -396,6 +400,15 @@ private fun TVContent(
     if (confirmExit) {
         ExitDialog(onExit = { (context as? Activity)?.finish() }) { confirmExit = false }
     }
+}
+
+/** A page comes from the side where its tab is, and a console's games from the end side. */
+private fun wayBetween(
+    last: Pair<TVSection, String?>,
+    now: Pair<TVSection, String?>,
+): Way {
+    val after = if (last.first != now.first) now.first > last.first else now.second != null
+    return Way(x = if (after) 1 else -1)
 }
 
 /** Passes the focus from the tabs to the page, once its first items are there. */
@@ -559,6 +572,7 @@ private fun TVHeader(
     }
     val rightToLeft = LocalLayoutDirection.current == LayoutDirection.Rtl
     val (tabStyle, tabPadding) = rememberTabLook()
+    val mark = remember { TabMark() }
 
     Row(
         modifier = Modifier.fillMaxWidth().padding(horizontal = PAGE_MARGIN).height(HEADER_HEIGHT),
@@ -570,6 +584,7 @@ private fun TVHeader(
         Row(
             modifier =
                 Modifier
+                    .tabMark(mark, selected, MaterialTheme.colorScheme.primary)
                     .onFocusChanged { focus.tabsHaveFocus = it.hasFocus }
                     .onPreviewKeyEvent { event ->
                         if (event.type == KeyEventType.KeyUp &&
@@ -597,6 +612,7 @@ private fun TVHeader(
                     padding = tabPadding,
                     modifier =
                         Modifier
+                            .tabPlace(mark, item)
                             .focusRequester(focus.tabs.getValue(item))
                             .onFocusChanged {
                                 if (it.isFocused) {
@@ -645,17 +661,21 @@ private fun Tab(
     onClick: () -> Unit,
 ) {
     val colors = MaterialTheme.colorScheme
-    val container = if (selected) colors.primary else Color.Transparent
-    val content = if (selected) colors.onPrimary else colors.onSurfaceVariant
+    val content by animateColorAsState(
+        if (selected) colors.onPrimary else colors.onSurfaceVariant,
+        tween(ENTERING_MS),
+        label = "tab",
+    )
     Button(
         onClick = onClick,
         modifier = modifier,
         scale = ButtonDefaults.scale(focusedScale = 1f),
         colors =
             ButtonDefaults.colors(
-                containerColor = container,
+                // The open one's pill is drawn under them all (TabMark).
+                containerColor = Color.Transparent,
                 contentColor = content,
-                focusedContainerColor = container,
+                focusedContainerColor = Color.Transparent,
                 focusedContentColor = if (selected) content else colors.onBackground,
             ),
         border =
