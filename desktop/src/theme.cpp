@@ -568,7 +568,11 @@ void askSystemLook(QObject* owner, const std::function<void()>& changed, int wai
 #else
     // Without a session's bus, dbus-send would start one.
     if (qEnvironmentVariableIsEmpty("DBUS_SESSION_BUS_ADDRESS")) return;
-    auto* tool = new QProcess(owner);
+    // Not the owner's: an answer while it's being deleted would reach what's left of it.
+    auto* tool = new QProcess(qApp);
+    auto environment = QProcessEnvironment::systemEnvironment();
+    environment.insert("LC_ALL", "C");
+    tool->setProcessEnvironment(environment);
     QObject::connect(tool, &QProcess::finished, owner, [tool, changed](int code) {
         const auto text = QString::fromLatin1(tool->readAllStandardOutput());
         tool->deleteLater();
