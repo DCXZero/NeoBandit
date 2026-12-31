@@ -32,6 +32,10 @@ A core is the emulator of a system. Some come with the app, and the others are d
 - Gamepads are needed for most games.
 - Settings has everything that makes sense on a TV.
 
+## Update
+
+Google Play updates its version by itself. The APK looks for new versions, once a week unless you change it in Settings > General, and installs them if you say yes.
+
 ## New games don't show up?
 
 Settings > Library > Rescan.

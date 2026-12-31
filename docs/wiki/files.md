@@ -19,7 +19,7 @@ On Android, it's the one you chose. On Windows and Linux it's in Documents: File
 | `covers` | Android: downloaded covers |
 | `custom-covers` | Windows and Linux: covers you chose |
 | `state-previews` | Windows and Linux: the save states' pictures |
-| `remaps` | Windows and Linux: RetroArch's .rmp files, to change one game's buttons (`remaps/FinalBurn Neo/mslug3.rmp`) |
+| `remaps` | RetroArch's .rmp files, to change one game's buttons (`remaps/FinalBurn Neo/mslug3.rmp`) |
 
 Windows and Linux also have `settings.ini` there, and `playtime.json`, with favorites, names and play time.
 

@@ -18,7 +18,7 @@ Earlier autosaves are in Load state. Big ones, such as PSP's, keep one or none.
 
 ## Save states
 
-Each game has 8, in the game's menu. On Windows and Linux, F6 and F7 use the slot chosen in Game > State slot. On Android, the quick save and quick load of a gamepad's shortcuts are apart from the 8, and last until you close the game.
+Each game has 8, in the game's menu. DOS games have none: save inside the game. On Windows and Linux, F6 and F7 use the slot chosen in Game > State slot. On Android, the quick save and quick load of a gamepad's shortcuts are apart from the 8, and last until you close the game.
 
 ## Memory cards
 

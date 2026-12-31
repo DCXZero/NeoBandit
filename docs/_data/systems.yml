@@ -92,7 +92,7 @@
       picture: dreamcast
       core: flycast
       url: https://docs.libretro.com/library/flycast/
-      files: "gdi, cdi, chd, m3u"
+      files: "gdi, cdi, cue, chd, m3u"
       bios: recommended
       bios_files: "dc_boot.bin"
 - maker: Sony

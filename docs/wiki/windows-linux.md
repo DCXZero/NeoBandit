@@ -30,6 +30,8 @@ With a gamepad on, the app starts in the full screen UI. Settings > General choo
 
 ## Update
 
+The app tells you when there is a new version. Settings > General chooses how often it looks.
+
 Install the new version over the old one, or replace the portable folder or the AppImage. Your files stay.
 
 ## Keep everything next to the app
