@@ -23,12 +23,12 @@ description: What to try when something doesn't work in NeoBandit.
 
 **The microphone doesn't work on Windows.** Settings > Privacy > Microphone: let desktop apps use it.
 
-## Report a problem
+## Report a bug
 
 Open an [issue on GitHub](https://github.com/DCXZero/NeoBandit/issues) with:
 
 - your device, its system and NeoBandit's version: Settings > Help > Copy version info copies all of it, and nothing personal;
 - the game's system, and what you did before it happened;
-- the log: Settings > Help > Show the log. On a phone, press Share. On Windows and Linux it's `log.txt`; after a crash, open the app once, and send `log-crash.txt` too, from the same folder.
+- the log: Settings > Help > Show the log. On Android, press Copy or Share there. On Windows and Linux it opens the folder of `log.txt`; after a crash, open the app once, and send `log-crash.txt` too, from the same folder.
 
 Don't send games or BIOS files.
