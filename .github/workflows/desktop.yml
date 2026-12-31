@@ -231,6 +231,16 @@ jobs:
           SDL_AUDIO_DRIVER=dummy timeout 100 xvfb-run -a -s "-screen 0 1280x800x24" ./NeoBandit-linux-x86_64.AppImage --frames 400 test.nes
           grep "Autosave written" log.txt
           test -n "$(find states -name 'test.state.auto*')"
+      # Newer libraries than the ones it's built with.
+      - name: Run the AppImage on Ubuntu 26.04
+        run: |
+          rm -rf appimage/states appimage/log.txt
+          docker run --rm -v "$PWD/appimage:/app" -w /app -e SDL_AUDIO_DRIVER=dummy ubuntu:26.04 bash -ec '
+            apt-get update -q
+            apt-get install -yq --no-install-recommends xvfb xauth libgl1 libegl1 libgl1-mesa-dri libglx-mesa0 libegl-mesa0 libsm6 libice6 libfontconfig1 \
+              libfreetype6 libx11-xcb1 libxcb-render0 libxcb-xfixes0 libxcb-sync1 libxcb-randr0 libxcb-shm0 libssl3t64 libudev1 > /dev/null
+            timeout 100 xvfb-run -a -s "-screen 0 1280x800x24" ./NeoBandit-linux-x86_64.AppImage --appimage-extract-and-run --frames 400 test.nes'
+          grep "Autosave written" appimage/log.txt
       - uses: actions/upload-artifact@v7
         if: always()
         with:

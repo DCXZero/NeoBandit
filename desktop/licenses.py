@@ -245,7 +245,7 @@ Some of the cores can't be sold or used commercially: FinalBurn Neo, Genesis Plu
         ("runtime", "COPYING.MinGW-w64-runtime/COPYING.MinGW-w64-runtime.txt"), ("winpthreads", "mingw-w64-libraries/winpthreads/COPYING"))])
     installer(writer)
     writer.heading("Only for Linux: the files in the lib folder")
-    for library in ("libxcb-cursor0", "libxcb-icccm4", "libxcb-image0", "libxcb-keysyms1", "libxcb-render-util0", "libxcb-shape0", "libxcb-util1", "libxcb-xkb1", "libxkbcommon-x11-0"):
+    for library in ("libxcb-cursor0", "libxcb-icccm4", "libxcb-image0", "libxcb-keysyms1", "libxcb-render-util0", "libxcb-shape0", "libxcb-util1", "libxcb-xkb1", "libxkbcommon-x11-0", "libxkbcommon0"):
         writer.add(library, [("", readable(Path(f"/usr/share/doc/{library}/copyright").read_bytes()))])
     appimage(writer)
     android(writer, apache)
