@@ -12,7 +12,7 @@ class AppUpdater(
     data class Release(
         val version: String,
         val notes: String,
-        val apkUrl: String?,
+        val apkUrl: String,
         val pageUrl: String,
     )
 

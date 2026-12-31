@@ -10,10 +10,6 @@ on:
         description: "For a release: without the red icon"
         type: boolean
         default: false
-      ref:
-        description: "The tag to build"
-        type: string
-        default: ""
 
 permissions:
   contents: read
@@ -28,8 +24,6 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
-        with:
-          ref: ${{ inputs.ref }}
       - name: Fetch the engine's headers
         run: git submodule update --init --depth 1 android/modules/libretrodroid/src/main/cpp/libretro/libretro-common
       - name: Install the compiler
@@ -100,8 +94,6 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v5
-        with:
-          ref: ${{ inputs.ref }}
       - uses: actions/download-artifact@v7
         with:
           name: neobandit-windows
@@ -166,8 +158,6 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
-        with:
-          ref: ${{ inputs.ref }}
       - name: Check the translations
         run: python3 desktop/translations.py
       - name: Fetch the engine's headers
@@ -227,8 +217,6 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
-        with:
-          ref: ${{ inputs.ref }}
       - uses: actions/download-artifact@v7
         with:
           name: neobandit-linux

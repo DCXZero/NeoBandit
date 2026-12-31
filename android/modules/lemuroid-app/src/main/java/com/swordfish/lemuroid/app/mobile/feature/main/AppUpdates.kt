@@ -166,7 +166,7 @@ fun AppUpdateDialogs() {
                     TextButton(
                         onClick = {
                             val release = current.release
-                            if (!updater.canInstallInApp || release.apkUrl == null) {
+                            if (!updater.canInstallInApp) {
                                 openReleasePage(context, updater, release)
                                 state = UpdateState.Idle
                                 return@TextButton

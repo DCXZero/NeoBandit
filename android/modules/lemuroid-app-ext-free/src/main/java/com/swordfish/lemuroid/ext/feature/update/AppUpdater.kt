@@ -28,7 +28,7 @@ class AppUpdater(
     data class Release(
         val version: String,
         val notes: String,
-        val apkUrl: String?,
+        val apkUrl: String,
         val pageUrl: String,
     )
 
@@ -52,7 +52,7 @@ class AppUpdater(
         return checkNow().getOrNull()
     }
 
-    /** Asks GitHub for the latest release: null if this app is as new. A failure when GitHub can't be asked. */
+    /** Asks GitHub for the latest release: null if this app is as new or there is no APK for it. A failure when GitHub can't be asked. */
     suspend fun checkNow(): Result<Release?> =
         withContext(Dispatchers.IO) {
             runCatching {
@@ -70,7 +70,7 @@ class AppUpdater(
                     }
                 // Only a check that got an answer counts: a failed one is tried again next time.
                 preferences.edit().putLong(PREF_LAST_CHECK, System.currentTimeMillis()).apply()
-                parseRelease(JSONObject(body)).takeIf { isNewer(it.version, currentVersion()) }
+                parseRelease(JSONObject(body))?.takeIf { isNewer(it.version, currentVersion()) }
             }.onFailure { Timber.w(it, "Update check failed") }
         }
 
@@ -80,7 +80,6 @@ class AppUpdater(
         onProgress: (Float) -> Unit,
     ): File? =
         withContext(Dispatchers.IO) {
-            val url = release.apkUrl ?: return@withContext null
             runCatching {
                 val folder =
                     File(appContext.cacheDir, UPDATE_FOLDER).apply {
@@ -92,7 +91,7 @@ class AppUpdater(
                     .newCall(
                         Request
                             .Builder()
-                            .url(url)
+                            .url(release.apkUrl)
                             .header("User-Agent", "NeoBandit")
                             .build(),
                     ).execute()
@@ -151,7 +150,7 @@ class AppUpdater(
             appContext.packageManager.getPackageInfo(appContext.packageName, 0).versionName
         }.getOrNull().orEmpty()
 
-    private fun parseRelease(json: JSONObject): Release {
+    private fun parseRelease(json: JSONObject): Release? {
         val assets = json.optJSONArray("assets")
         val apks =
             (0 until (assets?.length() ?: 0))
@@ -159,13 +158,11 @@ class AppUpdater(
                 .filter { it.optString("name").endsWith(".apk", ignoreCase = true) }
         // One APK per processor type ("neobandit-<version>-<abi>.apk"): the one for this device.
         val abi = installedAbi()
-        val wanted = apks.firstOrNull { it.optString("name").endsWith("-$abi.apk", ignoreCase = true) }
-        // No APK for it: the update dialog opens the release page instead.
-        val apkUrl = wanted?.optString("browser_download_url")
+        val wanted = apks.firstOrNull { it.optString("name").endsWith("-$abi.apk", ignoreCase = true) } ?: return null
         return Release(
             version = json.optString("tag_name").removePrefix("v").removePrefix("V"),
             notes = json.optString("body").take(MAX_NOTES_LENGTH),
-            apkUrl = apkUrl,
+            apkUrl = wanted.getString("browser_download_url"),
             pageUrl = json.optString("html_url", RELEASES_PAGE_URL),
         )
     }
