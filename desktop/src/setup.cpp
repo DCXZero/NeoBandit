@@ -406,8 +406,6 @@ void SetupPage::focusFirst() {
 QPushButton* SetupPage::button(const QString& name, bool primary, const std::function<void()>& does) {
     auto* made = new QPushButton(name);
     if (primary) made->setObjectName("primary");
-    // Enter too, without a dialog around it.
-    made->setAutoDefault(true);
     fitButton(*made);
     connect(made, &QPushButton::clicked, this, does);
     return made;
@@ -447,6 +445,8 @@ void SetupPage::setBios(const std::optional<std::vector<NeededBios>>& now) {
 void SetupPage::keyPressEvent(QKeyEvent* event) {
     if (event->key() == Qt::Key_Escape) return back();
     if (event->key() == Qt::Key_Return || event->key() == Qt::Key_Enter) {
+        // Held, it would go through one page after another.
+        if (event->isAutoRepeat()) return;
         auto* button = qobject_cast<QAbstractButton*>(focusWidget());
         if (button == nullptr) button = first;
         // On the one that's chosen, or a switch, it's done with them.
