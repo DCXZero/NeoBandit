@@ -48,11 +48,12 @@ jobs:
               # The zip, as the browser gets it, and what's in it.
               $folder = "$PWD\scan\$run\$name"
               New-Item -ItemType Directory $folder | Out-Null
-              $id = gh api "repos/$env:GH_REPO/actions/runs/$run/artifacts?per_page=100" --jq ".artifacts[] | select(.name == \"$name\") | .id"
+              $id = ((gh api "repos/$env:GH_REPO/actions/runs/$run/artifacts?per_page=100" | ConvertFrom-Json).artifacts | Where-Object name -eq $name).id
               curl.exe -sfL --retry 4 -H "Authorization: Bearer $env:GH_TOKEN" -o "$folder\$name.zip" "https://api.github.com/repos/$env:GH_REPO/actions/artifacts/$id/zip"
               Set-Content "$folder\$name.zip" -Stream Zone.Identifier -Value $mark
               "zip $((Get-FileHash "$folder\$name.zip").Hash)"
               Expand-Archive "$folder\$name.zip" "$folder\files"
+              Get-ChildItem "$folder\files" -Filter *.zip | ForEach-Object { Expand-Archive $_.FullName "$folder\files" }
               $files = Get-ChildItem $folder -Recurse -File
               $files | Where-Object Extension -in ".exe", ".dll" | ForEach-Object { Set-Content $_.FullName -Stream Zone.Identifier -Value $mark }
               "$($files.Count) files; $(($files | Where-Object Extension -eq ".exe" | ForEach-Object { "$($_.Name) $((Get-FileHash $_.FullName).Hash)" }) -join ', ')"
