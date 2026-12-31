@@ -251,6 +251,10 @@
     <string name="game_context_menu_remove_custom_name">Remover nome personalizado</string>
     <string name="game_context_menu_add_custom_artwork">Adicionar capa personalizada</string>
     <string name="game_context_menu_remove_custom_artwork">Remover capa personalizada</string>
+    <string name="game_context_menu_delete">Excluir jogo</string>
+    <string name="delete_game_message">Isso exclui os arquivos do jogo deste dispositivo, não só da biblioteca:</string>
+    <string name="delete_game_warning">Não dá para desfazer. Os saves e estados são mantidos.</string>
+    <string name="delete_game_failed">Não foi possível excluir alguns arquivos do jogo.</string>
     <string name="game_context_menu_custom_name_dialog_title">Definir nome personalizado</string>
     <string name="home_roms_main_action">Pasta NeoBandit</string>
     <string name="game_menu_state_autosave">Salvamento automático</string>

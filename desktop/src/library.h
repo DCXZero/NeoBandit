@@ -67,6 +67,10 @@ public:
     void setName(const QString& path, const QString& name);
     void addPlayTime(const QString& path, qint64 seconds);
     void setPlayed(const QString& path);
+    /** Every file the game is made of, itself first: a disc game has several. */
+    QStringList filesOf(const QString& path) const;
+    /** The game's files are gone: it leaves the library. */
+    void forget(const QString& path);
     const Game* find(const QString& path) const;
     /** Null: none was. */
     const Game* lastPlayed() const;

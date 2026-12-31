@@ -411,3 +411,6 @@ Back (hold)	رجوع (اضغط مطولًا)
 License	الرخصة
 Show	إظهار
 About NeoBandit	حول NeoBandit
+The files go to the Recycle Bin. Saves and states are kept.	تُنقل الملفات إلى سلة المحذوفات. سيتم الاحتفاظ بملفات الحفظ والحالات.
+The files go to the Trash. Saves and states are kept.	تُنقل الملفات إلى المهملات. سيتم الاحتفاظ بملفات الحفظ والحالات.
+These files can't be moved to the trash. Delete them for good?	لا يمكن نقل هذه الملفات إلى سلة المهملات. هل تريد حذفها نهائيًا؟

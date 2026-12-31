@@ -411,3 +411,6 @@ Back (hold)	Takaisin (pidä painettuna)
 License	Lisenssi
 Show	Näytä
 About NeoBandit	Tietoja NeoBanditista
+The files go to the Recycle Bin. Saves and states are kept.	Tiedostot siirretään roskakoriin. Tallennukset ja tilat säilyvät.
+The files go to the Trash. Saves and states are kept.	Tiedostot siirretään roskakoriin. Tallennukset ja tilat säilyvät.
+These files can't be moved to the trash. Delete them for good?	Näitä tiedostoja ei voi siirtää roskakoriin. Poistetaanko ne pysyvästi?

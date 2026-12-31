@@ -411,3 +411,6 @@ Back (hold)	戻る (長押し)
 License	ライセンス
 Show	表示
 About NeoBandit	NeoBandit について
+The files go to the Recycle Bin. Saves and states are kept.	ファイルはごみ箱に移動します。セーブデータとステートは残ります。
+The files go to the Trash. Saves and states are kept.	ファイルはゴミ箱に移動します。セーブデータとステートは残ります。
+These files can't be moved to the trash. Delete them for good?	これらのファイルはゴミ箱に移動できません。完全に削除しますか?

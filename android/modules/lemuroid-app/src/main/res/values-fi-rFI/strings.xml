@@ -250,6 +250,10 @@
     <string name="game_context_menu_remove_custom_name">Poista oma nimi</string>
     <string name="game_context_menu_add_custom_artwork">Lisää oma kansikuva</string>
     <string name="game_context_menu_remove_custom_artwork">Poista oma kansikuva</string>
+    <string name="game_context_menu_delete">Poista peli</string>
+    <string name="delete_game_message">Tämä poistaa pelin tiedostot tältä laitteelta, ei vain kirjastosta:</string>
+    <string name="delete_game_warning">Tätä ei voi kumota. Tallennukset ja tilat säilyvät.</string>
+    <string name="delete_game_failed">Joitakin pelin tiedostoja ei voitu poistaa.</string>
     <string name="game_context_menu_custom_name_dialog_title">Aseta oma nimi</string>
     <string name="home_roms_main_action">NeoBandit-kansio</string>
     <string name="game_menu_state_autosave">Automaattitallennus</string>

@@ -261,7 +261,7 @@ std::vector<std::string> Ui::keysOf(const std::string& button) {
         for (const auto key : keys) names.push_back(app::keyName(key));
         return names;
     };
-    if (button == "south") return writes ? named({SDL_SCANCODE_RETURN}) : named({SDL_SCANCODE_RETURN, SDL_SCANCODE_Z});
+    if (button == "south") return writes ? named({SDL_SCANCODE_RETURN}) : named({SDL_SCANCODE_Z, SDL_SCANCODE_RETURN});
     if (button == "east") return writes ? named({SDL_SCANCODE_ESCAPE}) : named({SDL_SCANCODE_X, SDL_SCANCODE_BACKSPACE});
     if (button == "west") return named({writes ? SDL_SCANCODE_BACKSPACE : SDL_SCANCODE_C});
     if (button == "north") return named({SDL_SCANCODE_V});
@@ -1429,29 +1429,29 @@ std::vector<std::pair<std::string, std::string>> Ui::hints() const {
     using Hints = std::vector<std::pair<std::string, std::string>>;
     const bool keys = buttons == "keyboard";
     if (testing) return {{"east", keys ? tls("Back") : tls("Back (hold)")}};
-    if (asked && keys) return {{"south", tls("Done")}, {"west", tls("Delete")}, {"east", tls("Cancel")}};
-    if (asked) return {{"south", tls("Type")}, {"west", tls("Delete")}, {"north", tls("Space")}, {"east", tls("Cancel")}};
+    if (asked && keys) return {{"south", tls("Done")}, {"east", tls("Cancel")}, {"west", tls("Delete")}};
+    if (asked) return {{"south", tls("Type")}, {"east", tls("Cancel")}, {"west", tls("Delete")}, {"north", tls("Space")}};
     const auto* view = picker.depth > 0 ? &picker : popup.depth > 0 ? &popup : inGame ? &menu : nullptr;
     const auto pageHints = [this](const PageView& view, const std::string& back) {
         auto* row = const_cast<PageView&>(view).row();
         Hints all;
         if (row != nullptr) all.push_back({"south", row->kind == Row::Kind::Switch && !row->check ? tls("Change") : tls("Choose")});
-        if (row != nullptr && row->options) all.push_back({"west", view.page.optionsText});
         // Only to wait for a button: any would do.
         if (view.page.setup ? view.page.setup->back : &view != &popup || row != nullptr || buttons == "keyboard") all.push_back({"east", back});
+        if (row != nullptr && row->options) all.push_back({"west", view.page.optionsText});
         return all;
     };
     if (view != nullptr) return pageHints(*view, view == &menu && menu.depth == 1 ? tls("Resume") : tls("Back"));
     if (onTabs) return {{"south", tls("Choose")}, {"east", tls("Back")}};
-    if (focused() != nullptr) return {{"south", tls("Play")}, {"west", tls("Options")}, {"north", tls("Favorite")}, {"back", tls("View")}, {"east", tab == Tab::Home ? tls("Exit") : tls("Back")}};
+    if (focused() != nullptr) return {{"south", tls("Play")}, {"east", tab == Tab::Home ? tls("Exit") : tls("Back")}, {"west", tls("Options")}, {"north", tls("Favorite")}, {"back", tls("View")}};
     if (tab != Tab::Settings && library.games.empty()) {
         Hints all {{"east", tab == Tab::Home ? tls("Exit") : tls("Back")}};
         if (!library.choose.empty()) all.insert(all.begin(), {"south", tls("Choose")});
         return all;
     }
-    if (tab == Tab::Search && keys) return {{"south", tls("Results")}, {"west", tls("Delete")}, {"east", tls("Back")}};
-    if (tab == Tab::Search) return {{"south", tls("Type")}, {"west", tls("Delete")}, {"north", tls("Space")}, {"back", tls("View")}, {"east", tls("Back")}};
-    if (tab == Tab::Systems) return {{"south", tls("Open")}, {"back", tls("View")}, {"east", tls("Back")}};
+    if (tab == Tab::Search && keys) return {{"south", tls("Results")}, {"east", tls("Back")}, {"west", tls("Delete")}};
+    if (tab == Tab::Search) return {{"south", tls("Type")}, {"east", tls("Back")}, {"west", tls("Delete")}, {"north", tls("Space")}, {"back", tls("View")}};
+    if (tab == Tab::Systems) return {{"south", tls("Open")}, {"east", tls("Back")}, {"back", tls("View")}};
     if (tab == Tab::Settings && onPage) return pageHints(settings, tls("Back"));
     if (tab == Tab::Settings) return {{"south", tls("Open")}, {"east", tls("Back")}};
     return {{"east", tab == Tab::Home ? tls("Exit") : tls("Back")}};

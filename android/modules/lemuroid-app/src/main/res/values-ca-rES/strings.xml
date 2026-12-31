@@ -169,6 +169,10 @@
     <string name="game_context_menu_remove_custom_name">Elimina el nom personalitzat</string>
     <string name="game_context_menu_add_custom_artwork">Afegeix una caràtula personalitzada</string>
     <string name="game_context_menu_remove_custom_artwork">Elimina la caràtula personalitzada</string>
+    <string name="game_context_menu_delete">Suprimeix el joc</string>
+    <string name="delete_game_message">Això suprimeix els fitxers del joc d\'aquest dispositiu, no només de la biblioteca:</string>
+    <string name="delete_game_warning">No es pot desfer. Les partides i els estats desats es conserven.</string>
+    <string name="delete_game_failed">No s\'han pogut suprimir alguns fitxers del joc.</string>
     <string name="game_context_menu_custom_name_dialog_title">Nom personalitzat</string>
     <string name="home_roms_main_action">Carpeta NeoBandit</string>
     <string name="game_menu_state_autosave">Desament automàtic</string>

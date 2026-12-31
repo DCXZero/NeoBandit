@@ -251,6 +251,10 @@
     <string name="game_context_menu_remove_custom_name">Usuń własną nazwę</string>
     <string name="game_context_menu_add_custom_artwork">Dodaj własną okładkę</string>
     <string name="game_context_menu_remove_custom_artwork">Usuń własną okładkę</string>
+    <string name="game_context_menu_delete">Usuń grę</string>
+    <string name="delete_game_message">Spowoduje to usunięcie plików gry z tego urządzenia, nie tylko z biblioteki:</string>
+    <string name="delete_game_warning">Tego nie można cofnąć. Zapisy i stany zostaną zachowane.</string>
+    <string name="delete_game_failed">Nie udało się usunąć niektórych plików gry.</string>
     <string name="game_context_menu_custom_name_dialog_title">Ustaw własną nazwę</string>
     <string name="home_roms_main_action">Folder NeoBandit</string>
     <string name="game_menu_state_autosave">Autozapis</string>

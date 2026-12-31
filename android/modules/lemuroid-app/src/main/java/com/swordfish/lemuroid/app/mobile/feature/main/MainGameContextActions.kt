@@ -26,6 +26,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AppShortcut
 import androidx.compose.material.icons.filled.Clear
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Image
 import androidx.compose.material.icons.filled.PlayArrow
@@ -37,6 +38,8 @@ import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.Divider
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.SheetState
@@ -53,6 +56,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -77,6 +81,8 @@ fun MainGameContextActions(
     onClearCustomName: (Game) -> Unit,
     onSetCustomCoverUri: (Game, String) -> Unit,
     onClearCustomCoverUri: (Game) -> Unit,
+    filesOf: suspend (Game) -> List<String>,
+    onDeleteGame: (Game) -> Unit,
 ) {
     val modalSheetState = rememberModalBottomSheetState(true)
     val selectedGame = selectedGameState.value
@@ -106,6 +112,8 @@ fun MainGameContextActions(
                 onClearCustomName = onClearCustomName,
                 onSetCustomCoverUri = onSetCustomCoverUri,
                 onClearCustomCoverUri = onClearCustomCoverUri,
+                filesOf = filesOf,
+                onDeleteGame = onDeleteGame,
             )
         }
     }
@@ -124,9 +132,12 @@ private fun ContextActionContent(
     onClearCustomName: (Game) -> Unit,
     onSetCustomCoverUri: (Game, String) -> Unit,
     onClearCustomCoverUri: (Game) -> Unit,
+    filesOf: suspend (Game) -> List<String>,
+    onDeleteGame: (Game) -> Unit,
 ) {
     val context = LocalContext.current
     var showCustomNameDialog by remember { mutableStateOf(false) }
+    var showDeleteDialog by remember { mutableStateOf(false) }
 
     val imagePickerLauncher =
         rememberLauncherForActivityResult(
@@ -241,6 +252,26 @@ private fun ContextActionContent(
                 },
             )
         }
+
+        ContextActionEntry(
+            label = stringResource(id = R.string.game_context_menu_delete),
+            icon = Icons.Default.Delete,
+            color = MaterialTheme.colorScheme.error,
+            onClick = { showDeleteDialog = true },
+        )
+    }
+
+    if (showDeleteDialog) {
+        DeleteGameDialog(
+            game = selectedGame,
+            filesOf = filesOf,
+            onDismiss = { showDeleteDialog = false },
+            onConfirm = {
+                showDeleteDialog = false
+                onDeleteGame(selectedGame)
+                selectedGameState.value = null
+            },
+        )
     }
 
     if (showCustomNameDialog) {
@@ -290,6 +321,7 @@ private fun ContextActionEntry(
     modifier: Modifier = Modifier,
     label: String,
     icon: ImageVector,
+    color: Color = LocalContentColor.current,
     onClick: () -> Unit,
 ) {
     Row(
@@ -304,10 +336,12 @@ private fun ContextActionEntry(
             modifier = Modifier.padding(start = 16.dp),
             imageVector = icon,
             contentDescription = label,
+            tint = color,
         )
         Text(
             modifier = Modifier.padding(start = 16.dp),
             text = label,
+            color = color,
         )
     }
 }

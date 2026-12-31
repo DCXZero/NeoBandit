@@ -252,6 +252,10 @@
     <string name="game_context_menu_remove_custom_name">Quitar nombre personalizado</string>
     <string name="game_context_menu_add_custom_artwork">Añadir carátula personalizada</string>
     <string name="game_context_menu_remove_custom_artwork">Quitar carátula personalizada</string>
+    <string name="game_context_menu_delete">Eliminar juego</string>
+    <string name="delete_game_message">Esto elimina los archivos del juego de este dispositivo, no solo de la biblioteca:</string>
+    <string name="delete_game_warning">No se puede deshacer. Las partidas y los estados guardados se conservan.</string>
+    <string name="delete_game_failed">No se pudieron eliminar algunos archivos del juego.</string>
     <string name="game_context_menu_custom_name_dialog_title">Nombre personalizado</string>
     <string name="home_roms_main_action">Carpeta NeoBandit</string>
     <string name="game_menu_state_autosave">Autoguardado</string>

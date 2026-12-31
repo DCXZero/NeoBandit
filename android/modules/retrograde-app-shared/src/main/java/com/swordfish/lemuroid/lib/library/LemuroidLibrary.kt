@@ -26,7 +26,6 @@ import com.swordfish.lemuroid.lib.library.covers.CustomCoverManager
 import com.swordfish.lemuroid.lib.library.db.RetrogradeDatabase
 import com.swordfish.lemuroid.lib.library.db.entity.DataFile
 import com.swordfish.lemuroid.lib.library.db.entity.Game
-import com.swordfish.lemuroid.lib.library.db.entity.KeptGameData
 import com.swordfish.lemuroid.lib.library.metadata.GameMetadata
 import com.swordfish.lemuroid.lib.library.metadata.GameMetadataProvider
 import com.swordfish.lemuroid.lib.storage.BaseStorageFile
@@ -550,13 +549,7 @@ class LemuroidLibrary(
     private fun removeDeletedGames(startedAtMs: Long) {
         Timber.d("Deleting games from db before: $startedAtMs")
         val games = retrogradedb.gameDao().selectByLastIndexedAtLessThan(startedAtMs)
-
-        // NeoBandit: the user's data (custom cover file included) is kept for when the game is
-        // found again, e.g. in a new ROMs folder; only Factory reset clears it.
-        retrogradedb.runInTransaction {
-            retrogradedb.keptGameDataDao().insert(games.mapNotNull { KeptGameData.of(it) })
-            retrogradedb.gameDao().delete(games)
-        }
+        retrogradedb.removeGames(games)
     }
 
     /**

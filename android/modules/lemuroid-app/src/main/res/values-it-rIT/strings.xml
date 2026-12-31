@@ -255,6 +255,10 @@
     <string name="game_context_menu_remove_custom_name">Rimuovi nome personalizzato</string>
     <string name="game_context_menu_add_custom_artwork">Aggiungi copertina personalizzata</string>
     <string name="game_context_menu_remove_custom_artwork">Rimuovi copertina personalizzata</string>
+    <string name="game_context_menu_delete">Elimina gioco</string>
+    <string name="delete_game_message">I file del gioco vengono eliminati da questo dispositivo, non solo dalla libreria:</string>
+    <string name="delete_game_warning">Non si può annullare. Salvataggi e stati vengono mantenuti.</string>
+    <string name="delete_game_failed">Impossibile eliminare alcuni file del gioco.</string>
     <string name="game_context_menu_custom_name_dialog_title">Imposta nome personalizzato</string>
     <string name="home_roms_main_action">Cartella NeoBandit</string>
     <string name="game_menu_state_autosave">Salvataggio automatico</string>

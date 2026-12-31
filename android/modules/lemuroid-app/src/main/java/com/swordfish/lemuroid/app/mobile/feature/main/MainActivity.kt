@@ -549,6 +549,8 @@ class MainActivity :
                 onClearCustomName = { game -> gameInteractor.onClearCustomName(game) },
                 onSetCustomCoverUri = { game, uri -> gameInteractor.onSetCustomCoverUri(game, uri) },
                 onClearCustomCoverUri = { game -> gameInteractor.onClearCustomCoverUri(game) },
+                filesOf = gameInteractor::filesOf,
+                onDeleteGame = { gameInteractor.onDeleteGame(it) },
             )
         }
     }

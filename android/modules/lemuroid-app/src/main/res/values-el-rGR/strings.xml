@@ -251,6 +251,10 @@
     <string name="game_context_menu_remove_custom_name">Κατάργηση προσαρμοσμένου ονόματος</string>
     <string name="game_context_menu_add_custom_artwork">Προσθήκη προσαρμοσμένου εξωφύλλου</string>
     <string name="game_context_menu_remove_custom_artwork">Κατάργηση προσαρμοσμένου εξωφύλλου</string>
+    <string name="game_context_menu_delete">Διαγραφή παιχνιδιού</string>
+    <string name="delete_game_message">Αυτό διαγράφει τα αρχεία του παιχνιδιού από αυτή τη συσκευή, όχι μόνο από τη βιβλιοθήκη:</string>
+    <string name="delete_game_warning">Δεν μπορεί να αναιρεθεί. Οι αποθηκεύσεις και οι καταστάσεις διατηρούνται.</string>
+    <string name="delete_game_failed">Δεν ήταν δυνατή η διαγραφή ορισμένων αρχείων του παιχνιδιού.</string>
     <string name="game_context_menu_custom_name_dialog_title">Ορισμός προσαρμοσμένου ονόματος</string>
     <string name="home_roms_main_action">Φάκελος NeoBandit</string>
     <string name="game_menu_state_autosave">Αυτόματη αποθήκευση</string>

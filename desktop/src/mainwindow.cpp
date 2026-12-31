@@ -71,6 +71,8 @@ namespace app {
 
 namespace {
 
+QString gamesText(size_t count) { return count == 1 ? tl("1 game") : tl("%1 games").arg(count); }
+
 constexpr const char* NAME = "NeoBandit";
 constexpr const char* RESETTING = later("Restarts game.\nUnsaved progress will be lost.");
 /** The app is still starting, in milliseconds: a gamepad that comes by then was there before. */
@@ -240,7 +242,7 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
     connect(&library, &Library::scanFinished, this, [this](const QString& problem) {
         const auto count = library.games().size();
         showActivity();
-        const auto result = problem.isEmpty() ? count == 1 ? tl("1 game") : tl("%1 games").arg(count) : tl("This folder can't be read: %1").arg(QDir::toNativeSeparators(problem));
+        const auto result = problem.isEmpty() ? gamesText(count) : tl("This folder can't be read: %1").arg(QDir::toNativeSeparators(problem));
         statusBar()->showMessage(result);
         emit mentioned(result);
         updateEmptyText();
@@ -796,7 +798,7 @@ void MainWindow::updateEmptyText() {
     updateDetails();
     if (const auto* item = sidebar->currentItem()) {
         heading->setText(QString("<span style='font-size:13pt; font-weight:600'>%1</span>&nbsp;&nbsp;<span style='color:%2'>%3</span>")
-                .arg(item->text().toHtmlEscaped(), QApplication::palette().color(QPalette::PlaceholderText).name(), shown == 1 ? tl("1 game") : tl("%1 games").arg(shown)));
+                .arg(item->text().toHtmlEscaped(), QApplication::palette().color(QPalette::PlaceholderText).name(), gamesText(size_t(shown))));
     }
 }
 
@@ -847,6 +849,50 @@ void MainWindow::rescan() {
 void MainWindow::openLastGame() {
     const auto* game = library.lastPlayed();
     if (game != nullptr && launches == 0 && QFileInfo::exists(game->path)) openGame(game->path, game->system);
+}
+
+void MainWindow::deleteGame(const QString& path) {
+    const auto ask = [this](const QString& question, const QString& warning, std::function<void()> then) {
+        const auto name = text("game_context_menu_delete");
+        if (bigScreen->isOpen()) return bigScreen->ask(name, question, name, std::move(then), warning);
+        if (confirm(this, name, question, name, warning)) then();
+    };
+    // The main one last: with one that couldn't be deleted, it may be tried again.
+    const auto remove = [this, path](const QStringList& files, bool forGood) {
+        for (auto each = files.rbegin(); each != files.rend(); ++each) {
+            if (QFileInfo::exists(*each) && !(forGood ? QFile::remove(*each) : QFile::moveToTrash(*each))) {
+                logLine("Couldn't be deleted: " + QFileInfo(*each).fileName().toStdString());
+                return false;
+            }
+        }
+        library.forget(path);
+        statusBar()->showMessage(gamesText(library.games().size()));
+        // It may have seen it before.
+        if (library.scanning()) rescan();
+        return true;
+    };
+    constexpr qsizetype MOST_NAMES = 5;
+    const auto files = library.filesOf(path);
+    QStringList names;
+    for (const auto& file : files.first(std::min(files.size(), MOST_NAMES))) names << QFileInfo(file).fileName();
+    if (files.size() > MOST_NAMES) names << QString("+%1").arg(files.size() - MOST_NAMES);
+#ifdef _WIN32
+    const auto trash = tl("The files go to the Recycle Bin. Saves and states are kept.");
+#else
+    const auto trash = tl("The files go to the Trash. Saves and states are kept.");
+#endif
+    ask(text("delete_game_message") + "\n\n" + names.join('\n'), trash, [this, ask, remove, files] {
+        if (remove(files, false)) return;
+        // Such as in a drive of the network.
+        ask(tl("These files can't be moved to the trash. Delete them for good?"), text("delete_game_warning"), [this, remove, files] {
+            if (remove(files, true)) return;
+            const auto failed = text("delete_game_failed");
+            if (bigScreen->isOpen()) bigScreen->tell(failed);
+            else warn(this, failed);
+            // Some may be gone.
+            rescan();
+        });
+    });
 }
 
 void MainWindow::checkForUpdates(bool asked) {
@@ -1362,6 +1408,8 @@ void MainWindow::showContextMenu(const QPoint& place) {
     if (covers.hasOwn(game)) menu.addAction(text("game_context_menu_remove_custom_artwork"), this, [this, game] { covers.removeOwn(game); });
     menu.addSeparator();
     menu.addAction(tl("Show in its folder"), this, [game] { showInFolder(game.path); });
+    menu.addSeparator();
+    menu.addAction(text("game_context_menu_delete") + "...", this, [this, game] { deleteGame(game.path); });
     menu.exec(grid->viewport()->mapToGlobal(place));
 }
 

@@ -235,6 +235,10 @@
     <string name="game_context_menu_remove_custom_name">Xóa tên tùy chỉnh</string>
     <string name="game_context_menu_add_custom_artwork">Thêm ảnh bìa tùy chỉnh</string>
     <string name="game_context_menu_remove_custom_artwork">Xóa ảnh bìa tùy chỉnh</string>
+    <string name="game_context_menu_delete">Xóa trò chơi</string>
+    <string name="delete_game_message">Thao tác này xóa các tệp của trò chơi khỏi thiết bị này, không chỉ khỏi thư viện:</string>
+    <string name="delete_game_warning">Không thể hoàn tác. Các bản lưu và trạng thái được giữ lại.</string>
+    <string name="delete_game_failed">Không thể xóa một số tệp của trò chơi.</string>
     <string name="game_context_menu_custom_name_dialog_title">Đặt tên tùy chỉnh</string>
     <string name="home_roms_main_action">Thư mục NeoBandit</string>
     <string name="game_menu_state_autosave">Tự động lưu</string>

@@ -411,3 +411,6 @@ Back (hold)	Geri (basılı tut)
 License	Lisans
 Show	Göster
 About NeoBandit	NeoBandit hakkında
+The files go to the Recycle Bin. Saves and states are kept.	Dosyalar Geri Dönüşüm Kutusu'na taşınır. Kayıtlar ve durumlar korunur.
+The files go to the Trash. Saves and states are kept.	Dosyalar çöpe taşınır. Kayıtlar ve durumlar korunur.
+These files can't be moved to the trash. Delete them for good?	Bu dosyalar çöpe taşınamıyor. Kalıcı olarak silinsin mi?

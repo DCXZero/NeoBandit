@@ -250,6 +250,10 @@
     <string name="game_context_menu_remove_custom_name">Odebrat vlastní název</string>
     <string name="game_context_menu_add_custom_artwork">Přidat vlastní obal</string>
     <string name="game_context_menu_remove_custom_artwork">Odebrat vlastní obal</string>
+    <string name="game_context_menu_delete">Smazat hru</string>
+    <string name="delete_game_message">Tímto smažete soubory hry z tohoto zařízení, nejen z knihovny:</string>
+    <string name="delete_game_warning">Tuto akci nelze vrátit. Uložené hry a stavy zůstanou zachovány.</string>
+    <string name="delete_game_failed">Některé soubory hry se nepodařilo smazat.</string>
     <string name="game_context_menu_custom_name_dialog_title">Nastavit vlastní název</string>
     <string name="home_roms_main_action">Složka NeoBandit</string>
     <string name="game_menu_state_autosave">Automatické uložení</string>

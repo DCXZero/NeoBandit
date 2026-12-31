@@ -3,6 +3,7 @@
 #include "library.h"
 
 #include <QCoreApplication>
+#include <QDir>
 #include <QDirIterator>
 #include <QElapsedTimer>
 #include <QFileInfo>
@@ -191,6 +192,21 @@ metadata::File describe(const QString& path, const QString& relativePath, qint64
     return file;
 }
 
+/** Which of a folder's files belong to the same game. */
+std::vector<lemuroid::filegroups::Group> grouped(const std::vector<QFileInfo>& infos) {
+    std::vector<lemuroid::filegroups::File> group;
+    group.reserve(infos.size());
+    for (const auto& info : infos) {
+        lemuroid::filegroups::File entry { info.fileName().toStdString(), std::nullopt };
+        if (lemuroid::filegroups::isListFile(entry.name) && info.size() <= MAX_LIST_SIZE) {
+            QFile text(info.absoluteFilePath());
+            if (text.open(QIODevice::ReadOnly)) entry.contents = text.readAll().toStdString();
+        }
+        group.push_back(std::move(entry));
+    }
+    return lemuroid::filegroups::merge(group);
+}
+
 bool isIn(const QString& path, const QString& folder) {
     // A whole drive ("D:/") already ends in one.
     return path.startsWith(folder.endsWith('/') ? folder : folder + '/');
@@ -334,6 +350,29 @@ void Library::setPlayed(const QString& path) {
     }
 }
 
+QStringList Library::filesOf(const QString& path) const {
+    QStringList files {path};
+    const QFileInfo main(path);
+    if (!lemuroid::filegroups::isListFile(main.fileName().toStdString())) return files;
+    const auto all = main.dir().entryInfoList(QDir::Files);
+    const std::vector<QFileInfo> infos(all.begin(), all.end());
+    const auto groups = grouped(infos);
+    const auto game = std::ranges::find(groups, main.fileName(), [&](const auto& group) { return infos[group.primary].fileName(); });
+    if (game == groups.end()) return files;
+    for (const auto index : game->data) {
+        // Two track lists may share a track: the other game still needs it.
+        const bool shared = std::ranges::any_of(groups, [&](const auto& group) { return group.primary != game->primary && std::ranges::count(group.data, index) > 0; });
+        if (!shared) files << infos[index].absoluteFilePath();
+    }
+    return files;
+}
+
+void Library::forget(const QString& path) {
+    Database(file, false).query("DELETE FROM games WHERE path = ?", {path});
+    std::erase_if(list, [&](const Game& game) { return game.path == path; });
+    emit changed();
+}
+
 void Library::addPlayTime(const QString& path, qint64 seconds) {
     if (seconds <= 0) return;
     if (auto* game = const_cast<Game*>(find(path))) {
@@ -466,17 +505,7 @@ QString Library::lookForGames(const QStringList& folders) {
         for (const auto& [above, byFolder] : toRead) {
             for (const auto& [path, infos] : byFolder) {
                 if (cancelled) break;
-                std::vector<lemuroid::filegroups::File> group;
-                group.reserve(infos.size());
-                for (const auto& info : infos) {
-                    lemuroid::filegroups::File entry { info.fileName().toStdString(), std::nullopt };
-                    if (lemuroid::filegroups::isListFile(entry.name) && info.size() <= MAX_LIST_SIZE) {
-                        QFile text(info.absoluteFilePath());
-                        if (text.open(QIODevice::ReadOnly)) entry.contents = text.readAll().toStdString();
-                    }
-                    group.push_back(std::move(entry));
-                }
-                for (const auto& game : lemuroid::filegroups::merge(group)) {
+                for (const auto& game : grouped(infos)) {
                     if (cancelled) break;
                     emit scanProgress(found, done, all);
                     done += 1 + int(game.data.size());

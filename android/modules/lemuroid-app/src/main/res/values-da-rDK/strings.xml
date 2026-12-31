@@ -251,6 +251,10 @@
     <string name="game_context_menu_remove_custom_name">Fjern eget navn</string>
     <string name="game_context_menu_add_custom_artwork">Tilføj eget cover</string>
     <string name="game_context_menu_remove_custom_artwork">Fjern eget cover</string>
+    <string name="game_context_menu_delete">Slet spil</string>
+    <string name="delete_game_message">Dette sletter spillets filer fra denne enhed, ikke kun fra biblioteket:</string>
+    <string name="delete_game_warning">Det kan ikke fortrydes. Gemte spil og tilstande bevares.</string>
+    <string name="delete_game_failed">Nogle af spillets filer kunne ikke slettes.</string>
     <string name="game_context_menu_custom_name_dialog_title">Angiv eget navn</string>
     <string name="home_roms_main_action">NeoBandit-mappen</string>
     <string name="game_menu_state_autosave">Autogem</string>

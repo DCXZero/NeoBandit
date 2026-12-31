@@ -411,3 +411,6 @@ Back (hold)	Назад (утримувати)
 License	Ліцензія
 Show	Показати
 About NeoBandit	Про NeoBandit
+The files go to the Recycle Bin. Saves and states are kept.	Файли буде переміщено до Кошика. Збереження й стани залишаться.
+The files go to the Trash. Saves and states are kept.	Файли буде переміщено до смітника. Збереження й стани залишаться.
+These files can't be moved to the trash. Delete them for good?	Ці файли не можна перемістити до смітника. Видалити їх назавжди?

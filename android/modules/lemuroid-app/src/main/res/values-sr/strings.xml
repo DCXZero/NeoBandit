@@ -251,6 +251,10 @@
     <string name="game_context_menu_remove_custom_name">Уклони прилагођени назив</string>
     <string name="game_context_menu_add_custom_artwork">Додај прилагођени омот</string>
     <string name="game_context_menu_remove_custom_artwork">Уклони прилагођени омот</string>
+    <string name="game_context_menu_delete">Избриши игру</string>
+    <string name="delete_game_message">Ово брише датотеке игре са овог уређаја, а не само из библиотеке:</string>
+    <string name="delete_game_warning">Ово се не може опозвати. Сачувања и стања се задржавају.</string>
+    <string name="delete_game_failed">Неке датотеке игре нису могле да се избришу.</string>
     <string name="game_context_menu_custom_name_dialog_title">Подеси прилагођени назив</string>
     <string name="home_roms_main_action">Фасцикла NeoBandit</string>
     <string name="game_menu_state_autosave">Аутоматско чување</string>

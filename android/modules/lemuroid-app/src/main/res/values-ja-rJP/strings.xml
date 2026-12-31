@@ -251,6 +251,10 @@
     <string name="game_context_menu_remove_custom_name">設定した名前を削除</string>
     <string name="game_context_menu_add_custom_artwork">カバー画像を設定</string>
     <string name="game_context_menu_remove_custom_artwork">設定したカバー画像を削除</string>
+    <string name="game_context_menu_delete">ゲームを削除</string>
+    <string name="delete_game_message">ライブラリからだけでなく、この端末からゲームのファイルを削除します:</string>
+    <string name="delete_game_warning">元に戻せません。セーブデータとステートは残ります。</string>
+    <string name="delete_game_failed">ゲームのファイルの一部を削除できませんでした。</string>
     <string name="game_context_menu_custom_name_dialog_title">名前を設定</string>
     <string name="home_roms_main_action">NeoBandit フォルダ</string>
     <string name="game_menu_state_autosave">自動セーブ</string>

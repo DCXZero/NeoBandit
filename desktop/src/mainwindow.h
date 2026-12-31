@@ -109,6 +109,8 @@ private:
     void rescan();
     QStringList folders() const;
     void openLastGame();
+    /** Asks first, in the UI that's shown. Its saves and states stay. */
+    void deleteGame(const QString& path);
     void waitFor(const QString& text, const std::function<void()>& task);
     /** Of another emulator: from its folder, or a ZIP file. */
     void chooseSaves(bool zip);

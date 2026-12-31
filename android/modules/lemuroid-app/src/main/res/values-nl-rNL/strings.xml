@@ -253,6 +253,10 @@
     <string name="game_context_menu_remove_custom_name">Eigen naam verwijderen</string>
     <string name="game_context_menu_add_custom_artwork">Eigen hoesje toevoegen</string>
     <string name="game_context_menu_remove_custom_artwork">Eigen hoesje verwijderen</string>
+    <string name="game_context_menu_delete">Spel verwijderen</string>
+    <string name="delete_game_message">Hiermee worden de bestanden van het spel van dit apparaat verwijderd, niet alleen uit de bibliotheek:</string>
+    <string name="delete_game_warning">Dit kan niet ongedaan worden gemaakt. Opgeslagen spellen en states blijven bewaard.</string>
+    <string name="delete_game_failed">Sommige bestanden van het spel konden niet worden verwijderd.</string>
     <string name="game_context_menu_custom_name_dialog_title">Eigen naam instellen</string>
     <string name="home_roms_main_action">NeoBandit-map</string>
     <string name="game_menu_state_autosave">Autosave</string>

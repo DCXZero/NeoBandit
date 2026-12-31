@@ -253,6 +253,10 @@
     <string name="game_context_menu_remove_custom_name">Убрать своё название</string>
     <string name="game_context_menu_add_custom_artwork">Добавить свою обложку</string>
     <string name="game_context_menu_remove_custom_artwork">Убрать свою обложку</string>
+    <string name="game_context_menu_delete">Удалить игру</string>
+    <string name="delete_game_message">Файлы игры будут удалены с этого устройства, а не только из библиотеки:</string>
+    <string name="delete_game_warning">Это нельзя отменить. Сохранения и состояния останутся.</string>
+    <string name="delete_game_failed">Не удалось удалить некоторые файлы игры.</string>
     <string name="game_context_menu_custom_name_dialog_title">Своё название</string>
     <string name="home_roms_main_action">Папка NeoBandit</string>
     <string name="game_menu_state_autosave">Автосохранение</string>

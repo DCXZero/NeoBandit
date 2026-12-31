@@ -8,9 +8,11 @@ import androidx.core.content.ContextCompat
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.feature.shortcuts.ShortcutsGenerator
 import com.swordfish.lemuroid.app.shared.game.GameLauncher
+import com.swordfish.lemuroid.app.shared.library.LibraryIndexScheduler
 import com.swordfish.lemuroid.app.shared.main.BusyActivity
 import com.swordfish.lemuroid.app.shared.notices.AppNotices
 import com.swordfish.lemuroid.common.coroutines.safeLaunch
+import com.swordfish.lemuroid.lib.library.GameFiles
 import com.swordfish.lemuroid.lib.library.covers.CustomCoverManager
 import com.swordfish.lemuroid.lib.library.db.RetrogradeDatabase
 import com.swordfish.lemuroid.lib.library.db.entity.Game
@@ -24,6 +26,8 @@ class GameInteractor(
     private val gameLauncher: GameLauncher,
     private val customCoverManager: CustomCoverManager,
 ) {
+    private val gameFiles by lazy { GameFiles(activity.activity().applicationContext, retrogradeDb) }
+
     fun onGamePlay(game: Game) {
         if (!ensureNotificationsPermissionAvailable()) {
             return
@@ -93,6 +97,20 @@ class GameInteractor(
         GlobalScope.safeLaunch {
             customCoverManager.deleteCover(game.id)
             retrogradeDb.gameDao().updateCustomCoverUri(game.id, null)
+        }
+    }
+
+    /** NeoBandit: the names of the files [onDeleteGame] deletes. */
+    suspend fun filesOf(game: Game): List<String> = gameFiles.names(game)
+
+    /** NeoBandit: deletes the game's files, for good; its saves and states stay. */
+    fun onDeleteGame(game: Game) {
+        val context = activity.activity().applicationContext
+        GlobalScope.safeLaunch {
+            if (gameFiles.delete(game)) return@safeLaunch
+            AppNotices.show(context, R.string.delete_game_failed, problem = true)
+            // Some may be gone, or all of them were before.
+            LibraryIndexScheduler.scheduleLibrarySync(context)
         }
     }
 

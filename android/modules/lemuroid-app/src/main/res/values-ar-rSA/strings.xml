@@ -251,6 +251,10 @@
     <string name="game_context_menu_remove_custom_name">إزالة الاسم المخصص</string>
     <string name="game_context_menu_add_custom_artwork">إضافة غلاف مخصص</string>
     <string name="game_context_menu_remove_custom_artwork">إزالة الغلاف المخصص</string>
+    <string name="game_context_menu_delete">حذف اللعبة</string>
+    <string name="delete_game_message">سيؤدي هذا إلى حذف ملفات اللعبة من هذا الجهاز، وليس من المكتبة فقط:</string>
+    <string name="delete_game_warning">لا يمكن التراجع عن ذلك. سيتم الاحتفاظ بملفات الحفظ والحالات.</string>
+    <string name="delete_game_failed">تعذّر حذف بعض ملفات اللعبة.</string>
     <string name="game_context_menu_custom_name_dialog_title">تعيين اسم مخصص</string>
     <string name="home_roms_main_action">مجلد NeoBandit</string>
     <string name="game_menu_state_autosave">الحفظ التلقائي</string>

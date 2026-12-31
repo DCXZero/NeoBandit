@@ -234,6 +234,10 @@
     <string name="game_context_menu_remove_custom_name">移除自訂名稱</string>
     <string name="game_context_menu_add_custom_artwork">新增自訂封面</string>
     <string name="game_context_menu_remove_custom_artwork">移除自訂封面</string>
+    <string name="game_context_menu_delete">刪除遊戲</string>
+    <string name="delete_game_message">這會從此裝置中刪除遊戲檔案，而不只是從遊戲庫中移除：</string>
+    <string name="delete_game_warning">此操作無法復原。存檔和即時存檔會保留。</string>
+    <string name="delete_game_failed">部分遊戲檔案無法刪除。</string>
     <string name="game_context_menu_custom_name_dialog_title">設定自訂名稱</string>
     <string name="home_roms_main_action">NeoBandit 資料夾</string>
     <string name="game_menu_state_autosave">自動存檔</string>

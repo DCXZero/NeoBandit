@@ -411,3 +411,6 @@ Back (hold)	返回（長按）
 License	授權條款
 Show	顯示
 About NeoBandit	關於 NeoBandit
+The files go to the Recycle Bin. Saves and states are kept.	檔案會移到資源回收筒。存檔和即時存檔會保留。
+The files go to the Trash. Saves and states are kept.	檔案會移到垃圾桶。存檔和即時存檔會保留。
+These files can't be moved to the trash. Delete them for good?	這些檔案無法移到垃圾桶。要永久刪除嗎？

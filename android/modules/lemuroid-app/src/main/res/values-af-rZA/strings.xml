@@ -103,6 +103,10 @@
     <string name="game_context_menu_remove_custom_name">Verwyder eie naam</string>
     <string name="game_context_menu_add_custom_artwork">Voeg eie omslag by</string>
     <string name="game_context_menu_remove_custom_artwork">Verwyder eie omslag</string>
+    <string name="game_context_menu_delete">Vee speletjie uit</string>
+    <string name="delete_game_message">Dit vee die speletjie se lêers van hierdie toestel af uit, nie net uit die biblioteek nie:</string>
+    <string name="delete_game_warning">Dit kan nie ongedaan gemaak word nie. Stoorlêers en toestande word behou.</string>
+    <string name="delete_game_failed">Sommige van die speletjie se lêers kon nie uitgevee word nie.</string>
     <string name="game_context_menu_custom_name_dialog_title">Stel eie naam</string>
     <string name="home_roms_main_action">NeoBandit-vouer</string>
     <string name="game_menu_state_autosave">Outostoor</string>

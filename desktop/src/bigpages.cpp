@@ -543,6 +543,8 @@ BigScreen::Page BigScreen::optionsPage(const QString& path) {
         });
     });
     item(tl("Show in its folder"), "open", [path] { showInFolder(path); });
+    item(text("game_context_menu_delete"), "delete", [this, path] { window.deleteGame(path); });
+    page.rows.back().danger = true;
     return page;
 }
 

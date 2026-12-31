@@ -206,6 +206,10 @@
     <string name="game_context_menu_remove_custom_name">הסרת השם המותאם אישית</string>
     <string name="game_context_menu_add_custom_artwork">הוספת עטיפה מותאמת אישית</string>
     <string name="game_context_menu_remove_custom_artwork">הסרת העטיפה המותאמת אישית</string>
+    <string name="game_context_menu_delete">מחיקת המשחק</string>
+    <string name="delete_game_message">פעולה זו מוחקת את קובצי המשחק מהמכשיר הזה, ולא רק מהספרייה:</string>
+    <string name="delete_game_warning">לא ניתן לבטל פעולה זו. השמירות והמצבים יישמרו.</string>
+    <string name="delete_game_failed">לא ניתן היה למחוק חלק מקובצי המשחק.</string>
     <string name="game_context_menu_custom_name_dialog_title">הגדרת שם מותאם אישית</string>
     <string name="home_roms_main_action">תיקיית NeoBandit</string>
     <string name="game_menu_state_autosave">שמירה אוטומטית</string>

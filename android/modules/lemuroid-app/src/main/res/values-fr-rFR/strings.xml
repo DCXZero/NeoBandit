@@ -251,6 +251,10 @@
     <string name="game_context_menu_remove_custom_name">Supprimer le nom personnalisé</string>
     <string name="game_context_menu_add_custom_artwork">Ajouter une jaquette personnalisée</string>
     <string name="game_context_menu_remove_custom_artwork">Supprimer la jaquette personnalisée</string>
+    <string name="game_context_menu_delete">Supprimer le jeu</string>
+    <string name="delete_game_message">Les fichiers du jeu seront supprimés de cet appareil, pas seulement de la bibliothèque :</string>
+    <string name="delete_game_warning">Cette action est irréversible. Les sauvegardes et états sont conservés.</string>
+    <string name="delete_game_failed">Certains fichiers du jeu n\'ont pas pu être supprimés.</string>
     <string name="game_context_menu_custom_name_dialog_title">Nom personnalisé</string>
     <string name="home_roms_main_action">Dossier NeoBandit</string>
     <string name="game_menu_state_autosave">Sauvegarde auto</string>

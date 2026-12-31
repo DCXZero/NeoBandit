@@ -11,6 +11,13 @@ interface DataFileDao {
     @Query("SELECT * FROM datafiles where gameId = :gameId")
     fun selectDataFilesForGame(gameId: Int): List<DataFile>
 
+    /** NeoBandit: two track lists may share a track. */
+    @Query("SELECT COUNT(*) FROM datafiles WHERE fileUri = :fileUri AND gameId != :gameId")
+    fun countOfOtherGames(
+        fileUri: String,
+        gameId: Int,
+    ): Int
+
     @Query("SELECT * FROM datafiles WHERE lastIndexedAt < :lastIndexedAt")
     fun selectByLastIndexedAtLessThan(lastIndexedAt: Long): List<DataFile>
 

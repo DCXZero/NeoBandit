@@ -12,6 +12,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Clear
+import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Image
 import androidx.compose.material.icons.filled.PlayArrow
@@ -34,6 +35,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.feature.main.CustomNameDialog
+import com.swordfish.lemuroid.app.mobile.feature.main.DeleteGameDialog
 import com.swordfish.lemuroid.app.shared.GameInteractor
 import com.swordfish.lemuroid.app.shared.notices.AppNotices
 import com.swordfish.lemuroid.lib.library.db.entity.Game
@@ -53,6 +55,7 @@ internal fun GameOptionsDialog(
 ) {
     val context = LocalContext.current
     var renaming by remember { mutableStateOf(false) }
+    var deleting by remember { mutableStateOf(false) }
     val coverPicker =
         rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
             if (uri != null) {
@@ -69,6 +72,18 @@ internal fun GameOptionsDialog(
             onDismiss = { renaming = false },
             onConfirm = { name ->
                 gameInteractor.onSetCustomName(game, name)
+                onDismiss()
+            },
+        )
+        return
+    }
+    if (deleting) {
+        DeleteGameDialog(
+            game = game,
+            filesOf = gameInteractor::filesOf,
+            onDismiss = { deleting = false },
+            onConfirm = {
+                gameInteractor.onDeleteGame(game)
                 onDismiss()
             },
         )
@@ -146,6 +161,12 @@ internal fun GameOptionsDialog(
                             icon = Icons.Filled.Image,
                         )
                     }
+                    TVListRow(
+                        stringResource(R.string.game_context_menu_delete),
+                        { deleting = true },
+                        icon = Icons.Filled.Delete,
+                        danger = true,
+                    )
                 }
             }
         },

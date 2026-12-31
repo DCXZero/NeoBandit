@@ -239,6 +239,10 @@
     <string name="game_context_menu_remove_custom_name">Elimină numele personalizat</string>
     <string name="game_context_menu_add_custom_artwork">Adaugă copertă personalizată</string>
     <string name="game_context_menu_remove_custom_artwork">Elimină coperta personalizată</string>
+    <string name="game_context_menu_delete">Șterge jocul</string>
+    <string name="delete_game_message">Aceasta șterge fișierele jocului de pe acest dispozitiv, nu doar din bibliotecă:</string>
+    <string name="delete_game_warning">Nu se poate anula. Salvările și stările sunt păstrate.</string>
+    <string name="delete_game_failed">Unele fișiere ale jocului nu au putut fi șterse.</string>
     <string name="game_context_menu_custom_name_dialog_title">Setează nume personalizat</string>
     <string name="home_roms_main_action">Dosarul NeoBandit</string>
     <string name="game_menu_state_autosave">Salvare automată</string>
