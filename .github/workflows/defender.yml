@@ -38,15 +38,25 @@ jobs:
           $eicar = 'X5O!P%@AP[4\PZX54(P^)7CC)7}$' + 'EICAR-STANDARD-ANTIVIRUS-TEST-FILE!$H+H*'
           [IO.File]::WriteAllText("$PWD\scan\eicar.com", $eicar)
           & $tool -Scan -ScanType 3 -File "$PWD\scan\eicar.com" -DisableRemediation
+          Set-MpPreference -DisableRealtimeMonitoring $false -DisableIOAVProtection $false
+          Start-Sleep 5
+          "Real-time protection: $((Get-MpComputerStatus).RealTimeProtectionEnabled)"
+          $mark = "[ZoneTransfer]`r`nZoneId=3`r`nReferrerUrl=https://github.com/`r`nHostUrl=https://github.com/"
           foreach ($run in $env:RUNS.Split(" ", [StringSplitOptions]::RemoveEmptyEntries)) {
             foreach ($name in "neobandit-windows-setup", "neobandit-windows") {
-              $folder = "$PWD\scan\$run\$name"
-              gh run download $run -n $name -D $folder
-              # As a browser leaves them.
-              Get-ChildItem $folder -Recurse -File -Include *.exe, *.dll | ForEach-Object { Set-Content $_.FullName -Stream Zone.Identifier -Value "[ZoneTransfer]`r`nZoneId=3" }
               "===== $run $name"
+              # The zip, as the browser gets it, and what's in it.
+              $folder = "$PWD\scan\$run\$name"
+              New-Item -ItemType Directory $folder | Out-Null
+              $id = gh api "repos/$env:GH_REPO/actions/runs/$run/artifacts?per_page=100" --jq ".artifacts[] | select(.name == \"$name\") | .id"
+              curl.exe -sfL --retry 4 -H "Authorization: Bearer $env:GH_TOKEN" -o "$folder\$name.zip" "https://api.github.com/repos/$env:GH_REPO/actions/artifacts/$id/zip"
+              Set-Content "$folder\$name.zip" -Stream Zone.Identifier -Value $mark
+              "zip $((Get-FileHash "$folder\$name.zip").Hash)"
+              Expand-Archive "$folder\$name.zip" "$folder\files"
+              $files = Get-ChildItem $folder -Recurse -File
+              $files | Where-Object Extension -in ".exe", ".dll" | ForEach-Object { Set-Content $_.FullName -Stream Zone.Identifier -Value $mark }
+              "$($files.Count) files; $(($files | Where-Object Extension -eq ".exe" | ForEach-Object { "$($_.Name) $((Get-FileHash $_.FullName).Hash)" }) -join ', ')"
               & $tool -Scan -ScanType 3 -File $folder -DisableRemediation
-              Get-ChildItem $folder -Recurse -File -Include *.exe | ForEach-Object { "$($_.Name) $((Get-FileHash $_.FullName).Hash)" }
             }
           }
           "===== found"
