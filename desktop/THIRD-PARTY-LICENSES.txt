@@ -3694,14 +3694,14 @@ ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS
 SOFTWARE.
 
 
-====================================================================================================
-Only for the AppImage: the program that opens it
-====================================================================================================
-
-
 --- libxkbcommon0 ---
 
 The same text as libxkbcommon-x11-0's.
+
+
+====================================================================================================
+Only for the AppImage: the program that opens it
+====================================================================================================
 
 
 --- AppImage type 2 runtime (https://github.com/AppImage/type2-runtime) ---
