@@ -82,6 +82,7 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import androidx.tv.material3.darkColorScheme
 import com.swordfish.lemuroid.R
+import com.swordfish.lemuroid.app.mobile.feature.main.FirstLaunchSetup
 import com.swordfish.lemuroid.app.mobile.feature.main.tintedBackground
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.AppTheme
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.LocalDarkTheme
@@ -310,6 +311,17 @@ private fun TVContent(
         }
         section = item
         focus.selected = item
+    }
+
+    val goToStart by FirstLaunchSetup.goToStart.collectAsState()
+    LaunchedEffect(goToStart) {
+        if (!goToStart) return@LaunchedEffect
+        FirstLaunchSetup.goToStart(false)
+        val start = startSection(context)
+        if (section != start) {
+            openTab(start, false)
+            focus.focusTabs()
+        }
     }
 
     // Back: closes a console's games (back to its tile), then goes to the start screen's tab, then

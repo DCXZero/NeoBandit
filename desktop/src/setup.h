@@ -11,6 +11,7 @@
 #include "settingdata.h"
 #include "settings.h"
 
+class QAbstractButton;
 class QHBoxLayout;
 class QLabel;
 class QPushButton;
@@ -57,7 +58,8 @@ public:
     void setBios(const std::optional<std::vector<NeededBios>>& needed);
 
 signals:
-    void finished();
+    /** [whole]: with its last page, not left from the first one. */
+    void finished(bool whole);
     void themeChanged();
     void filterChanged();
     void chooseGames();
@@ -102,7 +104,8 @@ private:
     QWidget *page, *content = nullptr, *dots;
     /** Over all of it, while one step goes and the next comes. */
     QWidget* moving = nullptr;
-    QPushButton* first = nullptr;
+    /** Gets the focus. */
+    QAbstractButton* first = nullptr;
     QPushButton *backButton, *nextButton;
 };
 

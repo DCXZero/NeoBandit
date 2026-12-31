@@ -179,6 +179,15 @@ object FirstLaunchSetup {
         reviewingState.value = false
     }
 
+    private val goToStartState = MutableStateFlow(false)
+
+    /** Its last page was left: the app shows its start screen, not the settings it was opened from. */
+    val goToStart: StateFlow<Boolean> = goToStartState
+
+    fun goToStart(go: Boolean) {
+        goToStartState.value = go
+    }
+
     fun isDone(context: Context) =
         preferences(context).getBoolean(context.getString(R.string.pref_key_first_launch_setup_done), false)
 
@@ -207,9 +216,6 @@ fun FirstLaunchSetupLayer(
 }
 
 private enum class SetupStep { FOLDER, THEME, GAMES, FILTER, SAVES, PERMISSIONS, READY }
-
-/** Those with something to do rather than to choose. */
-private val ACTION_STEPS = setOf(SetupStep.FOLDER, SetupStep.GAMES, SetupStep.SAVES)
 
 /** What the last page says of the library: how many games it has, and the BIOS files they need. */
 class SetupLibrary(
@@ -259,7 +265,12 @@ internal fun FirstLaunchSetupScreen(
     val forward: () -> Unit = {
         val step = steps[index]
         if (step == SetupStep.PERMISSIONS || step == SetupStep.READY) chooseDataSaver()
-        if (index < steps.lastIndex) index++ else onDone()
+        if (index < steps.lastIndex) {
+            index++
+        } else {
+            FirstLaunchSetup.goToStart(true)
+            onDone()
+        }
     }
 
     // The setup covers the app: Back closes the app instead of acting on the screen below (or only the setup, when it
@@ -275,18 +286,20 @@ internal fun FirstLaunchSetupScreen(
     }
     BackHandler(onBack = back)
 
-    // With a remote or a controller, the focus goes to what there is to do.
+    // With a remote or a controller, the focus goes to what there is to do, or to what's chosen.
     val contentFocus = remember(step) { FocusRequester() }
     val nextFocus = remember { FocusRequester() }
     LaunchedEffect(step) {
         if (!isTV) return@LaunchedEffect
         delay(STEP_OUT_MS + STEP_IN_MS + 50L)
-        val hasAction = step in ACTION_STEPS && (step != SetupStep.FOLDER || !hasFolder)
-        runCatching { (if (hasAction) contentFocus else nextFocus).requestFocus() }
+        val goesOn = step == SetupStep.READY || (step == SetupStep.FOLDER && hasFolder)
+        runCatching { (if (goesOn) nextFocus else contentFocus).requestFocus() }
     }
 
     // What there is to do in a step goes on to the next one, unless it was left meanwhile.
     val forwardFrom = { from: SetupStep -> if (steps[index] == from) forward() }
+    // On a TV Next is far from the cards: the one that's already chosen goes on too.
+    val onSame = { from: SetupStep -> { if (isTV) forwardFrom(from) } }
 
     Surface(
         modifier = Modifier.fillMaxSize().tintedBackground(),
@@ -312,7 +325,7 @@ internal fun FirstLaunchSetupScreen(
                         }
 
                         SetupStep.THEME -> {
-                            ThemeStep()
+                            ThemeStep(contentFocus, onSame(SetupStep.THEME))
                         }
 
                         SetupStep.GAMES -> {
@@ -325,7 +338,7 @@ internal fun FirstLaunchSetupScreen(
                         }
 
                         SetupStep.FILTER -> {
-                            FilterStep()
+                            FilterStep(contentFocus, onSame(SetupStep.FILTER))
                         }
 
                         SetupStep.SAVES -> {
@@ -538,7 +551,10 @@ private fun FolderStep(
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun ThemeStep() {
+private fun ThemeStep(
+    focus: FocusRequester,
+    onSame: () -> Unit,
+) {
     val context = LocalContext.current
     val preferences = remember { SharedPreferencesHelper.getSharedPreferences(context.applicationContext) }
     val themeKey = stringResource(R.string.pref_key_theme)
@@ -547,13 +563,14 @@ private fun ThemeStep() {
     val color by rememberStringPreference(colorKey, defaultAppColor())
 
     Texts(R.string.setup_theme_title, stringResource(R.string.setup_theme_message))
+    val first = THEMES.firstOrNull { it.first == theme } ?: THEMES.first()
     Cards(columns = 4) { size ->
         for ((id, name) in THEMES) {
             Card(
                 name = stringResource(name),
                 selected = theme == id,
-                onClick = { preferences.edit { putString(themeKey, id) } },
-                modifier = size,
+                onClick = { if (theme == id) onSame() else preferences.edit { putString(themeKey, id) } },
+                modifier = if (id == first.first) size.focusRequester(focus) else size,
             ) { ThemePicture(id) }
         }
     }
@@ -811,7 +828,10 @@ internal fun AppFolderScreen(onDone: () -> Unit) {
 }
 
 @Composable
-private fun FilterStep() {
+private fun FilterStep(
+    focus: FocusRequester,
+    onSame: () -> Unit,
+) {
     val context = LocalContext.current
     val preferences = remember { SharedPreferencesHelper.getSharedPreferences(context.applicationContext) }
     val key = stringResource(R.string.pref_key_shader_filter)
@@ -820,6 +840,7 @@ private fun FilterStep() {
     val names = stringListResource(R.array.pref_key_shader_filter_display_names)
 
     Texts(R.string.setup_filter_title, stringResource(R.string.setup_filter_message))
+    val first = FILTERS.firstOrNull { it.id == filter } ?: FILTERS.first()
     Cards(columns = 3) { size ->
         for (choice in FILTERS) {
             Card(
@@ -827,8 +848,8 @@ private fun FilterStep() {
                 name = names[values.indexOf(choice.id)].split('(', '（').first().trim(),
                 about = stringResource(choice.about),
                 selected = filter == choice.id,
-                onClick = { preferences.edit { putString(key, choice.id) } },
-                modifier = size,
+                onClick = { if (filter == choice.id) onSame() else preferences.edit { putString(key, choice.id) } },
+                modifier = if (choice == first) size.focusRequester(focus) else size,
             ) {
                 Image(
                     bitmap = ImageBitmap.imageResource(choice.picture),

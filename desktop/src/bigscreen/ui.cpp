@@ -592,7 +592,12 @@ void Ui::pick(int choice) {
 void Ui::accept() {
     if (asked) return pressKey(asked->keyboard, false);
     if (picker.depth > 0) return useRow(picker, 0);
-    if (popup.depth > 0) return useRow(popup, 0);
+    if (popup.depth > 0) {
+        // In the setup, the card that's already chosen goes on: Next is far from it.
+        const auto* row = popup.row();
+        if (popup.page.setup && row != nullptr && row->part == Row::Part::Card && row->marked) popup.focus = int(popup.page.rows.size()) - 1;
+        return useRow(popup, 0);
+    }
     if (inGame) return useRow(menu, 0);
     if (onTabs) {
         onTabs = false;

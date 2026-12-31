@@ -980,9 +980,12 @@ void MainWindow::showSetup(bool again) {
         if (!from.isEmpty()) importSaves(from, next);
     });
     connect(setupPage, &SetupPage::showBios, this, [this] { if (setupBios) showNeededBios(*setupBios); });
-    connect(setupPage, &SetupPage::finished, this, [this] {
+    connect(setupPage, &SetupPage::finished, this, [this](bool whole) {
         settings.setSetupDone(true);
         closeSetup();
+        if (!whole) return;
+        search->clear();
+        sidebar->setCurrentRow(settings.startScreen());
     });
     showBars(false);
     pages->addWidget(setupPage);

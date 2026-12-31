@@ -39,6 +39,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.IntSize
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.currentBackStackEntryAsState
@@ -290,6 +291,17 @@ class MainActivity :
 
             // NeoBandit: the tab the app opens on (Settings > General > Start screen).
             val startRoute = remember { startScreenRoute() }
+
+            val goToStart by FirstLaunchSetup.goToStart.collectAsState()
+            LaunchedEffect(goToStart) {
+                if (!goToStart) return@LaunchedEffect
+                FirstLaunchSetup.goToStart(false)
+                // Read now: it may have been changed in Settings.
+                navController.navigate(startScreenRoute().route) {
+                    popUpTo(navController.graph.findStartDestination().id)
+                    launchSingleTop = true
+                }
+            }
 
             val mainUIState =
                 mainViewModel.state

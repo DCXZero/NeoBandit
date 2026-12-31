@@ -160,10 +160,15 @@ void BigScreen::start(const std::optional<bigscreen::Where>& place) {
                                                  {tls("Controls"), "controls"}, {text("settings_category_advanced").toStdString(), "build"},
                                                  {tls("Help"), "help"}};
     window.player->withBigScreen([categories = std::move(categories)](Ui& ui) mutable { ui.setCategories(std::move(categories)); });
-    window.player->withBigScreen([place = place.value_or(bigscreen::Where {bigscreen::Tab(window.settings.bigScreenTab()), {}, {}, {}})](Ui& ui) { ui.goTo(place); });
+    if (place) window.player->withBigScreen([place = *place](Ui& ui) { ui.goTo(place); });
+    else goToStart();
     updateViews();
     // The menu of a game that is running has a row for the other UI.
     refresh();
+}
+
+void BigScreen::goToStart() {
+    window.player->withBigScreen([tab = bigscreen::Tab(window.settings.bigScreenTab())](Ui& ui) { ui.goTo({tab, {}, {}, {}}); });
 }
 
 /** Whether it's for everything or only for the menu. */

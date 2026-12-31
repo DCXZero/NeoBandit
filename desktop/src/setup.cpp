@@ -83,7 +83,13 @@ void paintChoice(QPainter& painter, const QAbstractButton& button) {
     painter.setRenderHint(QPainter::Antialiasing);
     painter.setPen(QPen(chosen || button.hasFocus() ? palette.color(QPalette::Accent) : palette.color(QPalette::Mid), thick));
     painter.setBrush(palette.color(button.underMouse() ? QPalette::Midlight : QPalette::Button));
-    painter.drawRoundedRect(QRectF(button.rect()).adjusted(thick / 2, thick / 2, -thick / 2, -thick / 2), ROUND, ROUND);
+    const auto place = QRectF(button.rect()).adjusted(thick / 2, thick / 2, -thick / 2, -thick / 2);
+    painter.drawRoundedRect(place, ROUND, ROUND);
+    if (!chosen || !button.hasFocus()) return;
+    // Both: another line inside.
+    painter.setPen(QPen(palette.color(QPalette::Text), 2));
+    painter.setBrush(Qt::NoBrush);
+    painter.drawRoundedRect(place.adjusted(2, 2, -2, -2), ROUND - 2, ROUND - 2);
 }
 
 /** A picture with its name under it, one of several. */
@@ -201,8 +207,12 @@ protected:
         painter.drawEllipse(place.adjusted(edge, edge, -edge, -edge));
         if (isChecked() || underMouse() || hasFocus()) {
             painter.setBrush(Qt::NoBrush);
-            painter.setPen(QPen(palette().color(isChecked() ? QPalette::Text : hasFocus() ? QPalette::Accent : QPalette::Mid), 2));
+            painter.setPen(QPen(palette().color(hasFocus() ? QPalette::Accent : isChecked() ? QPalette::Text : QPalette::Mid), 2));
             painter.drawEllipse(place.adjusted(1, 1, -1, -1));
+            if (isChecked() && hasFocus()) {
+                painter.setPen(QPen(palette().color(QPalette::Text), 2));
+                painter.drawEllipse(place.adjusted(3, 3, -3, -3));
+            }
         }
         if (!named) return;
         painter.setPen(palette().color(QPalette::Text));
@@ -416,7 +426,7 @@ QWidget* SetupPage::row(const std::vector<QWidget*>& all, int space) {
 
 void SetupPage::next() {
     if (moving != nullptr) return;
-    if (step == SetupStep::Ready) emit finished();
+    if (step == SetupStep::Ready) emit finished(true);
     else show(SetupStep(int(step) + 1));
 }
 
@@ -424,7 +434,7 @@ void SetupPage::back() {
     if (moving != nullptr) return;
     if (step != SetupStep::Theme) show(SetupStep(int(step) - 1));
     // Opened by the user, nothing is lost.
-    else if (again) emit finished();
+    else if (again) emit finished(false);
 }
 
 void SetupPage::setBios(const std::optional<std::vector<NeededBios>>& now) {
@@ -436,10 +446,12 @@ void SetupPage::setBios(const std::optional<std::vector<NeededBios>>& now) {
 
 void SetupPage::keyPressEvent(QKeyEvent* event) {
     if (event->key() == Qt::Key_Escape) return back();
-    // On a card or a color, it's done with them.
     if (event->key() == Qt::Key_Return || event->key() == Qt::Key_Enter) {
-        auto* button = qobject_cast<QPushButton*>(focusWidget());
-        return (button != nullptr ? button : first)->click();
+        auto* button = qobject_cast<QAbstractButton*>(focusWidget());
+        if (button == nullptr) button = first;
+        // On the one that's chosen, or a switch, it's done with them.
+        if (qobject_cast<QPushButton*>(button) == nullptr && (button->isChecked() || button->group() == nullptr)) button = nextButton;
+        return button->click();
     }
     QWidget::keyPressEvent(event);
 }
@@ -488,7 +500,7 @@ void SetupPage::fill() {
             std::vector<QWidget*> all;
             if (!retroArch.isEmpty()) all.push_back(button(text("setup_saves_retroarch"), true, [this, retroArch] { emit importSaves(retroArch); }));
             all.push_back(button(text("main_folder_lost_action"), all.empty(), [this] { emit importSaves({}); }));
-            first = static_cast<QPushButton*>(all.front());
+            first = static_cast<QAbstractButton*>(all.front());
             content = row(all, 10);
             break;
         }
@@ -516,6 +528,7 @@ QWidget* SetupPage::themes() {
         card->setChecked(theme.id == settings.theme());
         cards->addButton(card);
         looks.push_back(card);
+        if (looks.size() == 1 || card->isChecked()) first = card;
         connect(card, &QAbstractButton::clicked, this, [this, tint, id = theme.id] {
             settings.setTheme(id);
             tint->setEnabled(id != "black");
@@ -561,6 +574,7 @@ QWidget* SetupPage::filters() {
         card->setChecked(filter.id == settings.filter());
         group->addButton(card);
         all.push_back(card);
+        if (all.size() == 1 || card->isChecked()) first = card;
         connect(card, &QAbstractButton::clicked, this, [this, id = filter.id] {
             settings.setFilter(id);
             emit filterChanged();

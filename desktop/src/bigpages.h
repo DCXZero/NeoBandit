@@ -206,7 +206,9 @@ private:
     /** First-launch setup: a page over everything (bigsetup.cpp). */
     Page setupPage();
     void goToSetup(int step);
-    void endSetup();
+    /** [whole]: with its last page, not left from the first one. */
+    void endSetup(bool whole);
+    void goToStart();
     void checkBios(Surface on);
     void showNeededBios(Surface on, const std::vector<NeededBios>& needed);
 

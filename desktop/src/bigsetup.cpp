@@ -20,23 +20,25 @@ void BigScreen::showSetup(bool again) {
     open(Surface::Popup, [this] { return setupPage(); }, [this] {
         // Closed by mistake it would be over. Opened by the user, nothing is lost.
         if (setup->step > 0) goToSetup(setup->step - 1);
-        else if (setup->again) endSetup();
+        else if (setup->again) endSetup(false);
     });
     levels(Surface::Popup).back().ofGame = false;
 }
 
 void BigScreen::goToSetup(int step) {
     if (!setup) return;
-    if (step == SETUP_STEPS) return endSetup();
+    if (step == SETUP_STEPS) return endSetup(true);
     setup->step = step;
     // Under what was asked on the way.
     show(Surface::Popup);
 }
 
-void BigScreen::endSetup() {
+void BigScreen::endSetup(bool whole) {
     setup.reset();
     close(Surface::Popup);
     window.settings.setSetupDone(true);
+    // Not back to the settings it was opened from.
+    if (whole) goToStart();
 }
 
 BigScreen::Page BigScreen::setupPage() {
@@ -54,6 +56,8 @@ BigScreen::Page BigScreen::setupPage() {
     };
     const auto forward = [this, now = setup->step] { goToSetup(now + 1); };
     bool asks = false;
+    // What there is to do comes first: the one that's chosen, of those to choose from.
+    page.start = 0;
     switch (step) {
         case SetupStep::Theme: {
             for (const auto& theme : setupThemes()) {
@@ -63,6 +67,7 @@ BigScreen::Page BigScreen::setupPage() {
                     show(Surface::Popup);
                 });
                 row.marked = theme.id == settings.theme();
+                if (row.marked) page.start = int(page.rows.size()) - 1;
                 for (const auto color : {theme.page, theme.panel, theme.text}) row.colors.push_back(bigscreen::solid(color & 0xffffff));
             }
             const auto now = accentInUse(settings.accentColor());
@@ -106,6 +111,7 @@ BigScreen::Page BigScreen::setupPage() {
                 row.detail = filter.about.toStdString();
                 row.picture = "setup:" + filter.id.toStdString();
                 row.marked = filter.id == settings.filter();
+                if (row.marked) page.start = int(page.rows.size()) - 1;
             }
             break;
         case SetupStep::Saves: {
@@ -130,8 +136,7 @@ BigScreen::Page BigScreen::setupPage() {
     if (setup->step > 0) add(Part::Previous, text("back"), [this] { goBack(Surface::Popup); });
     const bool last = step == SetupStep::Ready;
     add(asks ? Part::Skip : Part::Next, text(last ? "setup_start" : asks ? "skip" : "setup_next"), forward);
-    // What there is to do comes first.
-    page.start = asks ? 0 : int(page.rows.size()) - 1;
+    if (last) page.start = int(page.rows.size()) - 1;
     return page;
 }
 
