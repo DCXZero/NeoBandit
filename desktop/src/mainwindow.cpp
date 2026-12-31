@@ -984,6 +984,8 @@ void MainWindow::showSetup(bool again) {
         settings.setSetupDone(true);
         closeSetup();
         if (!whole) return;
+        // Games may have been copied meanwhile.
+        rescan();
         search->clear();
         sidebar->setCurrentRow(settings.startScreen());
     });

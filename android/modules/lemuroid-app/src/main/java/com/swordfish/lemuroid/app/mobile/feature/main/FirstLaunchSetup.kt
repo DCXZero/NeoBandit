@@ -268,6 +268,8 @@ internal fun FirstLaunchSetupScreen(
         if (index < steps.lastIndex) {
             index++
         } else {
+            // Games may have been copied meanwhile.
+            LibraryIndexScheduler.scheduleLibrarySync(context.applicationContext)
             FirstLaunchSetup.goToStart(true)
             onDone()
         }

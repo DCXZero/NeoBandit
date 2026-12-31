@@ -39,10 +39,10 @@ class DirectoriesManager(
         }
 
     /**
-     * The app's own ROMs folder (Android/data/.../roms), for devices without a folder picker. NeoBandit:
-     * not created here, so phones don't get an empty "roms" folder; see [createInternalRomsDirectory].
+     * The app's own ROMs folder (Android/data/.../ROMS), for devices without a folder picker. NeoBandit:
+     * not created here, so phones don't get an empty "ROMS" folder; see [createInternalRomsDirectory].
      */
-    fun getInternalRomsDirectory(): File = File(appContext.getExternalFilesDir(null), "roms")
+    fun getInternalRomsDirectory(): File = File(appContext.getExternalFilesDir(null), MainFolder.ROMS)
 
     /** [getInternalRomsDirectory], created: where the user is told to copy games (TVs without a folder picker). */
     fun createInternalRomsDirectory(): File = getInternalRomsDirectory().apply { mkdirs() }

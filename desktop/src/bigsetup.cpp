@@ -37,8 +37,11 @@ void BigScreen::endSetup(bool whole) {
     setup.reset();
     close(Surface::Popup);
     window.settings.setSetupDone(true);
+    if (!whole) return;
+    // Games may have been copied meanwhile.
+    window.rescan();
     // Not back to the settings it was opened from.
-    if (whole) goToStart();
+    goToStart();
 }
 
 BigScreen::Page BigScreen::setupPage() {
