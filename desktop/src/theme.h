@@ -7,6 +7,7 @@
 #include <QImage>
 #include <QString>
 
+#include <functional>
 #include <vector>
 
 class QPainter;
@@ -60,8 +61,11 @@ struct WarningColors {
 };
 WarningColors warningColors(bool caution = false);
 
-/** The system's accent colour is in use, and isn't the one applyTheme() found any more. */
-bool accentChanged();
+/**
+ * Looks whether the system's accent color, and on Linux dark or light, are still the ones applyTheme() found: if not, [changed].
+ * On Linux it's the desktop's portal that says, as for other apps (our Qt has no D-Bus): it answers later, or within [wait] milliseconds.
+ */
+void askSystemLook(QObject* owner, const std::function<void()>& changed, int wait = 0);
 
 /** A picture whose colours don't matter, only how solid each point is, in this one. */
 QImage tinted(const QImage& mask, const QColor& color);

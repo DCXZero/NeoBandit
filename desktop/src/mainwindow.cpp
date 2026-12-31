@@ -108,6 +108,8 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
     setAcceptDrops(true);
     // Right-clicking the toolbar would hide it: View does.
     setContextMenuPolicy(Qt::NoContextMenu);
+    // Mostly a few milliseconds: the windows open in the right colors.
+    askSystemLook(this, [this] { if (bigScreen) updateTheme(); }, 300);
     applyTheme(settings.look());
     connect(QGuiApplication::styleHints(), &QStyleHints::colorSchemeChanged, this, [this] { applyTheme(settings.look()); }, Qt::QueuedConnection);
     if (!options.library.empty()) settings.setGameFolders({QDir::fromNativeSeparators(QString::fromStdString(options.library))});
@@ -206,10 +208,8 @@ MainWindow::MainWindow(Options given, const DataFolder& data, const QString& pro
 
     connect(qApp, &QGuiApplication::applicationStateChanged, this, [this](Qt::ApplicationState state) {
         updateBackground();
-        // Its colour may have been changed in the system's settings.
-        if (state == Qt::ApplicationActive && accentChanged()) {
-            updateTheme();
-        }
+        // They may have been changed in the system's settings.
+        if (state == Qt::ApplicationActive) askSystemLook(this, [this] { updateTheme(); });
     });
     // The computer is turning off, or the user signs out: the last chance to save.
     connect(qApp, &QCoreApplication::aboutToQuit, this, [this] { if (launches > 0) player->closeNow(4000); });

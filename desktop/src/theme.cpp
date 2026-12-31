@@ -13,7 +13,9 @@
 #include <QPaintEvent>
 #include <QPainter>
 #include <QPalette>
+#include <QProcess>
 #include <QPushButton>
+#include <QRegularExpression>
 #include <QStyleHints>
 #include <QStyleOptionButton>
 #include <QStyledItemDelegate>
@@ -43,11 +45,41 @@ struct Colors {
 constexpr Colors DARK {0xff171717, 0xff171717, 0xff262626, 0xff303030, 0xff333333, 0xffececec, 0xff9c9c9c, 0xff646464, 0xff0067b8, 0xffffffff, 0xff4bb2ff};
 constexpr Colors LIGHT {0xfff3f3f3, 0xffffffff, 0xffffffff, 0xffe6e6e6, 0xffdadada, 0xff1c1c1c, 0xff666666, 0xffa6a6a6, 0xff0067b8, 0xffffffff, 0xff006399};
 
-/** The user's colour in Windows: as chosen, and lighter and darker, to be seen on dark and on light. */
+/** The user's colour in the system: as chosen, and lighter and darker, to be seen on dark and on light. */
 struct Accent {
     QRgb base = 0, light = 0, dark = 0;
     bool operator==(const Accent&) const = default;
 };
+
+#ifndef _WIN32
+/** From 1, the same, to 21, black on white. */
+double contrast(QRgb one, QRgb other) {
+    const auto light = [](QRgb color) {
+        const auto linear = [](int part) { return part <= 10 ? part / 255.0 / 12.92 : std::pow((part / 255.0 + 0.055) / 1.055, 2.4); };
+        return 0.2126 * linear(qRed(color)) + 0.7152 * linear(qGreen(color)) + 0.0722 * linear(qBlue(color)) + 0.05;
+    };
+    const double a = light(one), b = light(other);
+    return std::max(a, b) / std::min(a, b);
+}
+
+/** [color], only as much lighter or darker as it must be to be read on [behind]. */
+QRgb readableOn(QRgb color, QRgb behind) {
+    constexpr double ENOUGH = 4.5;
+    const float step = qGreen(behind) < 128 ? 0.01f : -0.01f;
+    const auto from = QColor::fromRgb(color).toHsl();
+    auto now = color;
+    for (float light = from.lightnessF(); contrast(now, behind) < ENOUGH && light > 0 && light < 1; light += step) {
+        now = QColor::fromHslF(std::max(from.hslHueF(), 0.0f), from.hslSaturationF(), std::clamp(light + step, 0.0f, 1.0f)).rgb();
+    }
+    return now;
+}
+
+/** What the desktop's portal answered last (see askSystemLook). */
+struct {
+    Accent accent;
+    Qt::ColorScheme scheme = Qt::ColorScheme::Unknown;
+} answered;
+#endif
 
 /** Nothing: the system doesn't say, and the app's own is used. */
 Accent systemAccent() {
@@ -58,8 +90,10 @@ Accent systemAccent() {
     const auto shade = [&](int i) { return qRgb(shades[i * 4], shades[i * 4 + 1], shades[i * 4 + 2]); };
     if (RegGetValueW(HKEY_CURRENT_USER, L"Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Accent", L"AccentPalette",
                      RRF_RT_REG_BINARY, nullptr, shades, &size) == ERROR_SUCCESS && size == sizeof shades) return {shade(3), shade(1), shade(4)};
-#endif
     return {};
+#else
+    return answered.accent;
+#endif
 }
 
 struct Preset {
@@ -445,8 +479,12 @@ void applyTheme(const Look& look) {
     if (theme == "dark" || black) hints->setColorScheme(Qt::ColorScheme::Dark);
     else if (theme == "light") hints->setColorScheme(Qt::ColorScheme::Light);
     else hints->unsetColorScheme();
+    auto scheme = hints->colorScheme();
+#ifndef _WIN32
+    if (scheme == Qt::ColorScheme::Unknown) scheme = answered.scheme;
+#endif
     // Some Linux desktops don't say.
-    const bool dark = theme == "dark" || black || (theme != "light" && hints->colorScheme() != Qt::ColorScheme::Light);
+    const bool dark = theme == "dark" || black || (theme != "light" && scheme != Qt::ColorScheme::Light);
     systemInUse.reset();
     const auto colors = withAccent(black ? pureBlack(DARK) : dark ? DARK : LIGHT, accentOf(look.color), dark);
     tint = look.tint && !black ? Tint {.window = besideTint(colors.window), .most = tintOf(colors.window, colors.highlight)} : Tint {};
@@ -523,7 +561,40 @@ WarningColors warningColors(bool caution) {
     return caution ? CAUTION_ON_LIGHT : WARNING_ON_LIGHT;
 }
 
-bool accentChanged() { return systemInUse && systemAccent() != *systemInUse; }
+void askSystemLook(QObject* owner, const std::function<void()>& changed, int wait) {
+#ifdef _WIN32
+    (void)owner, (void)wait;
+    if (systemInUse && systemAccent() != *systemInUse) changed();
+#else
+    // Without a session's bus, dbus-send would start one.
+    if (qEnvironmentVariableIsEmpty("DBUS_SESSION_BUS_ADDRESS")) return;
+    auto* tool = new QProcess(owner);
+    QObject::connect(tool, &QProcess::finished, owner, [tool, changed](int code) {
+        const auto text = QString::fromLatin1(tool->readAllStandardOutput());
+        tool->deleteLater();
+        if (code != 0) return;
+        auto now = decltype(answered) {};
+        static const QRegularExpression COLOR(R"("accent-color"\s+variant\s+struct \{\s+double (\S+)\s+double (\S+)\s+double (\S+))"), SCHEME(R"("color-scheme"\s+variant\s+uint32 (\d+))");
+        if (const auto found = COLOR.match(text); found.hasMatch()) {
+            const std::array parts {found.captured(1).toDouble(), found.captured(2).toDouble(), found.captured(3).toDouble()};
+            // Others: the user has none.
+            if (std::ranges::all_of(parts, [](double part) { return part >= 0 && part <= 1; })) {
+                const auto base = QColor::fromRgbF(float(parts[0]), float(parts[1]), float(parts[2])).rgb();
+                now.accent = {base, readableOn(base, DARK.raised), readableOn(base, LIGHT.window)};
+            }
+        }
+        const auto scheme = SCHEME.match(text).captured(1);
+        now.scheme = scheme == "1" ? Qt::ColorScheme::Dark : scheme == "2" ? Qt::ColorScheme::Light : Qt::ColorScheme::Unknown;
+        if (now.accent == answered.accent && now.scheme == answered.scheme) return;
+        answered = now;
+        changed();
+    });
+    QObject::connect(tool, &QProcess::errorOccurred, tool, [tool](QProcess::ProcessError error) { if (error == QProcess::FailedToStart) tool->deleteLater(); });
+    tool->start("dbus-send", {"--session", "--print-reply", "--reply-timeout=5000", "--dest=org.freedesktop.portal.Desktop", "/org/freedesktop/portal/desktop",
+                              "org.freedesktop.portal.Settings.ReadAll", "array:string:org.freedesktop.appearance"}, QIODevice::ReadOnly);
+    if (wait > 0) tool->waitForFinished(wait);
+#endif
+}
 
 QImage tinted(const QImage& mask, const QColor& color) {
     // Not with QPainter's SourceIn: Qt 6.11 leaves the edges, which are half solid, as bright as the rest.
