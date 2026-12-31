@@ -1291,7 +1291,9 @@ void Ui::drawMenu() {
         // A column at the side: the rest of the picture shows what it changes.
         const Box panel {0, 0, std::min(MENU_SIDE, w * 0.6f), h};
         hit({0, 0, w, h}, nullptr, [this] { press(Button::Back); });
-        canvas.fill(panel, overGame());
+        canvas.clip(panel);
+        drawBackground(overGame());
+        canvas.unclip();
         hit(panel, nullptr, [] {});
         float y = 24;
         y += canvas.paragraph(34, y, panel.w - 60, page.title, 22, look.text, true) + 4;
@@ -1386,12 +1388,8 @@ void Ui::drawHeader() {
 
 Color Ui::red() const { return look.dark ? RED : DARK_RED; }
 
-Color Ui::overGame() const {
-    constexpr float SOLID = 0.9f;
-    // Darker than the window: with the picture behind it, it looks like it.
-    const auto part = [this](int shift) { return uint32_t(float(look.window >> shift & 0xff) * (look.dark ? 0.76f : 1.0f)) << shift; };
-    return faded(solid(part(0) | part(8) | part(16)), SOLID);
-}
+// The same on Android (MENU_ALPHA in GameMenuActivity.kt).
+Color Ui::overGame() const { return faded(look.window, 0.9f); }
 
 void Ui::drawStatus(float middle, float right) {
     if (battery >= 0) {

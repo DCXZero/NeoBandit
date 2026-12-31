@@ -394,7 +394,7 @@ class GameMenuActivity : RetrogradeComponentActivity() {
 
             // NeoBandit: a plain side bar from the top to the bottom of the screen; its content
             // stays clear of the status bar, navigation bar and display cutout.
-            // NeoBandit: 15% see-through, so the dimmed game shows softly behind the menu (text stays solid).
+            // NeoBandit: 10% see-through, so the dimmed game shows softly behind the menu (text stays solid).
             Surface(
                 modifier =
                     Modifier
@@ -514,7 +514,7 @@ class GameMenuActivity : RetrogradeComponentActivity() {
     abstract class Module
 
     private companion object {
-        const val MENU_ALPHA = 0.85f
+        const val MENU_ALPHA = 0.90f
         const val SCRIM_ALPHA = 0.70f
         const val PAGE_FOCUS_EXTRA_MS = 50L
         const val STATE_INITIAL_VIDEO_FILTER = "initial_video_filter"
