@@ -862,6 +862,8 @@ void MainWindow::deleteGame(const QString& path) {
         for (auto each = files.rbegin(); each != files.rend(); ++each) {
             if (QFileInfo::exists(*each) && !(forGood ? QFile::remove(*each) : QFile::moveToTrash(*each))) {
                 logLine("Couldn't be deleted: " + QFileInfo(*each).fileName().toStdString());
+                // Others are gone: without them it may not be a game any more.
+                if (each != files.rbegin()) rescan();
                 return false;
             }
         }
@@ -889,8 +891,6 @@ void MainWindow::deleteGame(const QString& path) {
             const auto failed = text("delete_game_failed");
             if (bigScreen->isOpen()) bigScreen->tell(failed);
             else warn(this, failed);
-            // Some may be gone.
-            rescan();
         });
     });
 }

@@ -374,6 +374,8 @@ class LemuroidLibrary(
                 storageFile.dataFiles
                     .map { convertIntoDataFile(game.id, it, startedAtMs) }
                     .filter { dao.touch(it.gameId, it.fileUri, it.fileName, it.path, startedAtMs) == 0 }
+                    // The user may have deleted the game meanwhile.
+                    .filter { retrogradedb.gameDao().selectByIdBlocking(it.gameId) != null }
             }
         dao.insert(newDataFiles)
     }
