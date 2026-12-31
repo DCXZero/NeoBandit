@@ -41,3 +41,4 @@ Put the patch (.bps, .ups or .ips) next to the game, with the same name: `Game.s
 - Covers are downloaded by the game's name. Artwork type, in the settings, chooses box art, screenshots or title screens.
 - Discover, on Home, shows games you haven't played, others each day.
 - To give a game a name or a cover of your own, open its options: hold it on a phone, right-click it on Windows and Linux.
+- **Delete a game:** the last of its options deletes its files too, all of them for a disc game. On Windows and Linux they go to the Recycle Bin or the trash; on Android they can't be brought back. Its saves and states stay.
