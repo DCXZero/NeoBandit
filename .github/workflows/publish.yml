@@ -56,8 +56,9 @@ jobs:
       # The apps compare them to know of an update.
       - name: Check that the tag is the app's version
         run: |
-          version=$(grep -oP 'versionName = "\K[^"]+' android/modules/lemuroid-app/build.gradle.kts)
-          if [ "${TAG#v}" != "$version" ]; then echo "::error::The tag is $TAG and the app $version"; exit 1; fi
+          for version in "$(grep -oP 'versionName = "\K[^"]+' android/modules/lemuroid-app/build.gradle.kts)" "$(grep -oP 'APP_VERSION = "\K[^"]+' desktop/src/updates.h)"; do
+            if [ "${TAG#v}" != "$version" ]; then echo "::error::The tag is $TAG and an app says $version"; exit 1; fi
+          done
 
       - name: Fetch LibretroDroid dependencies
         run: |
