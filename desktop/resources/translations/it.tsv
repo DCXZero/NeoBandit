@@ -1,7 +1,6 @@
 Undo	Annulla azione
 Redo	Ripeti
 Cut	Taglia
-Copy	Copia
 Paste	Incolla
 Delete	Elimina
 Select All	Seleziona tutto
@@ -410,5 +409,5 @@ Load	Carica
 Add another	Aggiungi un altro
 Back (hold)	Indietro (tieni premuto)
 License	Licenza
-Report	Segnala
 Show	Mostra
+About NeoBandit	Informazioni su NeoBandit

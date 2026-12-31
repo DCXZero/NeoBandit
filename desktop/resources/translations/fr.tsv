@@ -1,7 +1,6 @@
 Undo	Annuler l'action
 Redo	Rétablir
 Cut	Couper
-Copy	Copier
 Paste	Coller
 Delete	Supprimer
 Select All	Tout sélectionner
@@ -410,5 +409,5 @@ Load	Charger
 Add another	En ajouter un autre
 Back (hold)	Retour (maintenir)
 License	Licence
-Report	Signaler
 Show	Afficher
+About NeoBandit	À propos de NeoBandit

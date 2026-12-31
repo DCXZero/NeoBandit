@@ -74,17 +74,23 @@ internal class TVPageState(
     val row = FocusRequester()
     private var closing = false
 
+    /** The page that opened this one. */
+    private var under: MainRoute? = null
+
     fun show(route: MainRoute) {
         // The rows go away under the focus.
         focus.holdPageFocus()
         last = route
+        under = open
         open = route
     }
 
     fun close() {
         focus.holdPageFocus()
         closing = true
-        open = null
+        last = open
+        open = under
+        under = null
     }
 
     /** True once after a page closes: its row may also come back later, by scrolling to it. */
@@ -93,6 +99,7 @@ internal class TVPageState(
     /** Another category was chosen. */
     fun leave() {
         last = null
+        under = null
         open = null
     }
 }
@@ -120,14 +127,14 @@ internal fun PageRow(
     pages: TVPageState,
     route: MainRoute,
     icon: ImageVector,
-    description: Int? = null,
+    description: String? = null,
     trailing: (@Composable () -> Unit)? = null,
 ) {
     TVListRow(
         stringResource(route.titleId),
         { pages.show(route) },
         modifier = pages.opener(route),
-        supporting = description?.let { stringResource(it) },
+        supporting = description,
         icon = icon,
         trailing = trailing,
     )
@@ -138,31 +145,33 @@ internal fun PageRow(
 internal fun OpenedPage(
     route: MainRoute,
     actions: TVActions,
-    onClose: () -> Unit,
+    pages: TVPageState,
 ) {
     val content = remember { FocusRequester() }
     Column(modifier = Modifier.fillMaxSize()) {
-        Text(
-            stringResource(route.titleId),
-            modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 14.dp),
-            style = MaterialTheme.typography.titleLarge,
-            fontWeight = FontWeight.SemiBold,
-        )
+        // About has the app's name at its top, and needs the room.
+        if (route != MainRoute.SETTINGS_ABOUT) {
+            Text(
+                stringResource(route.titleId),
+                modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 14.dp),
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.SemiBold,
+            )
+        }
         Box(modifier = Modifier.weight(1f).focusRequester(content).focusGroup()) {
-            SettingsPage(route, actions, onClose)
+            SettingsPage(route, actions, pages)
         }
     }
-    LaunchedEffect(route) { content.focusWhenReady() }
+    // Back from a page that this one opened, the focus goes to its row.
+    LaunchedEffect(route) { if (pages.last == route) content.focusWhenReady() }
 }
 
 /** The phone's own page, which looks here as the rest of the TV interface does. */
 @Composable
-internal fun SettingsPage(
+private fun SettingsPage(
     route: MainRoute,
     actions: TVActions,
-    onClose: () -> Unit,
-    /** For a page with buttons that open others. */
-    pages: TVPageState? = null,
+    pages: TVPageState,
 ) {
     val sources = actions.pages
     val context = actions.appContext
@@ -182,7 +191,7 @@ internal fun SettingsPage(
     ) {
         when (route) {
             MainRoute.SETTINGS_DOWNLOADS -> {
-                DownloadsScreen(onStarted = onClose)
+                DownloadsScreen(onStarted = pages::close)
             }
 
             MainRoute.SETTINGS_BIOS -> {
@@ -236,7 +245,7 @@ internal fun SettingsPage(
             }
 
             else -> {
-                AboutScreen(onOpen = { pages?.show(it) }, opener = { pages?.opener(it) ?: Modifier })
+                AboutScreen(onOpen = pages::show, opener = { pages.opener(it) })
             }
         }
     }

@@ -165,9 +165,10 @@ private:
     void addGamesFolder();
     void addFolder(const QString& folder);
     void chooseGame();
-    enum class SettingsPage { First, Controls, Cores, About };
+    enum class SettingsPage { First, Controls, Cores };
     void showSettings(SettingsPage page = SettingsPage::First);
     void showContextMenu(const QPoint& place);
+    void showAbout();
     void showKeys();
     /** Of the running game, made the first time. */
     std::shared_ptr<CheatStore> cheatsOfGame();

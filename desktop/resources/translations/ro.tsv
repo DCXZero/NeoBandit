@@ -1,7 +1,6 @@
 Undo	Anulează acțiunea
 Redo	Refă
 Cut	Decupează
-Copy	Copiază
 Paste	Lipește
 Delete	Șterge
 Select All	Selectează tot
@@ -410,5 +409,5 @@ Load	Încărcare
 Add another	Adaugă încă unul
 Back (hold)	Înapoi (ține apăsat)
 License	Licență
-Report	Raportează
 Show	Arată
+About NeoBandit	Despre NeoBandit

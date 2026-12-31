@@ -5,133 +5,126 @@ import android.content.Intent
 import android.net.Uri
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.LocalIndication
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.interaction.collectIsFocusedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicText
-import androidx.compose.foundation.text.TextAutoSize
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.FavoriteBorder
-import androidx.compose.material.icons.filled.Gavel
-import androidx.compose.material.icons.filled.Language
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.compositeOver
-import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.FilterQuality
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.Paint
+import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.imageResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.min
-import androidx.compose.ui.unit.sp
+import androidx.compose.ui.unit.round
+import androidx.compose.ui.unit.toIntSize
 import com.swordfish.lemuroid.BuildConfig
 import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.mobile.feature.main.MainRoute
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.LocalDarkTheme
 import com.swordfish.lemuroid.app.shared.notices.AppNotices
+import com.swordfish.lemuroid.app.utils.android.settings.LemuroidCardSettingsGroup
+import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsMenuLink
+import com.swordfish.lemuroid.app.utils.android.settings.LemuroidSettingsPage
 import com.swordfish.lemuroid.app.utils.android.settings.LocalTVSettingsPage
 
-/**
- * NeoBandit: what the app is, over the whole page, as in the desktop app: it only scrolls where it doesn't fit.
- * [opener]: for the button that opens a page.
- */
+/** NeoBandit: what the app is. The Windows and Linux app has the same. [opener]: for the row that opens a page. */
 @Composable
 fun AboutScreen(
     modifier: Modifier = Modifier,
     onOpen: (MainRoute) -> Unit = {},
     opener: @Composable (MainRoute) -> Modifier = { Modifier },
 ) {
-    val wide = LocalTVSettingsPage.current || LocalConfiguration.current.run { screenWidthDp > screenHeightDp }
-    Box(modifier = Modifier.fillMaxSize()) {
-        // Behind the bars too.
+    val context = LocalContext.current
+    val onTV = LocalTVSettingsPage.current
+    val wide = onTV || LocalConfiguration.current.run { screenWidthDp > screenHeightDp }
+    if (!wide) {
+        // Behind the whole page, the bars too.
         Image(
-            painter =
-                if (wide) {
-                    art(R.drawable.about_window_dark, R.drawable.about_window_light)
-                } else {
-                    art(R.drawable.about_page_dark, R.drawable.about_page_light)
-                },
+            bitmap = art(R.drawable.about_page_dark, R.drawable.about_page_light),
             contentDescription = null,
             contentScale = ContentScale.Crop,
             modifier = Modifier.fillMaxSize(),
         )
-        BoxWithConstraints(modifier = modifier.fillMaxSize()) {
-            val room = maxHeight
-            val width = maxWidth
-            Column(
-                modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .verticalScroll(rememberScrollState())
-                        .heightIn(min = room)
-                        .padding(horizontal = if (wide) 24.dp else 16.dp),
-                verticalArrangement = Arrangement.SpaceBetween,
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                Spacer(modifier = Modifier.height(SPACE))
-                if (wide) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(36.dp),
-                    ) {
-                        Raccoon(min(min(width * 0.36f, room * 0.55f), MOST_ICON))
-                        Column(modifier = Modifier.weight(1f, fill = false)) { Texts(TextAlign.Start) }
-                    }
-                } else {
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Raccoon(min(min(width * 0.6f, room * 0.3f), MOST_ICON))
-                        Spacer(modifier = Modifier.height(20.dp))
-                        Texts(TextAlign.Center)
-                    }
-                }
-                Column(
-                    modifier = Modifier.padding(top = SPACE, bottom = SPACE),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    Buttons(onOpen, opener)
-                    Text(
-                        text = stringResource(R.string.about_disclaimer),
-                        style = MaterialTheme.typography.bodySmall,
-                        textAlign = TextAlign.Center,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.fillMaxWidth().padding(top = 12.dp),
-                    )
-                }
+    }
+    LemuroidSettingsPage(modifier = modifier.fillMaxSize(), hasHeader = true) {
+        AboutHeader(if (wide) Modifier.headerArt() else Modifier)
+        LemuroidCardSettingsGroup(modifier = if (wide) Modifier else Modifier.solidCard()) {
+            LemuroidSettingsMenuLink(
+                title = { Text(text = stringResource(R.string.about_website)) },
+                subtitle = { Text(text = WEBSITE_URL.removePrefix("https://")) },
+                onClick = { context.openUrl(WEBSITE_URL) },
+            )
+            Box(modifier = opener(MainRoute.SETTINGS_CREDITS)) {
+                LemuroidSettingsMenuLink(
+                    title = { Text(text = stringResource(R.string.about_credits)) },
+                    subtitle = { Text(text = stringResource(R.string.about_credits_description)) },
+                    onClick = { onOpen(MainRoute.SETTINGS_CREDITS) },
+                )
             }
         }
+        Text(
+            text = stringResource(R.string.about_disclaimer),
+            style = MaterialTheme.typography.bodySmall,
+            textAlign = if (onTV) TextAlign.Start else TextAlign.Center,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.fillMaxWidth().padding(horizontal = if (onTV) 16.dp else 24.dp),
+        )
+    }
+}
+
+@Composable
+private fun AboutHeader(modifier: Modifier) {
+    // A TV's page isn't high, and only scrolls to what has the focus.
+    if (LocalTVSettingsPage.current) {
+        Row(
+            // Beside the icon, as much as there is over and under it.
+            modifier = modifier.fillMaxWidth().padding(start = 54.dp, end = 16.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(54.dp),
+        ) {
+            AppIcon()
+            Column(modifier = Modifier.weight(1f)) { AboutTexts(TextAlign.Start) }
+        }
+        return
+    }
+    Column(
+        modifier = modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, top = 12.dp, bottom = 4.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        AppIcon()
+        Spacer(modifier = Modifier.height(16.dp))
+        AboutTexts(TextAlign.Center)
     }
 }
 
@@ -139,124 +132,100 @@ fun AboutScreen(
 private fun art(
     @DrawableRes dark: Int,
     @DrawableRes light: Int,
-) = painterResource(if (LocalDarkTheme.current) dark else light)
+) = ImageBitmap.imageResource(if (LocalDarkTheme.current) dark else light)
 
+/** The cards are see-through, and the art would make their texts hard to read. */
 @Composable
-private fun Raccoon(size: Dp) {
-    Image(
-        painter = painterResource(R.drawable.about_raccoon),
-        contentDescription = null,
-        modifier = Modifier.size(size),
-    )
+private fun Modifier.solidCard(): Modifier {
+    val color = MaterialTheme.colorScheme.background.copy(alpha = 0.9f)
+    return drawBehind {
+        val edge = 16.dp.toPx()
+        drawRoundRect(color, Offset(edge, 0f), Size(size.width - 2 * edge, size.height), CornerRadius(12.dp.toPx()))
+    }
 }
 
+/** Art behind the page's top: over the space around it too, and gone before its edges. Weaker behind a TV's texts. */
 @Composable
-private fun Texts(align: TextAlign) {
-    val colors = MaterialTheme.colorScheme
-    val style = MaterialTheme.typography.bodyMedium
-    Text(text = APP_NAME, style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.SemiBold)
-    Spacer(modifier = Modifier.height(4.dp))
-    listOf(
-        stringResource(R.string.about_version, BuildConfig.VERSION_NAME),
-        stringResource(R.string.about_developer, DEVELOPER),
-    ).forEach { Text(text = it, style = style, textAlign = align, color = colors.onSurfaceVariant) }
-    Spacer(modifier = Modifier.height(12.dp))
-    Text(text = stringResource(R.string.about_description), style = style, textAlign = align)
-    Spacer(modifier = Modifier.height(10.dp))
-    Text(
-        text = stringResource(R.string.about_features),
-        style = style,
-        textAlign = align,
-        color = colors.onSurfaceVariant,
-    )
-}
-
-private class AboutButton(
-    val icon: ImageVector,
-    val text: String,
-    val modifier: Modifier,
-    val onClick: () -> Unit,
-)
-
-@Composable
-private fun Buttons(
-    onOpen: (MainRoute) -> Unit,
-    opener: @Composable (MainRoute) -> Modifier,
-) {
-    val context = LocalContext.current
-    val buttons =
-        listOf(
-            AboutButton(Icons.Filled.Language, stringResource(R.string.about_website), Modifier) {
-                context.openUrl(WEBSITE_URL)
-            },
-            AboutButton(
-                Icons.Filled.FavoriteBorder,
-                stringResource(R.string.about_credits),
-                opener(MainRoute.SETTINGS_CREDITS),
-            ) { onOpen(MainRoute.SETTINGS_CREDITS) },
-            AboutButton(
-                Icons.Filled.Gavel,
-                stringResource(R.string.about_license),
-                opener(MainRoute.SETTINGS_LICENSES),
-            ) { onOpen(MainRoute.SETTINGS_LICENSES) },
+private fun Modifier.headerArt(): Modifier {
+    val art = art(R.drawable.about_header_dark, R.drawable.about_header_light)
+    val onTV = LocalTVSettingsPage.current
+    return drawBehind {
+        val around = PAGE_SPACE.toPx()
+        val area = Rect(0f, -around, size.width, size.height + around)
+        val scale = minOf(area.height / art.height, size.width * MOST_ART_WIDTH / art.width)
+        val scaled = Size(art.width * scale, art.height * scale)
+        val place = Rect(area.center - Offset(scaled.width / 2, scaled.height / 2), scaled).intersect(area)
+        val from = Size(place.width / scale, place.height / scale)
+        drawIntoCanvas { it.saveLayer(area, Paint()) }
+        drawImage(
+            art,
+            srcOffset = IntOffset(((art.width - from.width) / 2).toInt(), ((art.height - from.height) / 2).toInt()),
+            srcSize = IntSize(from.width.toInt(), from.height.toInt()),
+            dstOffset = place.topLeft.round(),
+            dstSize = place.size.toIntSize(),
+            filterQuality = FilterQuality.Medium,
         )
-    BoxWithConstraints(modifier = Modifier.widthIn(max = MOST_BUTTONS)) {
-        val each = (maxWidth - BUTTON_SPACE * (buttons.size - 1)) / buttons.size
-        // In some languages the texts only fit under the icons.
-        val measurer = rememberTextMeasurer()
-        val style = MaterialTheme.typography.labelLarge
-        val longest = buttons.maxOf { measurer.measure(it.text, style, maxLines = 1).size.width }
-        val beside = with(LocalDensity.current) { longest.toDp() } + ICON + BUTTON_SPACE * 2 + 1.dp <= each
-        Row(horizontalArrangement = Arrangement.spacedBy(BUTTON_SPACE)) {
-            buttons.forEach { ButtonBox(it, beside, Modifier.weight(1f)) }
+        val fade =
+            Brush.verticalGradient(
+                0f to Color.Transparent,
+                ART_FADE to Color.Black,
+                1 - ART_FADE to Color.Black,
+                1f to Color.Transparent,
+                startY = place.top,
+                endY = place.bottom,
+            )
+        drawRect(fade, place.topLeft, place.size, blendMode = BlendMode.DstIn)
+        if (onTV) {
+            val weak = Color.Black.copy(alpha = ART_BEHIND_TEXTS)
+            val stops = arrayOf(0.2f to Color.Black, 0.3f to weak, 0.9f to weak, 1f to Color.Black)
+            val across = if (layoutDirection == LayoutDirection.Ltr) 0f to size.width else size.width to 0f
+            val behindTexts = Brush.horizontalGradient(*stops, startX = across.first, endX = across.second)
+            drawRect(behindTexts, place.topLeft, place.size, blendMode = BlendMode.DstIn)
         }
+        drawIntoCanvas { it.restore() }
+    }
+}
+
+/** The adaptive launcher icon's layers: only the middle two thirds of each layer show. */
+@Composable
+private fun AppIcon() {
+    Box(
+        modifier = Modifier.size(ICON_SIZE).clip(RoundedCornerShape(ICON_SIZE * 0.28f)),
+        contentAlignment = Alignment.Center,
+    ) {
+        Image(
+            painter = painterResource(R.mipmap.lemuroid_launcher_background),
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.requiredSize(ICON_SIZE * 1.5f),
+        )
+        Image(
+            painter = painterResource(R.drawable.lemuroid_launcher_foreground),
+            contentDescription = null,
+            modifier = Modifier.requiredSize(ICON_SIZE * 1.5f),
+        )
     }
 }
 
 @Composable
-private fun ButtonBox(
-    button: AboutButton,
-    beside: Boolean,
-    modifier: Modifier,
-) {
-    val colors = MaterialTheme.colorScheme
-    val onTV = LocalTVSettingsPage.current
-    val interaction = remember { MutableInteractionSource() }
-    val focused by interaction.collectIsFocusedAsState()
-    val chosen = onTV && focused
-    val content = if (chosen) colors.onPrimary else colors.onSurface
-    // The art's lines would make the texts hard to read.
-    val solid = colors.onSurface.copy(alpha = 0.08f).compositeOver(colors.background.copy(alpha = 0.85f))
-    val inside =
-        modifier
-            .then(button.modifier)
-            .clip(BUTTON_SHAPE)
-            .background(if (chosen) colors.primary else solid)
-            .border(1.dp, colors.onSurface.copy(alpha = if (chosen) 0f else 0.12f), BUTTON_SHAPE)
-            .clickable(interaction, if (onTV) null else LocalIndication.current, onClick = button.onClick)
-            .padding(horizontal = 6.dp, vertical = if (beside) 12.dp else 8.dp)
-    val icon = @Composable { Icon(button.icon, contentDescription = null, Modifier.size(ICON), tint = content) }
-    val style = MaterialTheme.typography.labelLarge.copy(color = content, textAlign = TextAlign.Center)
-    if (beside) {
-        Row(
-            modifier = inside,
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
-        ) {
-            icon()
-            Text(text = button.text, style = style, maxLines = 1)
-        }
-    } else {
-        Column(modifier = inside, horizontalAlignment = Alignment.CenterHorizontally) {
-            icon()
-            Spacer(modifier = Modifier.height(4.dp))
-            BasicText(
-                text = button.text,
-                style = style,
-                maxLines = 1,
-                autoSize = TextAutoSize.StepBased(minFontSize = 8.sp, maxFontSize = style.fontSize),
-            )
-        }
+private fun AboutTexts(align: TextAlign) {
+    val small = MaterialTheme.typography.bodyMedium
+    val color = MaterialTheme.colorScheme.onSurfaceVariant
+    Text(text = APP_NAME, style = MaterialTheme.typography.headlineSmall)
+    Spacer(modifier = Modifier.height(4.dp))
+    val version = stringResource(R.string.about_version, BuildConfig.VERSION_NAME)
+    val developer = stringResource(R.string.about_developer, DEVELOPER)
+    Text(text = version, style = small, color = color)
+    Text(text = developer, style = small, color = color)
+    Spacer(modifier = Modifier.height(if (LocalTVSettingsPage.current) 4.dp else 8.dp))
+    listOf(R.string.about_description, R.string.about_features).forEach {
+        Text(
+            text = stringResource(it),
+            style = small,
+            textAlign = align,
+            color = color,
+            modifier = Modifier.padding(vertical = 4.dp),
+        )
     }
 }
 
@@ -269,12 +238,15 @@ internal fun Context.openUrl(url: String) {
     }
 }
 
+/** Over and under the page's header. */
+private val PAGE_SPACE = 12.dp
+
+/** Of the header's width: more of its sides would be cut off. */
+private const val MOST_ART_WIDTH = 1.2f
+private const val ART_FADE = 0.15f
+private const val ART_BEHIND_TEXTS = 0.35f
+
 private const val APP_NAME = "NeoBandit"
 private const val DEVELOPER = "DCXZero"
-private const val WEBSITE_URL = "https://dcxzero.github.io/NeoBandit/"
-private val MOST_ICON = 260.dp
-private val MOST_BUTTONS = 720.dp
-private val BUTTON_SPACE = 10.dp
-private val BUTTON_SHAPE = RoundedCornerShape(8.dp)
-private val ICON = 20.dp
-private val SPACE = 16.dp
+private const val WEBSITE_URL = "https://dcxzero.github.io/NeoBandit"
+private val ICON_SIZE = 88.dp

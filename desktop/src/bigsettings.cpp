@@ -63,8 +63,7 @@ BigScreen::Page BigScreen::categoryPage(int chosen, Surface on) {
         case 3: return gamesPage(on);
         case 4: return controlsPage(on);
         case 5: return advancedPage();
-        case 6: return helpPage(on);
-        default: return aboutPage();
+        default: return helpPage(on);
     }
 }
 
@@ -794,20 +793,24 @@ BigScreen::Page BigScreen::statesSyncPage(Surface on) {
     return page;
 }
 
-// Help and About
+// Help
 
 BigScreen::Page BigScreen::helpPage(Surface on) {
     Page page {.title = tls("Help")};
-    const auto add = [&page](Row row, const char* description) {
-        row.detail = text(description).toStdString();
+    const auto add = [&page](Row row, const QString& description) {
+        row.detail = description.toStdString();
         page.rows.push_back(std::move(row));
     };
-    add(action(text("about_report_problem"), [] { QDesktopServices::openUrl(QUrl(PROBLEMS_PAGE)); }), "about_report_problem_description");
+    const auto address = [](const QString& name, const char* where) { return action(name, [where] { QDesktopServices::openUrl(QUrl(where)); }); };
+    add(address(text("about_report_bug"), PROBLEMS_PAGE), text("about_report_bug_description"));
+    add(address("Wiki", WIKI), text("about_wiki_description"));
+    add(address("GitHub", PROJECT_PAGE), text("about_github_description"));
     add(action(tl("Copy version info"), [this] {
         QGuiApplication::clipboard()->setText(versionReport(window.settings, window.gamepads, true));
         toast(tl("Copied"));
-    }), "about_copy_version_description");
-    add(link(tl("Show the log"), [this] { open(Surface::Popup, [this] { return logPage(); }); }), "about_log_description");
+    }), text("about_copy_version_description"));
+    if (hasFileManager()) add(action(tl("Show the log"), [this] { showInFolder(QString::fromStdString(window.data.logFile())); }), text("about_log_description"));
+    else add(link(tl("Show the log"), [this] { open(Surface::Popup, [this] { return logPage(); }); }), text("about_log_description"));
     add(link(tl("Emulated systems"), [this, on] {
         open(on, [this] {
             Page page {.title = tls("Emulated systems")};
@@ -823,20 +826,21 @@ BigScreen::Page BigScreen::helpPage(Surface on) {
             }
             return page;
         });
-    }), "about_systems_description");
+    }), text("about_systems_description"));
+    add(link(tl("Licenses"), [this] { open(Surface::Popup, [this] { return licensePage(); }); }), LICENSE_KINDS);
+    add(link(tl("About"), [this] { open(Surface::Popup, [this] { return aboutApp(); }); }), tl("Version %1").arg(APP_VERSION));
     return page;
 }
 
-/** As the window's. */
-BigScreen::Page BigScreen::aboutPage() {
-    Page page {.title = "NeoBandit", .subtitle = (tl("Version %1").arg(APP_VERSION) + '\n' + text("about_developer").arg("DCXZero")).toStdString(), .picture = "app", .about = true};
+/** As the window's About. */
+BigScreen::Page BigScreen::aboutApp() {
+    Page page {.title = "NeoBandit", .subtitle = (tl("Version %1").arg(APP_VERSION) + '\n' + text("about_developer").arg("DCXZero")).toStdString(), .picture = "app", .dialog = true};
     page.rows.push_back(note(text("about_description")));
     page.rows.back().strong = true;
     page.rows.push_back(note(text("about_features")));
+    page.rows.push_back(note(text("about_disclaimer")));
     page.rows.push_back(action(text("about_website"), [] { QDesktopServices::openUrl(QUrl(WEBSITE)); }, "website"));
     page.rows.push_back(action(tl("Credits"), [this] { open(Surface::Popup, [this] { return creditsPage(); }); }, "credits"));
-    page.rows.push_back(action(tl("Licenses"), [this] { open(Surface::Popup, [this] { return licensePage(); }); }, "license"));
-    page.rows.push_back(note(text("about_disclaimer")));
     return page;
 }
 
@@ -916,11 +920,14 @@ BigScreen::Page BigScreen::logPage() {
     constexpr int MOST_LINES = 200;
     Page page {.title = tls("Show the log")};
     const auto path = QString::fromStdString(window.data.logFile());
-    page.rows.push_back(action(tl("Show in its folder"), [path] { showInFolder(path); }, "open"));
     QFile file(path);
     if (!file.open(QIODevice::ReadOnly)) return page;
     auto lines = QString::fromUtf8(file.readAll()).split('\n', Qt::SkipEmptyParts);
     if (lines.size() > MOST_LINES) lines = lines.last(MOST_LINES);
+    page.rows.push_back(action(tl("Copy"), [this, text = lines.join('\n')] {
+        QGuiApplication::clipboard()->setText(text);
+        toast(tl("Copied"));
+    }, "copy"));
     std::ranges::reverse(lines);
     for (const auto& line : lines) page.rows.push_back(note(line.trimmed()));
     return page;

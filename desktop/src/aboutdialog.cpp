@@ -4,7 +4,6 @@
 
 #include <QCoreApplication>
 #include <QDesktopServices>
-#include <QDialog>
 #include <QDialogButtonBox>
 #include <QDir>
 #include <QFile>
@@ -13,7 +12,6 @@
 #include <QHeaderView>
 #include <QLabel>
 #include <QPainter>
-#include <QPainterPath>
 #include <QPlainTextEdit>
 #include <QPushButton>
 #include <QTabWidget>
@@ -21,8 +19,6 @@
 #include <QTreeWidget>
 #include <QUrl>
 #include <QVBoxLayout>
-
-#include <algorithm>
 
 #include "texts.h"
 #include "theme.h"
@@ -88,107 +84,85 @@ QTreeWidgetItem* addSection(QTreeWidget* tree, const QString& name) {
 } // namespace
 
 AboutPage::AboutPage() {
-    constexpr int ICON = 250, EDGE = 8, MOST_TEXT = 460;
     auto* picture = new QLabel;
+    const QPixmap raccoon(":/app.png");
     const auto ratio = devicePixelRatioF();
-    auto raccoon = QPixmap(":/app.png").scaled(QSize(ICON, ICON) * ratio, Qt::KeepAspectRatio, Qt::SmoothTransformation);
-    raccoon.setDevicePixelRatio(ratio);
-    picture->setPixmap(raccoon);
+    auto scaled = raccoon.scaled(QSize(210, 210) * ratio, Qt::KeepAspectRatio, Qt::SmoothTransformation);
+    scaled.setDevicePixelRatio(ratio);
+    picture->setPixmap(scaled);
 
-    auto* beside = new QWidget;
-    auto* texts = new QVBoxLayout(beside);
-    texts->setContentsMargins(0, 0, 0, 0);
-    texts->setSpacing(4);
-    int wide = 0;
-    const auto line = [&](const QString& text, bool quiet, double grow = 1) {
-        auto* label = paragraph(text);
-        auto font = label->font();
-        font.setPointSizeF(font.pointSizeF() * grow);
-        font.setBold(grow > 1);
-        label->setFont(font);
-        // By itself, a name in Latin letters is on the left in Arabic too.
-        if (isRightToLeft()) label->setAlignment(Qt::AlignRight | Qt::AlignAbsolute | Qt::AlignVCenter);
-        if (quiet) label->setForegroundRole(QPalette::PlaceholderText);
-        for (const auto& each : text.split('\n')) wide = std::max(wide, QFontMetrics(font).horizontalAdvance(each));
-        texts->addWidget(label);
-    };
-    line("NeoBandit", false, 2.2);
-    line(tl("Version %1").arg(APP_VERSION), true);
-    line(text("about_developer").arg("DCXZero"), true);
-    texts->addSpacing(10);
-    line(text("about_description"), false);
-    texts->addSpacing(10);
-    line(text("about_features"), true);
-    // As wide as its texts, for all of it to be in the middle.
-    beside->setFixedWidth(std::min(wide + 4, MOST_TEXT));
+    auto* name = new QLabel("NeoBandit");
+    auto font = name->font();
+    font.setPointSizeF(font.pointSizeF() * 2);
+    font.setBold(true);
+    name->setFont(font);
+    // By itself, a name in Latin letters is on the left in Arabic too.
+    if (isRightToLeft()) name->setAlignment(Qt::AlignRight | Qt::AlignAbsolute | Qt::AlignVCenter);
+    auto* texts = new QVBoxLayout;
+    texts->setSpacing(10);
+    texts->addStretch();
+    texts->addWidget(name);
+    auto* version = paragraph(tl("Version %1").arg(APP_VERSION) + '\n' + text("about_developer").arg("DCXZero"));
+    version->setForegroundRole(QPalette::PlaceholderText);
+    texts->addWidget(version);
+    texts->addWidget(paragraph(text("about_description")));
+    texts->addWidget(paragraph(text("about_features")));
+    auto* disclaimer = paragraph(text("about_disclaimer"));
+    disclaimer->setForegroundRole(QPalette::PlaceholderText);
+    texts->addWidget(disclaimer);
+    texts->addStretch();
 
     auto* top = new QHBoxLayout;
-    top->setSpacing(36);
-    top->addStretch();
-    top->addWidget(picture);
-    top->addWidget(beside, 0, Qt::AlignVCenter);
-    top->addStretch();
+    top->setSpacing(28);
+    top->addWidget(picture, 0, Qt::AlignCenter);
+    top->addLayout(texts, 1);
+    // Away from the lines of the art.
+    top->addSpacing(28);
 
-    auto* bottom = new QHBoxLayout;
-    bottom->setSpacing(10);
+    bottom = new QHBoxLayout;
     const auto button = [&](const QString& iconName, const QString& text, auto does) {
         auto* made = new QPushButton(text);
         made->setIcon(icon(iconName));
         made->setAutoDefault(false);
         connect(made, &QPushButton::clicked, this, does);
-        bottom->addWidget(made, 1);
+        bottom->addWidget(made);
     };
     button("website", text("about_website"), [] { QDesktopServices::openUrl(QUrl(WEBSITE)); });
     button("credits", tl("Credits"), [this] { showCredits(); });
-    button("license", tl("Licenses"), [this] { showLicenses(); });
+    bottom->addStretch();
 
-    auto* disclaimer = paragraph(text("about_disclaimer"));
-    disclaimer->setForegroundRole(QPalette::PlaceholderText);
-    disclaimer->setAlignment(Qt::AlignCenter);
-    auto font = disclaimer->font();
-    font.setPointSizeF(font.pointSizeF() * 0.9);
-    disclaimer->setFont(font);
-
-    auto* all = new QWidget;
-    auto* layout = new QVBoxLayout(all);
-    layout->setContentsMargins(EDGE, EDGE, EDGE, 0);
-    layout->setSpacing(12);
+    auto* layout = new QVBoxLayout(this);
+    layout->setContentsMargins(0, 0, 0, 0);
+    layout->setSpacing(20);
     layout->addLayout(top, 1);
     layout->addLayout(bottom);
-    layout->addWidget(disclaimer);
-    add(all);
 }
 
-void AboutPage::paintEvent(QPaintEvent* event) {
-    Card::paintEvent(event);
+void AboutPage::addButton(QWidget* button) { bottom->addWidget(button); }
+
+AboutDialog::AboutDialog(QWidget* parent) : QDialog(parent) {
+    setWindowTitle(tl("About NeoBandit"));
+    auto* page = new AboutPage;
+    auto* closeButton = new QPushButton(tl("Close"));
+    connect(closeButton, &QPushButton::clicked, this, &QDialog::close);
+    page->addButton(closeButton);
+    closeButton->setDefault(true);
+    auto* layout = new QVBoxLayout(this);
+    layout->setContentsMargins(24, 24, 24, 18);
+    layout->addWidget(page);
+    setMinimumSize(660, 390);
+    resize(minimumSize());
+}
+
+void AboutDialog::paintEvent(QPaintEvent*) {
     const bool dark = palette().color(QPalette::Window).lightness() < 128;
-    // Inside the card's line.
-    const auto place = QRectF(rect()).adjusted(1, 1, -1, -1);
-    const auto wanted = (place.size() * devicePixelRatioF()).toSize();
+    const auto wanted = (QSizeF(size()) * devicePixelRatioF()).toSize();
     if (art.size() != wanted || isDark != dark) {
         const auto scaled = QImage(dark ? ":/about/window-dark.png" : ":/about/window-light.png").scaled(wanted, Qt::KeepAspectRatioByExpanding, Qt::SmoothTransformation);
         art = QPixmap::fromImage(scaled.copy(QRect({(scaled.width() - wanted.width()) / 2, (scaled.height() - wanted.height()) / 2}, wanted)));
         isDark = dark;
     }
-    QPainter painter(this);
-    QPainterPath shape;
-    shape.addRoundedRect(place, 9, 9);
-    painter.setRenderHint(QPainter::Antialiasing);
-    painter.setClipPath(shape);
-    painter.drawPixmap(place, art, art.rect());
-}
-
-void AboutPage::showLicenses() {
-    auto* tabs = new QTabWidget;
-    const auto add = [&](const QString& name, const QString& file) {
-        auto* shown = new QPlainTextEdit(resource(file));
-        shown->setReadOnly(true);
-        shown->setFont(QFontDatabase::systemFont(QFontDatabase::FixedFont));
-        tabs->addTab(shown, name);
-    };
-    add("NeoBandit", ":/data/COPYING");
-    add(tl("Third-party licenses"), othersLicenses());
-    showWindow(this, tl("Licenses"), tabs, {860, 640});
+    QPainter(this).drawPixmap(rect(), art);
 }
 
 void AboutPage::showCredits() {
@@ -220,6 +194,19 @@ void AboutPage::showCredits() {
 }
 
 QString othersLicenses() { return QCoreApplication::applicationDirPath() + "/THIRD-PARTY-LICENSES.txt"; }
+
+void showLicenses(QWidget* parent) {
+    auto* tabs = new QTabWidget;
+    const auto add = [&](const QString& name, const QString& file) {
+        auto* shown = new QPlainTextEdit(resource(file));
+        shown->setReadOnly(true);
+        shown->setFont(QFontDatabase::systemFont(QFontDatabase::FixedFont));
+        tabs->addTab(shown, name);
+    };
+    add("NeoBandit", ":/data/COPYING");
+    add(tl("Third-party licenses"), othersLicenses());
+    showWindow(parent, tl("Licenses"), tabs, {860, 640});
+}
 
 void showSystems(QWidget* parent, const DataFolder& data) {
     auto* tree = sectionList({tl("System"), tl("Core"), {}});

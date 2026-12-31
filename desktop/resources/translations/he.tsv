@@ -1,7 +1,6 @@
 Undo	ביטול פעולה
 Redo	ביצוע מחדש
 Cut	גזירה
-Copy	העתקה
 Paste	הדבקה
 Delete	מחיקה
 Select All	בחירת הכול
@@ -410,5 +409,5 @@ Load	טען
 Add another	הוספת עוד אחד
 Back (hold)	חזרה (לחיצה ארוכה)
 License	רישיון
-Report	דיווח
 Show	הצגה
+About NeoBandit	אודות NeoBandit

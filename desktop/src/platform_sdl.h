@@ -17,6 +17,8 @@ void keepScreenOn(bool on, unsigned long long window);
 
 /** Opens the file's folder with the file selected. */
 void showInFolder(const QString& path);
+/** False in the Steam Deck's gaming mode: a folder would open where nobody sees it. */
+bool hasFileManager();
 
 void logLine(const std::string& text);
 

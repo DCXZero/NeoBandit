@@ -4,7 +4,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.HelpOutline
 import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.filled.Build
-import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.SportsEsports
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.filled.Tv
@@ -81,15 +80,8 @@ fun SettingsScreen(
                 navController,
                 MainRoute.SETTINGS_HELP,
                 Icons.AutoMirrored.Filled.HelpOutline,
-                R.string.about_report_problem,
-                R.string.about_log,
-                R.string.about_systems,
-            )
-            Category(
-                navController,
-                MainRoute.SETTINGS_ABOUT,
-                Icons.Filled.Info,
-                R.string.settings_description_about,
+                R.string.about_report_bug,
+                R.string.settings_title_about,
             )
         }
     }

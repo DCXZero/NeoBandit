@@ -138,7 +138,7 @@ enum class MainRoute(
     SETTINGS_ABOUT(
         route = "settings/about",
         titleId = R.string.settings_title_about,
-        parent = SETTINGS,
+        parent = SETTINGS_HELP,
         showBottomNavigation = false,
     ),
     SETTINGS_CREDITS(
@@ -150,7 +150,7 @@ enum class MainRoute(
     SETTINGS_LICENSES(
         route = "settings/licenses",
         titleId = R.string.about_license,
-        parent = SETTINGS_ABOUT,
+        parent = SETTINGS_HELP,
         showBottomNavigation = false,
     ),
     SETTINGS_ARTWORK(

@@ -174,6 +174,8 @@ void openLog(const std::string& path) {
 
 void closeLog() { logLine(CLOSED); }
 
+bool hasFileManager() { return qEnvironmentVariable("XDG_CURRENT_DESKTOP") != "gamescope"; }
+
 void showInFolder(const QString& path) {
     const auto openFolder = [path] { QDesktopServices::openUrl(QUrl::fromLocalFile(QFileInfo(path).absolutePath())); };
 #ifdef _WIN32

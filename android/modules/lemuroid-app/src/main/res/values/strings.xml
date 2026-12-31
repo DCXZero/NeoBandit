@@ -392,16 +392,20 @@
     <string name="video_filter_only_for_system">Only for %1$s</string>
     <string name="settings_title_volume">Volume</string>
     <string name="settings_title_about">About</string>
-    <string name="settings_description_about">Version, credits and licenses</string>
     <string name="about_version">Version %1$s</string>
     <string name="about_developer">By %1$s</string>
     <string name="about_description">Multi-system game emulator.\nLight, fast, feature-rich, easy to use.\n30+ systems in one app.</string>
     <string name="about_features">Save states, cheats, fast-forward, video filters.\nFree and open source. No ads, no tracking.</string>
     <string name="about_disclaimer">Not affiliated with the makers of the systems it emulates. Their names are trademarks of their owners. No games or BIOS files are included.</string>
     <string name="about_website">Website</string>
-    <string name="about_report_problem">Report a problem</string>
-    <string name="about_report_problem_description">Open an issue on GitHub</string>
+    <string name="about_report_bug">Report a bug</string>
+    <string name="about_report_bug_description">Open an issue on GitHub</string>
+    <string name="about_wiki" translatable="false">Wiki</string>
+    <string name="about_wiki_description">How to use NeoBandit</string>
+    <string name="about_github" translatable="false">GitHub</string>
+    <string name="about_github_description">The source code</string>
     <string name="about_credits">Credits</string>
+    <string name="about_credits_description">Lemuroid, libretro and the emulator cores</string>
     <string name="about_licenses">Third-party licenses</string>
     <string name="about_cores">Emulator cores</string>
     <string name="settings_title_half_frame_rate">30 FPS mode</string>
@@ -625,6 +629,7 @@
     <string name="about_copied">Copied</string>
     <string name="about_log">Show the log</string>
     <string name="about_log_description">What the app did, to add to your report</string>
+    <string name="about_copy">Copy</string>
     <string name="about_share">Share</string>
     <string name="about_systems">Emulated systems</string>
     <string name="about_systems_description">Each system with its core</string>

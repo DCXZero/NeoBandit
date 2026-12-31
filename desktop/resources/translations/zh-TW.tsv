@@ -1,7 +1,6 @@
 Undo	復原
 Redo	重做
 Cut	剪下
-Copy	複製
 Paste	貼上
 Delete	刪除
 Select All	全選
@@ -410,5 +409,5 @@ Load	讀取進度
 Add another	再新增一個
 Back (hold)	返回（長按）
 License	授權條款
-Report	回報
 Show	顯示
+About NeoBandit	關於 NeoBandit

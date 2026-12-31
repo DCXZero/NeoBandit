@@ -1,7 +1,6 @@
 Undo	Rückgängig
 Redo	Wiederholen
 Cut	Ausschneiden
-Copy	Kopieren
 Paste	Einfügen
 Delete	Löschen
 Select All	Alles auswählen
@@ -410,5 +409,5 @@ Load	Laden
 Add another	Weitere hinzufügen
 Back (hold)	Zurück (halten)
 License	Lizenz
-Report	Melden
 Show	Anzeigen
+About NeoBandit	Über NeoBandit

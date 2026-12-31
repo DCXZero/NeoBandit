@@ -1,7 +1,6 @@
 Undo	撤销
 Redo	重做
 Cut	剪切
-Copy	复制
 Paste	粘贴
 Delete	删除
 Select All	全选
@@ -410,5 +409,5 @@ Load	载入
 Add another	再添加一个
 Back (hold)	返回（长按）
 License	许可证
-Report	报告
 Show	显示
+About NeoBandit	关于 NeoBandit

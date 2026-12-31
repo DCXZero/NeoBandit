@@ -1,7 +1,6 @@
 Undo	元に戻す
 Redo	やり直す
 Cut	切り取り
-Copy	コピー
 Paste	貼り付け
 Delete	削除
 Select All	すべて選択
@@ -410,5 +409,5 @@ Load	読み込み
 Add another	もう1つ追加
 Back (hold)	戻る (長押し)
 License	ライセンス
-Report	報告
 Show	表示
+About NeoBandit	NeoBandit について

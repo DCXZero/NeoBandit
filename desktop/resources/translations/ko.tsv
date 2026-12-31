@@ -1,7 +1,6 @@
 Undo	실행 취소
 Redo	다시 실행
 Cut	잘라내기
-Copy	복사
 Paste	붙여넣기
 Delete	삭제
 Select All	모두 선택
@@ -410,5 +409,5 @@ Load	불러오기
 Add another	하나 더 추가
 Back (hold)	뒤로 (길게 누르기)
 License	라이선스
-Report	신고
 Show	보기
+About NeoBandit	NeoBandit 정보

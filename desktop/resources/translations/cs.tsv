@@ -1,7 +1,6 @@
 Undo	Zpět
 Redo	Znovu
 Cut	Vyjmout
-Copy	Kopírovat
 Paste	Vložit
 Delete	Smazat
 Select All	Vybrat vše
@@ -410,5 +409,5 @@ Load	Načíst
 Add another	Přidat další
 Back (hold)	Zpět (podržet)
 License	Licence
-Report	Nahlásit
 Show	Zobrazit
+About NeoBandit	O aplikaci NeoBandit

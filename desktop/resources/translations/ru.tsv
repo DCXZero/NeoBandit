@@ -1,7 +1,6 @@
 Undo	Отменить
 Redo	Повторить
 Cut	Вырезать
-Copy	Копировать
 Paste	Вставить
 Delete	Удалить
 Select All	Выделить всё
@@ -410,5 +409,5 @@ Load	Загрузить
 Add another	Добавить ещё
 Back (hold)	Назад (удерживать)
 License	Лицензия
-Report	Сообщить
 Show	Показать
+About NeoBandit	О NeoBandit

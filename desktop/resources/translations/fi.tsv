@@ -1,7 +1,6 @@
 Undo	Kumoa
 Redo	Tee uudelleen
 Cut	Leikkaa
-Copy	Kopioi
 Paste	Liitä
 Delete	Poista
 Select All	Valitse kaikki
@@ -410,5 +409,5 @@ Load	Lataa
 Add another	Lisää toinen
 Back (hold)	Takaisin (pidä painettuna)
 License	Lisenssi
-Report	Ilmoita
 Show	Näytä
+About NeoBandit	Tietoja NeoBanditista

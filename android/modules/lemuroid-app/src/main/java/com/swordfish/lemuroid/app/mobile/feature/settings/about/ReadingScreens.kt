@@ -14,6 +14,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.Share
@@ -54,19 +55,26 @@ fun LogScreen(modifier: Modifier = Modifier) {
     val scope = rememberCoroutineScope()
     val lines by loaded(emptyList()) { readLog() }
     ReadingList(modifier) {
-        // A TV has nothing to share it with.
         if (lines.isNotEmpty()) {
+            // With the version info: they belong together in a report.
+            val report =
+                suspend {
+                    VersionReport.create(context) + "\n\n" + lines.joinToString("\n").takeLast(MOST_SHARED)
+                }
             item {
+                LemuroidSettingsMenuLink(
+                    icon = { Icon(Icons.Filled.ContentCopy, contentDescription = null) },
+                    title = { Text(text = stringResource(R.string.about_copy)) },
+                    onClick = { scope.launch { context.copy(report()) } },
+                )
+            }
+            item {
+                // A TV has nothing to share it with.
                 if (LocalTVSettingsPage.current) return@item
                 LemuroidSettingsMenuLink(
                     icon = { Icon(Icons.Filled.Share, contentDescription = null) },
                     title = { Text(text = stringResource(R.string.about_share)) },
-                    onClick = {
-                        scope.launch {
-                            val log = lines.joinToString("\n").takeLast(MOST_SHARED)
-                            context.share(VersionReport.create(context) + "\n\n" + log)
-                        }
-                    },
+                    onClick = { scope.launch { context.share(report()) } },
                 )
             }
         }

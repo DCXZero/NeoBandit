@@ -328,7 +328,6 @@ private:
     void drawSystems(const Box& area);
     void drawSearch(const Box& area);
     void drawSettings(const Box& area);
-    void drawAbout(const Box& panel, PageView& view, bool active);
     void drawPage(const Box& area, PageView& view, bool active);
     /** Over [area]: the page's gamepad. Returns what's left for the rows. */
     Box drawGamepad(const Box& area, PageView& view);

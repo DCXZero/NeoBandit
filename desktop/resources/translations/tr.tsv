@@ -1,7 +1,6 @@
 Undo	Geri al
 Redo	Yinele
 Cut	Kes
-Copy	Kopyala
 Paste	Yapıştır
 Delete	Sil
 Select All	Tümünü seç
@@ -410,5 +409,5 @@ Load	Yükle
 Add another	Bir tane daha ekle
 Back (hold)	Geri (basılı tut)
 License	Lisans
-Report	Bildir
 Show	Göster
+About NeoBandit	NeoBandit hakkında

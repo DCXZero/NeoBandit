@@ -1,7 +1,6 @@
 Undo	Deshacer
 Redo	Rehacer
 Cut	Cortar
-Copy	Copiar
 Paste	Pegar
 Delete	Borrar
 Select All	Seleccionar todo
@@ -410,5 +409,5 @@ Load	Cargar
 Add another	Añadir otro
 Back (hold)	Atrás (mantener pulsado)
 License	Licencia
-Report	Informar
 Show	Mostrar
+About NeoBandit	Acerca de NeoBandit

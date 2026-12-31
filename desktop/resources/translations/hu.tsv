@@ -1,7 +1,6 @@
 Undo	Visszavonás
 Redo	Újra
 Cut	Kivágás
-Copy	Másolás
 Paste	Beillesztés
 Delete	Törlés
 Select All	Összes kijelölése
@@ -410,5 +409,5 @@ Load	Betöltés
 Add another	Még egy hozzáadása
 Back (hold)	Vissza (nyomva tartva)
 License	Licenc
-Report	Jelentés
 Show	Mutat
+About NeoBandit	A NeoBandit névjegye

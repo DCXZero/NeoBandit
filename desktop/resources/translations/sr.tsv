@@ -1,7 +1,6 @@
 Undo	Опозови
 Redo	Понови
 Cut	Исеци
-Copy	Копирај
 Paste	Налепи
 Delete	Избриши
 Select All	Изабери све
@@ -410,5 +409,5 @@ Load	Учитај
 Add another	Додај још један
 Back (hold)	Назад (задржите)
 License	Лиценца
-Report	Пријави
 Show	Прикажи
+About NeoBandit	О програму NeoBandit

@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -46,7 +47,6 @@ import androidx.compose.material.icons.filled.CloudSync
 import androidx.compose.material.icons.filled.Contrast
 import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.DeleteForever
-import androidx.compose.material.icons.filled.Description
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.FastForward
 import androidx.compose.material.icons.filled.Folder
@@ -54,7 +54,6 @@ import androidx.compose.material.icons.filled.Gamepad
 import androidx.compose.material.icons.filled.Gradient
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Image
-import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.Memory
 import androidx.compose.material.icons.filled.Palette
@@ -123,6 +122,7 @@ import com.swordfish.lemuroid.app.mobile.feature.main.AppUpdateRequests
 import com.swordfish.lemuroid.app.mobile.feature.main.MainRoute
 import com.swordfish.lemuroid.app.mobile.feature.settings.SettingsManager
 import com.swordfish.lemuroid.app.mobile.feature.settings.about.HelpAction
+import com.swordfish.lemuroid.app.mobile.feature.settings.about.HelpPage
 import com.swordfish.lemuroid.app.mobile.feature.settings.general.FactoryResetDialog
 import com.swordfish.lemuroid.app.mobile.feature.settings.general.FactoryResetWarning
 import com.swordfish.lemuroid.app.mobile.feature.settings.general.ImportSavesDialog
@@ -168,8 +168,6 @@ import com.swordfish.lemuroid.lib.R as SharedR
 private enum class TVSettingsCategory(
     val label: Int,
     val icon: ImageVector,
-    /** What it shows, instead of rows. */
-    val page: MainRoute? = null,
 ) {
     GENERAL(R.string.settings_category_general, Icons.Filled.Tune),
     LIBRARY(R.string.settings_category_library, Icons.Filled.Apps),
@@ -178,7 +176,6 @@ private enum class TVSettingsCategory(
     CONTROLS(R.string.settings_category_controls, Icons.Filled.SportsEsports),
     ADVANCED(R.string.settings_category_advanced, Icons.Filled.Build),
     HELP(R.string.settings_category_help, Icons.AutoMirrored.Filled.HelpOutline),
-    ABOUT(R.string.settings_title_about, Icons.Filled.Info, MainRoute.SETTINGS_ABOUT),
 }
 
 /** A setting with a few options, chosen in a dialog. */
@@ -280,11 +277,8 @@ internal fun SettingsScreen(
                 key(category) {
                     val rows = rememberLazyListState()
                     val open = pages.open
-                    val page = category.page
                     if (open != null) {
-                        OpenedPage(open, actions, pages::close)
-                    } else if (page != null) {
-                        SettingsPage(page, actions, onClose = {}, pages)
+                        OpenedPage(open, actions, pages)
                     } else {
                         val onReset = {
                             actions.pages.settingsInteractor.resetAllSettings()
@@ -471,12 +465,17 @@ private fun LazyListScope.settingsRows(
                     pages,
                     MainRoute.SETTINGS_BIOS,
                     Icons.Filled.Memory,
-                    R.string.settings_description_display_bios_info,
+                    stringResource(R.string.settings_description_display_bios_info),
                 )
             }
             heading(R.string.settings_category_downloads)
             item("downloads") {
-                PageRow(pages, MainRoute.SETTINGS_DOWNLOADS, Icons.Filled.Download, R.string.downloads_description)
+                PageRow(
+                    pages,
+                    MainRoute.SETTINGS_DOWNLOADS,
+                    Icons.Filled.Download,
+                    stringResource(R.string.downloads_description),
+                )
             }
             heading(R.string.settings_category_artwork)
             item("artwork") {
@@ -499,7 +498,7 @@ private fun LazyListScope.settingsRows(
                     pages,
                     MainRoute.SETTINGS_ARTWORK,
                     Icons.Filled.PhotoLibrary,
-                    R.string.settings_description_artwork_per_system,
+                    stringResource(R.string.settings_description_artwork_per_system),
                 )
             }
             if (TVHelper.canPickFolders(actions.appContext)) {
@@ -639,7 +638,7 @@ private fun LazyListScope.settingsRows(
                         pages,
                         MainRoute.SETTINGS_SAVE_SYNC,
                         Icons.Filled.Cloud,
-                        R.string.settings_description_save_sync,
+                        stringResource(R.string.settings_description_save_sync),
                     )
                 }
             }
@@ -666,7 +665,7 @@ private fun LazyListScope.settingsRows(
                     pages,
                     MainRoute.SETTINGS_CORES,
                     Icons.Filled.Settings,
-                    R.string.settings_description_core_settings,
+                    stringResource(R.string.settings_description_core_settings),
                 )
             }
         }
@@ -678,7 +677,7 @@ private fun LazyListScope.settingsRows(
                     pages,
                     MainRoute.SETTINGS_INPUT_DEVICES,
                     Icons.Filled.Gamepad,
-                    R.string.settings_description_gamepad_settings,
+                    stringResource(R.string.settings_description_gamepad_settings),
                 )
             }
             item("rumble") {
@@ -706,23 +705,9 @@ private fun LazyListScope.settingsRows(
         }
 
         TVSettingsCategory.HELP -> {
-            item("report") { HelpRow(HelpAction.REPORT) }
-            item("copy") { HelpRow(HelpAction.COPY_VERSION) }
-            item("log") {
-                PageRow(pages, MainRoute.SETTINGS_LOG, Icons.Filled.Description, R.string.about_log_description)
-            }
-            item("systems") {
-                PageRow(
-                    pages,
-                    MainRoute.SETTINGS_SYSTEMS,
-                    Icons.Filled.VideogameAsset,
-                    R.string.about_systems_description,
-                )
-            }
+            items(HelpAction.entries) { HelpRow(it) }
+            items(HelpPage.entries) { PageRow(pages, it.route, it.icon, it.description()) }
         }
-
-        // Only a page.
-        TVSettingsCategory.ABOUT -> {}
     }
 }
 

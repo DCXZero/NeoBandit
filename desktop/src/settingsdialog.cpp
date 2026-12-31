@@ -53,6 +53,7 @@
 #include "theme.h"
 #include "graphicsapi.h"
 #include "translate.h"
+#include "updates.h"
 #include "versionreport.h"
 
 namespace catalog = lemuroid::catalog;
@@ -134,7 +135,6 @@ SettingsDialog::SettingsDialog(Settings& settings, const DataFolder& data, Drive
     add(tl("Controls"), &SettingsDialog::controlsPage);
     add(text("settings_category_advanced"), &SettingsDialog::advancedPage);
     add(tl("Help"), &SettingsDialog::helpPage);
-    add(text("settings_title_about"), &SettingsDialog::aboutPage);
     connect(names, &QListWidget::currentRowChanged, this, &SettingsDialog::openPage);
     names->setFixedWidth(std::max(150, names->sizeHintForColumn(0) + 12));
 
@@ -189,8 +189,6 @@ void SettingsDialog::openPage(int row) {
 }
 
 void SettingsDialog::showControls() { names->setCurrentRow(controlsRow); }
-
-void SettingsDialog::showAbout() { names->setCurrentRow(names->count() - 1); }
 
 void SettingsDialog::showCores() { names->setCurrentRow(coresRow); }
 
@@ -545,30 +543,35 @@ QWidget* SettingsDialog::drivePage() {
 
 QWidget* SettingsDialog::helpPage() {
     auto* help = new Card;
-    std::vector<QPushButton*> all;
+    std::vector<QPushButton*> buttons;
     const auto add = [&](const QString& name, const QString& description, const QString& button, auto does) {
-        auto* made = all.emplace_back(plainButton(button));
+        auto* made = buttons.emplace_back(plainButton(button));
         connect(made, &QPushButton::clicked, this, does);
         help->row(name, description, made);
     };
-    add(text("about_report_problem"), text("about_report_problem_description"), tl("Report"), [] { QDesktopServices::openUrl(QUrl(PROBLEMS_PAGE)); });
+    const auto link = [&](const QString& name, const QString& description, const char* address) {
+        add(name, description, tl("Open"), [address] { QDesktopServices::openUrl(QUrl(address)); });
+    };
+    link(text("about_report_bug"), text("about_report_bug_description"), PROBLEMS_PAGE);
+    link("Wiki", text("about_wiki_description"), WIKI);
+    link("GitHub", text("about_github_description"), PROJECT_PAGE);
     add(tl("Copy version info"), text("about_copy_version_description"), tl("Copy"), [this] {
         QGuiApplication::clipboard()->setText(versionReport(settings, gamepads, false));
         mention(tl("Copied"));
     });
     add(tl("Show the log"), text("about_log_description"), tl("Show"), [this] { showInFolder(QString::fromStdString(data.logFile())); });
     add(tl("Emulated systems"), text("about_systems_description"), tl("Show"), [this] { showSystems(this, data); });
+    add(tl("Licenses"), LICENSE_KINDS, tl("Show"), [this] { showLicenses(this); });
+    add(text("settings_title_about"), tl("Version %1").arg(APP_VERSION), tl("Show"), [this] { AboutDialog(this).exec(); });
     int wide = 110;
-    for (const auto* each : all) wide = std::max(wide, each->sizeHint().width());
-    for (auto* each : all) each->setFixedWidth(wide);
-    auto* page = new QWidget;
-    auto* layout = pageLayout(page);
+    for (const auto* each : buttons) wide = std::max(wide, each->sizeHint().width());
+    for (auto* each : buttons) each->setFixedWidth(wide);
+    auto* all = new QWidget;
+    auto* layout = pageLayout(all);
     layout->addWidget(help);
     layout->addStretch();
-    return scrolling(page);
+    return scrolling(all);
 }
-
-QWidget* SettingsDialog::aboutPage() { return scrolling(new AboutPage); }
 
 QWidget* SettingsDialog::gamesPage() {
     auto* fast = new Card(tl("Fast-forward"));

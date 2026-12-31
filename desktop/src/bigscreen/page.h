@@ -108,7 +108,7 @@ struct Setup {
 
 struct Page {
     std::string title = {}, subtitle = {};
-    /** Next to its title: a picture's name, and that of another for when there isn't one. */
+    /** Next to its title, or in the band at a dialog's top: a picture's name, and that of another for when there isn't one. */
     std::string picture = {}, otherPicture = {};
     std::vector<Row> rows = {};
     /** The row to start on; -1: where it was, or the first. */
@@ -122,8 +122,6 @@ struct Page {
     bool wide = false;
     /** A question or some news: its rows are buttons side by side, under its notes. */
     bool dialog = false;
-    /** What the app is, over the whole panel: its picture, name and notes, its buttons at the bottom, and the last note under them. */
-    bool about = false;
     /** The app is busy: the loading animation, under its title. */
     bool busy = false;
     /** With how much is done of what goes on (setActivity()). */
