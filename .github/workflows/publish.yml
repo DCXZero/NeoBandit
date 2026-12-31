@@ -1,12 +1,16 @@
-# NeoBandit: builds and attaches the APKs when a GitHub release is published (tag "1.1.0" or
-# "v1.1.0"). It can also be run by hand (Actions > Publish > Run workflow) for an existing release.
+# NeoBandit: builds and attaches every file of a release (Android, Windows and Linux) when it's published on GitHub
+# (tag "1.1.0" or "v1.1.0"). It can also be run by hand (Actions > Publish > Run workflow) for an existing release.
+# The files come together at the end, about an hour later if Qt has to be built. Publish it as a pre-release and untick
+# that once they're there: until then the apps and the "latest" links don't see it.
 # Needs these repository secrets (Settings > Secrets and variables > Actions):
 #   RELEASE_KEYSTORE_BASE64   the release keystore file, base64-encoded
 #   RELEASE_KEYSTORE_PASSWORD, RELEASE_KEY_ALIAS, RELEASE_KEY_PASSWORD
 # And for Google Drive sync in the APKs (a "TVs and Limited Input devices" OAuth client):
 #   GOOGLE_TV_CLIENT_ID, GOOGLE_TV_CLIENT_SECRET
-# The release gets one APK per processor type, with the changelog of that version as its description. The Play bundle (.aab) is kept as a
-# workflow artifact for uploading to Google Play by hand.
+# And for Google Drive sync on Windows and Linux (a "Desktop app" OAuth client):
+#   GOOGLE_DESKTOP_CLIENT_ID, GOOGLE_DESKTOP_CLIENT_SECRET
+# The description is .github/releases/VERSION.md, or Android's changelog of that version without one. The Play bundle
+# (.aab) is kept as a workflow artifact for uploading to Google Play by hand.
 name: Publish
 
 on:
@@ -18,7 +22,7 @@ on:
         description: "Tag of the existing release (e.g. v1.1.0)"
         required: true
       play_bundle_only:
-        description: "Only rebuild the Play bundle (leave the release's APKs as they are)"
+        description: "Only rebuild the Play bundle (leave the release's files as they are)"
         type: boolean
         default: false
 
@@ -29,14 +33,31 @@ permissions:
   contents: write
 
 jobs:
-  publish:
-    name: Build and publish
+  desktop:
+    name: Windows and Linux
+    if: ${{ !inputs.play_bundle_only }}
+    permissions:
+      contents: read
+    uses: ./.github/workflows/desktop.yml
+    with:
+      release: true
+      ref: ${{ github.event.release.tag_name || inputs.tag }}
+    secrets: inherit
+
+  android:
+    name: Android
     runs-on: ubuntu-latest
 
     steps:
       - uses: actions/checkout@v5
         with:
           ref: ${{ env.TAG }}
+
+      # The apps compare them to know of an update.
+      - name: Check that the tag is the app's version
+        run: |
+          version=$(grep -oP 'versionName = "\K[^"]+' android/modules/lemuroid-app/build.gradle.kts)
+          if [ "${TAG#v}" != "$version" ]; then echo "::error::The tag is $TAG and the app $version"; exit 1; fi
 
       - name: Fetch LibretroDroid dependencies
         run: |
@@ -83,18 +104,14 @@ jobs:
           ./gradlew -Dorg.gradle.jvmargs="-Xmx6g -Dfile.encoding=UTF-8" assembleFreeDynamicRelease bundlePlayDynamicRelease
 
       - name: Collect files
-        id: files
         run: |
           version="${TAG#v}"
-          echo "version=$version" >> "$GITHUB_OUTPUT"
-          code=$(grep -oP 'versionCode = \K[0-9]+' android/modules/lemuroid-app/build.gradle.kts)
           out=android/modules/lemuroid-app/build/outputs
           mkdir release
           scripts/split-apk-by-abi.sh "$out/apk/freeDynamic/release/lemuroid-app-free-dynamic-release.apk" \
             "release/neobandit-$version" "$RUNNER_TEMP/release.jks" \
             "${{ secrets.RELEASE_KEYSTORE_PASSWORD }}" "${{ secrets.RELEASE_KEY_ALIAS }}" "${{ secrets.RELEASE_KEY_PASSWORD }}"
           cp "$out/bundle/playDynamicRelease/lemuroid-app-play-dynamic-release.aab" "neobandit-$version.aab"
-          echo "changelog=fastlane/metadata/android/en-US/changelogs/$code.txt" >> "$GITHUB_OUTPUT"
 
       - name: Keep the Play bundle
         uses: actions/upload-artifact@v7
@@ -114,11 +131,49 @@ jobs:
           draft: true
           files: "*.aab"
 
-      - name: Create the release
+      - name: Keep the APKs
         if: ${{ !inputs.play_bundle_only }}
+        uses: actions/upload-artifact@v7
+        with:
+          retention-days: 30
+          name: neobandit-android
+          path: release/*.apk
+
+  release:
+    name: Add the files to the release
+    needs: [android, desktop]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ env.TAG }}
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: neobandit-*
+          merge-multiple: true
+          path: release
+
+      - name: Check the files and write the description
+        id: files
+        run: |
+          version="${TAG#v}"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          for file in neobandit-$version-{arm64-v8a,armeabi-v7a,x86_64,x86}.apk NeoBandit-windows-setup.exe neobandit-windows.zip NeoBandit-linux-x86_64.AppImage neobandit-linux.tar.xz; do
+            test -s "release/$file" || { echo "::error::No $file"; exit 1; }
+          done
+          ls -l release
+          notes=".github/releases/$version.md"
+          if [ ! -f "$notes" ]; then
+            code=$(grep -oP 'versionCode = \K[0-9]+' android/modules/lemuroid-app/build.gradle.kts)
+            notes="fastlane/metadata/android/en-US/changelogs/$code.txt"
+          fi
+          echo "notes=$notes" >> "$GITHUB_OUTPUT"
+
+      - name: Add them to the release
         uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ env.TAG }}
           name: NeoBandit v${{ steps.files.outputs.version }}
-          body_path: ${{ steps.files.outputs.changelog }}
-          files: release/*.apk
+          body_path: ${{ steps.files.outputs.notes }}
+          files: release/*
+          fail_on_unmatched_files: true
