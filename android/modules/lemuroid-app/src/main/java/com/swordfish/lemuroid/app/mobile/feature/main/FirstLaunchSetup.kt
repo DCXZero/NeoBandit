@@ -686,10 +686,10 @@ private fun Card(
 private fun ThemePicture(id: String) {
     val (page, panel, text) =
         when (id) {
-            THEME_LIGHT -> Triple(Color(0xFFF3F3F3), Color.White, Color(0xFF1A1A1A))
-            THEME_DARK -> Triple(Color(0xFF171717), Color(0xFF303030), Color(0xFFECECEC))
-            THEME_BLACK -> Triple(Color.Black, Color(0xFF1A1A1A), Color(0xFFECECEC))
-            else -> Triple(Color(0xFF858585), Color(0xFFAAAAAA), Color.White)
+            THEME_LIGHT -> Triple(Color(0xFFF5F5F5), Color.White, Color(0xFF171717))
+            THEME_DARK -> Triple(Color(0xFF171717), Color(0xFF404040), Color(0xFFE5E5E5))
+            THEME_BLACK -> Triple(Color.Black, Color(0xFF262626), Color.White)
+            else -> Triple(Color(0xFF737373), Color(0xFFA3A3A3), Color.White)
         }
     Canvas(modifier = Modifier.fillMaxSize()) {
         val unit = size.width / 28

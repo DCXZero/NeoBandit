@@ -51,7 +51,7 @@ constexpr float ZOOM = 0.04f;
 /** The line around the focus: how far from it, and how thick. */
 constexpr float RING_AWAY = 4, RING = 3;
 /** Behind the FPS and the messages, and over all that waits: Tailwind CSS's neutral-950, mostly solid. On light, what waits is under the page's color. */
-constexpr Color LAYER = faded(solid(0x0a0a0a), 0.9f), LIGHT_LAYER = faded(solid(0xf3f3f3), 0.9f);
+constexpr Color LAYER = faded(solid(0x0a0a0a), 0.9f), LIGHT_LAYER = faded(solid(0xf5f5f5), 0.9f);
 /** The loading bar in small places. */
 constexpr float BAR_WIDE = 48, BAR_HIGH = 5;
 constexpr Color SHADE = 0x99000000, STAR = solid(0xfbbf24), RED = solid(0xf87171), DARK_RED = solid(0xdc2626);
@@ -345,7 +345,7 @@ void Ui::drawHero(const Game& game, const Box& box, float zoom, bool focus) {
     canvas.across(big, 0xe0000000, 0.1f, ROUND);
     const float x = box.x + 22, most = box.w - 44;
     canvas.text(x, box.bottom() - 108, game.title, {.size = 25, .bold = true, .most = most});
-    canvas.text(x, box.bottom() - 78, game.systemName + (game.played.empty() ? "" : " · " + game.played), {.size = 15, .color = solid(0xcccccc), .most = most});
+    canvas.text(x, box.bottom() - 78, game.systemName + (game.played.empty() ? "" : " · " + game.played), {.size = 15, .color = solid(0xd4d4d4), .most = most});
     const float wide = canvas.widthOf(tls("Continue"), 16, true) + 56;
     canvas.fill({x, box.bottom() - 56, wide, 36}, focus ? look.base : 0x2affffff, 18);
     drawIcon("play", {x + 13, box.bottom() - 49, 22, 22}, focus ? look.onBase : WHITE);
@@ -817,7 +817,7 @@ Box Ui::drawGamepad(const Box& area, PageView& view) {
     }
     for (size_t i = 0; i < shapes.face.size(); i++) {
         const auto& label = shown.labels[i];
-        const auto color = gamepad.down(int(i)) ? look.onBase : faded(solid(0xe4e6ea), bright);
+        const auto color = gamepad.down(int(i)) ? look.onBase : faded(solid(0xe5e5e5), bright);
         const auto middle = shapes.face[i];
         if (label.line.empty()) {
             const auto place = placed(around(middle, 50));
@@ -903,7 +903,7 @@ void Ui::drawScrollbar(const Box& place, const Glide& glide, float shown) {
 
 /** [focus]: on the accent's color. */
 void Ui::drawSwitch(float right, float middle, bool on, bool focus, float opacity) {
-    canvas.fill({right - 44, middle - 12, 44, 24}, faded(on ? (focus ? look.onBase : look.accent) : solid(look.dark ? 0x5a5a5a : 0xa0a0a0), opacity), 12);
+    canvas.fill({right - 44, middle - 12, 44, 24}, faded(on ? (focus ? look.onBase : look.accent) : solid(look.dark ? 0x525252 : 0xa3a3a3), opacity), 12);
     canvas.circle(on ? right - 12 : right - 32, middle, 9, on ? (focus ? look.base : look.dark ? BLACK : WHITE) : WHITE);
 }
 
@@ -962,7 +962,7 @@ void Ui::drawRow(const Box& box, const Row& row, bool focus, float grow) {
         const Box bar {right - room - wide, middle - 2.5f, wide, 5};
         sliderBar = bar;
         const float part = row.most > row.least ? float(row.chosen - row.least) / float(row.most - row.least) : 0;
-        canvas.fill(bar, focus ? 0x50ffffff : solid(look.dark ? 0x555555 : 0xc0c0c0), 2.5f);
+        canvas.fill(bar, focus ? 0x50ffffff : solid(look.dark ? 0x525252 : 0xd4d4d4), 2.5f);
         const auto filled = faded(focus ? look.onBase : look.accent, shown);
         canvas.fill({bar.x, bar.y, bar.w * part, bar.h}, filled, 2.5f);
         canvas.circle(bar.x + bar.w * part, middle, 8, filled);

@@ -287,7 +287,7 @@ void GamepadPicture::paintEvent(QPaintEvent*) {
     letters.setBold(true);
     for (size_t i = 0; i < FACE.size(); i++) {
         if (!connected) painter.setOpacity(state.down(int(i)) ? 1 : DIM);
-        const auto color = state.down(int(i)) ? palette().color(QPalette::HighlightedText) : QColor(0xe4, 0xe6, 0xea);
+        const auto color = state.down(int(i)) ? palette().color(QPalette::HighlightedText) : QColor(0xe5, 0xe5, 0xe5);
         if (drawSymbol(painter, labels[i], FACE[i], FACE_RADIUS * 0.5, color)) continue;
         letters.setPixelSize(int(FACE_RADIUS * (labels[i].size() > 1 ? 0.8 : 1.15)));
         painter.setFont(letters);

@@ -17,7 +17,7 @@ namespace bigscreen {
 enum class Button { Up, Down, Left, Right, Accept, Back, Options, Favorite, PreviousTab, NextTab, PageUp, PageDown, View, Menu };
 
 struct Look {
-    Color window = solid(0x171717), raised = solid(0x262626), text = solid(0xececec), muted = solid(0x9c9c9c);
+    Color window = solid(0x171717), raised = solid(0x262626), text = solid(0xe5e5e5), muted = solid(0xa3a3a3);
     /** Behind what's chosen, what's over it, and the lines around the focus. */
     Color base = solid(0x0072e4), onBase = WHITE, accent = solid(0x81b7ff);
     /** The window's color where the background tint is the strongest; the same: none. */

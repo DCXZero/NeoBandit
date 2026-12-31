@@ -38,7 +38,7 @@ import com.swordfish.lemuroid.app.shared.library.WorkProgress
 internal const val LARGE_LOADING = 96
 
 private const val DARK_LAYER = 0xE60A0A0A
-private const val LIGHT_LAYER = 0xE6F3F3F3
+private const val LIGHT_LAYER = 0xE6F5F5F5
 
 /**
  * NeoBandit: the raccoon looking around over its bar, [size] wide. For pages and dialogs; [LoadingBar] is for small

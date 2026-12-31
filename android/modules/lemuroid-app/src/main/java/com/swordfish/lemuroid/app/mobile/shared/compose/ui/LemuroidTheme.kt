@@ -80,7 +80,7 @@ private fun AppColors(
     val tintColor = remember(appColor, darkTheme) { appColorSample(context, appColor, darkTheme) }
     val colors =
         when {
-            pureBlack -> baseColors.pureBlack()
+            pureBlack -> baseColors.plainBackground(darkTheme).pureBlack()
             else -> baseColors.plainBackground(darkTheme)
         }
 
@@ -269,27 +269,50 @@ private fun animateColorScheme(target: ColorScheme): ColorScheme {
 private const val THEME_FADE_MS = 400
 
 /**
- * NeoBandit: backgrounds and surfaces without a trace of colour, the same on the desktop (DARK and LIGHT in
- * theme.cpp): on dark, Tailwind CSS's neutral-900 and neutral-800 behind and for what's raised. And its red for errors.
+ * NeoBandit: backgrounds, surfaces, texts and lines without a trace of colour, the same on the desktop (DARK and
+ * LIGHT in theme.cpp): Tailwind CSS's neutral greys. And its red for errors.
  */
 private fun ColorScheme.plainBackground(darkTheme: Boolean): ColorScheme {
-    val page = Color(if (darkTheme) 0xFF171717 else 0xFFF3F3F3)
-    val raised = if (darkTheme) Color(0xFF262626) else Color.White
+    fun gray(
+        dark: Long,
+        light: Long,
+    ) = Color(if (darkTheme) dark else light)
+    val page = gray(dark = NEUTRAL_900, light = NEUTRAL_100)
+    val raised = gray(dark = NEUTRAL_800, light = WHITE)
+    val text = gray(dark = NEUTRAL_200, light = NEUTRAL_900)
     return copy(
         background = page,
+        onBackground = text,
         surface = page,
+        onSurface = text,
         surfaceDim = page,
-        surfaceBright = SeededColors.gray(surfaceBright),
-        surfaceVariant = SeededColors.gray(surfaceVariant),
+        surfaceBright = gray(dark = NEUTRAL_700, light = WHITE),
+        surfaceVariant = gray(dark = NEUTRAL_700, light = NEUTRAL_200),
+        onSurfaceVariant = gray(dark = NEUTRAL_400, light = NEUTRAL_600),
         surfaceContainerLowest = page,
         surfaceContainerLow = raised,
         surfaceContainer = raised,
         surfaceContainerHigh = raised,
-        surfaceContainerHighest = Color(if (darkTheme) 0xFF303030 else 0xFFE6E6E6),
-        outlineVariant = SeededColors.gray(outlineVariant),
+        surfaceContainerHighest = gray(dark = NEUTRAL_700, light = NEUTRAL_200),
+        inverseSurface = gray(dark = NEUTRAL_200, light = NEUTRAL_800),
+        inverseOnSurface = gray(dark = NEUTRAL_800, light = NEUTRAL_100),
+        outline = gray(dark = NEUTRAL_400, light = NEUTRAL_500),
+        outlineVariant = gray(dark = NEUTRAL_700, light = NEUTRAL_300),
         error = Color(if (darkTheme) 0xFFF87171 else 0xFFDC2626),
     )
 }
+
+private const val WHITE = 0xFFFFFFFF
+private const val NEUTRAL_100 = 0xFFF5F5F5
+private const val NEUTRAL_200 = 0xFFE5E5E5
+private const val NEUTRAL_300 = 0xFFD4D4D4
+private const val NEUTRAL_400 = 0xFFA3A3A3
+private const val NEUTRAL_500 = 0xFF737373
+private const val NEUTRAL_600 = 0xFF525252
+private const val NEUTRAL_700 = 0xFF404040
+private const val NEUTRAL_800 = 0xFF262626
+private const val NEUTRAL_900 = 0xFF171717
+private const val NEUTRAL_950 = 0xFF0A0A0A
 
 /** NeoBandit: a panel on the page: on dark, as light as what's raised, but it lets the tint through. */
 val ColorScheme.panel: Color
@@ -302,10 +325,10 @@ private fun ColorScheme.pureBlack(): ColorScheme =
         surface = Color.Black,
         surfaceDim = Color.Black,
         surfaceContainerLowest = Color.Black,
-        surfaceContainerLow = Color(0xFF0B0B0B),
-        surfaceContainer = Color(0xFF121212),
-        surfaceContainerHigh = Color(0xFF1A1A1A),
-        surfaceContainerHighest = Color(0xFF222222),
+        surfaceContainerLow = Color(NEUTRAL_950),
+        surfaceContainer = Color(NEUTRAL_900),
+        surfaceContainerHigh = Color(NEUTRAL_900),
+        surfaceContainerHighest = Color(NEUTRAL_800),
         // Main text (game, console and setting names) pure white; secondary text keeps its colour.
         onBackground = Color.White,
         onSurface = Color.White,

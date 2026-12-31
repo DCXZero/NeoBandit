@@ -40,10 +40,10 @@ struct Colors {
     QRgb window, base, raised, hover, line, text, muted, disabled, highlight, highlightedText, accent;
 };
 
-// The same on Android (plainBackground() in LemuroidTheme.kt). Neutral greys, so that the covers stand out: Tailwind CSS's neutral-900 and neutral-800
-// behind and for what's raised. The accent (see accentOf) for what's chosen or on, the focus and links.
-constexpr Colors DARK {0xff171717, 0xff171717, 0xff262626, 0xff303030, 0xff333333, 0xffececec, 0xff9c9c9c, 0xff646464, 0xff0067b8, 0xffffffff, 0xff4bb2ff};
-constexpr Colors LIGHT {0xfff3f3f3, 0xffffffff, 0xffffffff, 0xffe6e6e6, 0xffdadada, 0xff1c1c1c, 0xff666666, 0xffa6a6a6, 0xff0067b8, 0xffffffff, 0xff006399};
+// The same on Android (plainBackground() in LemuroidTheme.kt). Neutral greys, so that the covers stand out, all of them Tailwind CSS's: on dark,
+// neutral-900 behind and neutral-800 for what's raised. The accent (see accentOf) for what's chosen or on, the focus and links.
+constexpr Colors DARK {0xff171717, 0xff171717, 0xff262626, 0xff404040, 0xff404040, 0xffe5e5e5, 0xffa3a3a3, 0xff737373, 0xff0067b8, 0xffffffff, 0xff4bb2ff};
+constexpr Colors LIGHT {0xfff5f5f5, 0xffffffff, 0xffffffff, 0xffe5e5e5, 0xffd4d4d4, 0xff171717, 0xff525252, 0xffa3a3a3, 0xff0067b8, 0xffffffff, 0xff006399};
 
 /** The user's colour in the system: as chosen, and lighter and darker, to be seen on dark and on light. */
 struct Accent {
@@ -152,9 +152,8 @@ Accent accentOf(const QString& id) {
 /** As on Android: cards and bars stay a little lighter, to be seen. */
 Colors pureBlack(Colors colors) {
     colors.window = colors.base = 0xff000000;
-    colors.raised = 0xff141414;
-    colors.hover = 0xff242424;
-    colors.line = 0xff222222;
+    colors.raised = 0xff171717;
+    colors.hover = colors.line = 0xff262626;
     colors.text = 0xffffffff;
     return colors;
 }

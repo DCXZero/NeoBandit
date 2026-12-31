@@ -43,8 +43,8 @@ SetupTexts setupTexts(SetupStep step, const Library& library) {
 
 const std::vector<SetupTheme>& setupThemes() {
     // Of the system's, only that it's neither.
-    static const std::vector<SetupTheme> all = {{"system", tl("Follow system"), 0xff888888, 0xffaaaaaa, 0xffffffff}, {"light", text("theme_light"), 0xfff3f3f3, 0xffffffff, 0xff222222},
-                                                {"dark", tl("Dark"), 0xff171717, 0xff303030, 0xffececec}, {"black", tl("OLED Black"), 0xff000000, 0xff1c1c1c, 0xffececec}};
+    static const std::vector<SetupTheme> all = {{"system", tl("Follow system"), 0xff737373, 0xffa3a3a3, 0xffffffff}, {"light", text("theme_light"), 0xfff5f5f5, 0xffffffff, 0xff171717},
+                                                {"dark", tl("Dark"), 0xff171717, 0xff404040, 0xffe5e5e5}, {"black", tl("OLED Black"), 0xff000000, 0xff262626, 0xffffffff}};
     return all;
 }
 

@@ -5,7 +5,6 @@ import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.toArgb
 import com.google.android.material.color.utilities.DynamicColor
 import com.google.android.material.color.utilities.DynamicScheme
 import com.google.android.material.color.utilities.Hct
@@ -40,9 +39,6 @@ object SeededColors {
     private const val MUTED_CHROMA = 32.0
 
     fun chromaOf(argb: Int): Double = Hct.fromInt(argb).chroma
-
-    /** As light as [color], without its colour. */
-    fun gray(color: Color): Color = Color(Hct.from(0.0, 0.0, Hct.fromInt(color.toArgb()).tone).toInt())
 
     /** A fixed colour's scheme, with its own shades instead of Material's; those have only what's almost neutral. */
     fun scheme(
