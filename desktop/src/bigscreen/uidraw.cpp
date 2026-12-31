@@ -21,6 +21,8 @@ using Side = Canvas::Text::Side;
 namespace {
 
 constexpr float MARGIN = 48, HEADER = 84, FOOTER = 52;
+// The keys of the bar at the bottom.
+constexpr float KEY_TEXT = 13, KEYS_APART = 16;
 /** Between things in rows and columns: everywhere the same. */
 constexpr float GAP = 16;
 /** The corners: of what's in rows and columns, of what has them in it, and of what's small or inside. Pills and switches are round. */
@@ -251,17 +253,30 @@ void Ui::forgetGraphics() {
     changed = true;
 }
 
-std::string Ui::keyOf(const std::string& button) {
+// Those worth showing of the ones in BigScreen::key(). As text is written, letters and Backspace are for it.
+std::vector<std::string> Ui::keysOf(const std::string& button) {
     const bool writes = writing() != nullptr;
-    if (button == "south") return app::keyName(SDL_SCANCODE_RETURN);
-    if (button == "east") return app::keyName(SDL_SCANCODE_ESCAPE);
-    if (button == "west") return app::keyName(writes ? SDL_SCANCODE_BACKSPACE : SDL_SCANCODE_C);
-    if (button == "north") return app::keyName(SDL_SCANCODE_V);
-    if (button == "back") return app::keyName(SDL_SCANCODE_TAB);
-    // Letters are for writing.
-    if (button == "left_shoulder") return writes ? std::string() : app::keyName(SDL_SCANCODE_Q);
-    if (button == "right_shoulder") return app::keyName(writes ? SDL_SCANCODE_TAB : SDL_SCANCODE_E);
+    const auto named = [](std::initializer_list<SDL_Scancode> keys) {
+        std::vector<std::string> names;
+        for (const auto key : keys) names.push_back(app::keyName(key));
+        return names;
+    };
+    if (button == "south") return writes ? named({SDL_SCANCODE_RETURN}) : named({SDL_SCANCODE_RETURN, SDL_SCANCODE_Z});
+    if (button == "east") return writes ? named({SDL_SCANCODE_ESCAPE}) : named({SDL_SCANCODE_X, SDL_SCANCODE_BACKSPACE});
+    if (button == "west") return named({writes ? SDL_SCANCODE_BACKSPACE : SDL_SCANCODE_C});
+    if (button == "north") return named({SDL_SCANCODE_V});
+    if (button == "back") return named({SDL_SCANCODE_TAB});
+    if (button == "left_shoulder") return writes ? named({}) : named({SDL_SCANCODE_Q});
+    if (button == "right_shoulder") return named({writes ? SDL_SCANCODE_TAB : SDL_SCANCODE_E});
     return {};
+}
+
+float Ui::glyphWidth(const std::string& button, float high) {
+    const auto keys = buttons == "keyboard" ? keysOf(button) : std::vector<std::string>();
+    if (keys.empty()) return high;
+    float wide = KEYS_APART * float(keys.size() - 1);
+    for (const auto& key : keys) wide += std::max(high, canvas.widthOf(key, KEY_TEXT, true) + 14);
+    return wide;
 }
 
 float Ui::drawGlyph(const std::string& button, float x, float middle, float high, Color color) {
@@ -270,12 +285,18 @@ float Ui::drawGlyph(const std::string& button, float x, float middle, float high
         drawPicture("button:" + buttons + '/' + button + (color == WHITE ? std::string() : '#' + std::to_string(color & 0xffffff)), {x, middle - high / 2, high, high});
         return high;
     }
-    const auto text = keyOf(button);
-    if (text.empty()) return high;
-    const float wide = std::max(high, canvas.widthOf(text, 13, true) + 14);
-    canvas.fill({x, middle - high / 2, wide, high}, faded(color, 0.16f), SMALL_ROUND);
-    canvas.text(x + wide / 2, middle, text, {.size = 13, .color = color, .bold = true, .side = Side::Center});
-    return wide;
+    float at = x;
+    for (const auto& key : keysOf(button)) {
+        if (at > x) {
+            canvas.text(at + KEYS_APART / 2, middle, "/", {.size = KEY_TEXT, .color = faded(color, 0.7f), .side = Side::Center});
+            at += KEYS_APART;
+        }
+        const float wide = std::max(high, canvas.widthOf(key, KEY_TEXT, true) + 14);
+        canvas.fill({at, middle - high / 2, wide, high}, faded(color, 0.16f), SMALL_ROUND);
+        canvas.text(at + wide / 2, middle, key, {.size = KEY_TEXT, .color = color, .bold = true, .side = Side::Center});
+        at += wide;
+    }
+    return glyphWidth(button, high);
 }
 
 void Ui::drawTitle(float x, float y, const std::string& title, const std::string& detail) {
@@ -1454,8 +1475,7 @@ void Ui::drawFooter() {
     for (auto each = all.rbegin(); each != all.rend(); ++each) {
         const float right = x;
         x -= canvas.text(x, middle, each->second, {.size = 15, .color = color, .side = Side::Right}) + 8;
-        const float wide = buttons == "keyboard" ? std::max(26.0f, canvas.widthOf(keyOf(each->first), 13, true) + 14) : 26;
-        x -= wide;
+        x -= glyphWidth(each->first, 26);
         drawGlyph(each->first, x, middle, 26, color);
         hit({x - 8, bar.y, right - x + 16, FOOTER}, nullptr, [this, does = DOES.at(each->first)] { press(does); });
         x -= 26;

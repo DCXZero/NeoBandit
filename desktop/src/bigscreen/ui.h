@@ -368,7 +368,8 @@ private:
     void drawNoGames(const Box& area);
     void drawTitle(float x, float y, const std::string& title, const std::string& detail);
     /** What a key has written on it, for one of a gamepad's buttons. */
-    std::string keyOf(const std::string& button);
+    std::vector<std::string> keysOf(const std::string& button);
+    float glyphWidth(const std::string& button, float high);
     /** Returns how wide it is. */
     float drawGlyph(const std::string& button, float x, float middle, float high, Color color);
     /** [size]: without the zoom, if there's one. Returns how solid it is: 0, it isn't there yet. */
