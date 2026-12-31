@@ -1,0 +1,54 @@
+# Scans the Windows files of finished desktop.yml runs with Microsoft Defender, up to date and with its cloud: is a build flagged, and which file of it?
+name: Defender scan
+
+on:
+  workflow_dispatch:
+    inputs:
+      runs:
+        description: "Run ids of the desktop app's builds, with spaces between them"
+        required: true
+
+permissions:
+  actions: read
+
+jobs:
+  scan:
+    name: Scan
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - name: Scan
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUNS: ${{ inputs.runs }}
+        run: |
+          $ErrorActionPreference = "Continue"
+          $tool = "$env:ProgramFiles\Windows Defender\MpCmdRun.exe"
+          # Without sending files: only what the cloud knows or guesses of them.
+          Set-MpPreference -MAPSReporting Advanced -SubmitSamplesConsent NeverSend -CloudBlockLevel High -CloudExtendedTimeout 50
+          # The runners leave everything out of the scans.
+          (Get-MpPreference).ExclusionPath | Where-Object { $_ } | ForEach-Object { Remove-MpPreference -ExclusionPath $_ }
+          & $tool -SignatureUpdate | Select-Object -Last 2
+          & $tool -ValidateMapsConnection | Select-Object -Last 2
+          Get-MpComputerStatus | Format-List AMRunningMode, AntivirusEnabled, RealTimeProtectionEnabled, AMProductVersion, AntivirusSignatureVersion
+          # What every antivirus finds, to know that the scan works.
+          New-Item -ItemType Directory scan | Out-Null
+          $eicar = 'X5O!P%@AP[4\PZX54(P^)7CC)7}$' + 'EICAR-STANDARD-ANTIVIRUS-TEST-FILE!$H+H*'
+          [IO.File]::WriteAllText("$PWD\scan\eicar.com", $eicar)
+          & $tool -Scan -ScanType 3 -File "$PWD\scan\eicar.com" -DisableRemediation
+          foreach ($run in $env:RUNS.Split(" ", [StringSplitOptions]::RemoveEmptyEntries)) {
+            foreach ($name in "neobandit-windows-setup", "neobandit-windows") {
+              $folder = "$PWD\scan\$run\$name"
+              gh run download $run -n $name -D $folder
+              # As a browser leaves them.
+              Get-ChildItem $folder -Recurse -File -Include *.exe, *.dll | ForEach-Object { Set-Content $_.FullName -Stream Zone.Identifier -Value "[ZoneTransfer]`r`nZoneId=3" }
+              "===== $run $name"
+              & $tool -Scan -ScanType 3 -File $folder -DisableRemediation
+              Get-ChildItem $folder -Recurse -File -Include *.exe | ForEach-Object { "$($_.Name) $((Get-FileHash $_.FullName).Hash)" }
+            }
+          }
+          "===== found"
+          Get-MpThreatDetection | ForEach-Object { "$((Get-MpThreat -ThreatID $_.ThreatID).ThreatName): $($_.Resources -join ', ')" }
+          exit 0
