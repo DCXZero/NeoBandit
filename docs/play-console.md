@@ -16,8 +16,8 @@ Keep the answers in sync with [privacy.md](privacy.md).
 - [ ] **GitHub secrets** (repo Settings > Secrets and variables > Actions):
       `RELEASE_KEYSTORE_BASE64` (`base64 -w0 lemuroids-release.jks`), `RELEASE_KEYSTORE_PASSWORD`,
       `RELEASE_KEY_ALIAS` (`lemuroids`), `RELEASE_KEY_PASSWORD`.
-- [ ] **Play bundle (.aab):** push a `v1.1.0` tag; the Publish workflow builds it (artifact
-      `play-bundle`). Locally: set `LEMUROIDS_KEYSTORE`, `LEMUROIDS_KEYSTORE_PASSWORD`,
+- [ ] **Play bundle (.aab):** the Publish workflow builds it (GitHub > Actions > Publish > Run workflow), as the
+      artifact `play-bundle` and in a private draft release. Locally: set `LEMUROIDS_KEYSTORE`, `LEMUROIDS_KEYSTORE_PASSWORD`,
       `LEMUROIDS_KEY_ALIAS`, `LEMUROIDS_KEY_PASSWORD`, then `./gradlew bundlePlayDynamicRelease` in
       `android/`.
 - [ ] **Screenshots** (taken on the phone, generic tiles, no game art or console logos): 4–8 phone
@@ -51,7 +51,7 @@ Files in `fastlane/metadata/android/en-US/`:
 | Full description (4000) | `full_description.txt` |
 | App icon 512×512 | `images/icon.png` |
 | Feature graphic 1024×500 | `images/featureGraphic.png` |
-| Phone screenshots | to take (see 1) |
+| Phone screenshots | `images/phoneScreenshots/` |
 | Android TV banner 1280×720 | `images/tvBanner.png` |
 | TV screenshots 1920×1080 | to take; needed to opt in to Android TV |
 
@@ -151,4 +151,4 @@ A version built without its secrets has no Drive sync.
 - [ ] **Android TV:** Advanced settings > Form factors > add Android TV; needs the TV banner and TV
       screenshots, and a TV review (separate from the phone review).
 
-Release notes: `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt` (10100 for 1.1.0).
+Release notes: `fastlane/metadata/android/en-US/changelogs/<versionCode>.txt` (10200 for 1.2.0).

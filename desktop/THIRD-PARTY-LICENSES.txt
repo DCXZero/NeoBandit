@@ -7803,7 +7803,7 @@ By Mednafen Team
 GPL-2.0: its text is at the end.
 
 
---- DOSBox Pure (https://github.com/schellingb/dosbox-pure) ---
+--- DOSBox Pure (https://codeberg.org/schelling/dosbox-pure) ---
 
 By DOSBox Team, Bernhard Schelling
 

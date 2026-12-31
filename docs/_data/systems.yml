@@ -205,5 +205,5 @@
     - name: "DOS"
       picture: dos
       core: dosbox_pure
-      url: https://github.com/schellingb/dosbox-pure
+      url: https://codeberg.org/schelling/dosbox-pure
       files: "dosz"

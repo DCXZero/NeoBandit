@@ -10,7 +10,7 @@ Beetle Cygne	Dox, Mednafen Team	WonderSwan	GPL-2.0	https://github.com/libretro/b
 Beetle NeoPop	neopop_uk, Mednafen Team	Neo Geo Pocket	GPL-2.0	https://github.com/libretro/beetle-ngp-libretro
 Beetle PCE Fast	Mednafen Team	PC Engine	GPL-2.0	https://github.com/libretro/beetle-pce-fast-libretro
 Beetle VB	Mednafen Team	Virtual Boy	GPL-2.0	https://github.com/libretro/beetle-vb-libretro
-DOSBox Pure	DOSBox Team, Bernhard Schelling	DOS	GPL-2.0	https://github.com/schellingb/dosbox-pure
+DOSBox Pure	DOSBox Team, Bernhard Schelling	DOS	GPL-2.0	https://codeberg.org/schelling/dosbox-pure
 FCEUmm	FCEU Team, CaH4e3	NES	GPL-2.0	https://github.com/libretro/libretro-fceumm
 FinalBurn Neo	Team FBNeo	Arcade	Non-commercial	https://github.com/libretro/FBNeo
 Flycast	flyinghead	Dreamcast	GPL-2.0	https://github.com/flyinghead/flycast

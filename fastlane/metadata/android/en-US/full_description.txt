@@ -28,6 +28,7 @@ Playing:
 - Cheats
 - 30 FPS mode to save battery
 - Video filters
+- 3D systems at up to 1080p
 - FPS and performance overlay
 - High scores in FBNeo arcade games
 

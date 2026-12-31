@@ -56,6 +56,7 @@ If Play Store says the app isn't available, wait a few minutes after joining the
 - Cheats
 - 30 FPS mode to save battery
 - Video filters
+- 3D systems at up to 1080p
 - FPS and performance overlay
 - High scores in FBNeo arcade games
 
@@ -69,7 +70,7 @@ If Play Store says the app isn't available, wait a few minutes after joining the
 **App**
 - Full Android TV support
 - Windows and Linux: a normal window, or a full screen UI made for gamepads and TVs
-- Light, dark and pure black themes, with your wallpaper's colors on Android
+- Light, dark and pure black themes, with your wallpaper's colors on Android and the system's color on Windows and Linux
 - 30 languages
 - Data saver on Android: downloads over Wi-Fi only
 
@@ -84,7 +85,7 @@ If Play Store says the app isn't available, wait a few minutes after joining the
 - Virtual Boy (VB) ([beetle_vb](https://docs.libretro.com/library/beetle_vb/))
 - Pokémon Mini (PM) ([pokemini](https://docs.libretro.com/library/pokemini/))
 - Nintendo DS (NDS) ([melonDS DS](https://github.com/JesseTG/melonds-ds))
-- Nintendo 3DS (3DS) ([azahar](https://github.com/azahar-emu/azahar)) (64-bit ARM devices)
+- Nintendo 3DS (3DS) ([azahar](https://github.com/azahar-emu/azahar)) (on Android, 64-bit ARM only)
 - PlayStation (PSX) ([PCSX-ReARMed](https://docs.libretro.com/library/pcsx_rearmed/))
 - PlayStation Portable (PSP) ([ppsspp](https://docs.libretro.com/library/ppsspp/))
 - Sega SG-1000 (SG-1000) ([genesis_plus_gx](https://docs.libretro.com/library/genesis_plus_gx/))
@@ -109,7 +110,7 @@ If Play Store says the app isn't available, wait a few minutes after joining the
 - ColecoVision (CV) ([gearcoleco](https://github.com/drhelius/Gearcoleco))
 - Intellivision (INTV) ([freeintv](https://docs.libretro.com/library/freeintv/))
 - Vectrex (VEC) ([vecx](https://docs.libretro.com/library/vecx/))
-- DOS ([dosbox_pure](https://github.com/schellingb/dosbox-pure))
+- DOS ([dosbox_pure](https://codeberg.org/schelling/dosbox-pure))
 
 Nintendo DS, 3DS, PSP and Dreamcast need a fast device.
 

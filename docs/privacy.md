@@ -6,7 +6,7 @@ text: true
 
 # Privacy policy
 
-_Last updated: 30 December 2026_
+_Last updated: 31 December 2026_
 
 NeoBandit is a free, open-source emulator for Android, Android TV, Windows and Linux. It has no ads, no
 analytics and no tracking, and its developer does not collect, store or share any personal data. This
@@ -27,7 +27,8 @@ Your games, saves, save states, BIOS files, covers, cheats and settings stay on 
   does not ask for "All files access". On Android 10 and older, it uses the storage permission to create the
   NeoBandit folder, and to open the folders you pick on Android TV devices without a folder picker.
   If Android's own backup is turned on, Android may keep NeoBandit's settings and games list, but not your games, saves or Google sign-in, in
-  your Google account.
+  your Google account. Screenshots you take go to your Pictures folder. The log in Settings > Help is only read
+  when you open it, and only leaves your device if you copy or share it.
 - **Windows and Linux:** in the NeoBandit folder in your Documents, and in the app's local data folder
   (AppData\Local\NeoBandit on Windows) for covers, the games list and logs of what the app did. The
   logs are never sent anywhere. NeoBandit also reads the games folders you add, and saves screenshots to your
