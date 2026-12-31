@@ -38,6 +38,8 @@ jobs:
           $eicar = 'X5O!P%@AP[4\PZX54(P^)7CC)7}$' + 'EICAR-STANDARD-ANTIVIRUS-TEST-FILE!$H+H*'
           [IO.File]::WriteAllText("$PWD\scan\eicar.com", $eicar)
           & $tool -Scan -ScanType 3 -File "$PWD\scan\eicar.com" -DisableRemediation
+          if ($LASTEXITCODE -ne 2) { throw "Defender doesn't find the test virus" }
+          $bad = @()
           Set-MpPreference -DisableRealtimeMonitoring $false -DisableIOAVProtection $false
           Start-Sleep 5
           "Real-time protection: $((Get-MpComputerStatus).RealTimeProtectionEnabled)"
@@ -57,9 +59,10 @@ jobs:
               $files = Get-ChildItem $folder -Recurse -File
               $files | Where-Object Extension -in ".exe", ".dll" | ForEach-Object { Set-Content $_.FullName -Stream Zone.Identifier -Value $mark }
               "$($files.Count) files; $(($files | Where-Object Extension -eq ".exe" | ForEach-Object { "$($_.Name) $((Get-FileHash $_.FullName).Hash)" }) -join ', ')"
+              if (-not ($files | Where-Object Extension -eq ".exe")) { throw "Nothing to scan" }
               & $tool -Scan -ScanType 3 -File $folder -DisableRemediation
+              if ($LASTEXITCODE) { $bad += "$run $name" }
             }
           }
-          "===== found"
-          Get-MpThreatDetection | ForEach-Object { "$((Get-MpThreat -ThreatID $_.ThreatID).ThreatName): $($_.Resources -join ', ')" }
+          if ($bad) { throw "Threats found, or not scanned: $($bad -join ', ')" }
           exit 0

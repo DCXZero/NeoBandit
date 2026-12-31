@@ -58,7 +58,7 @@ else
     # What Qt needs and many systems don't come with. Both of xkbcommon: one with another version of the other crashes.
     mkdir "$APP/lib"
     ldd "$EXE" | awk '$1 ~ /^libxcb-(cursor|icccm|image|keysyms|render-util|shape|util|xkb)\.|^libxkbcommon(-x11)?\./ {print $3}' | xargs -I{} cp -L {} "$APP/lib/"
-    [[ -f "$APP/lib/libxcb-cursor.so.0" ]] || { echo "Missing libraries" >&2; exit 1; }
+    [[ -f "$APP/lib/libxcb-cursor.so.0" && -f "$APP/lib/libxkbcommon.so.0" && -f "$APP/lib/libxkbcommon-x11.so.0" ]] || { echo "Missing libraries" >&2; exit 1; }
 fi
 
 # A program that opens the disk image after it and starts AppRun there. This one needs no libfuse on the computer.
