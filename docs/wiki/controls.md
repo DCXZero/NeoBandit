@@ -65,7 +65,7 @@ In the full screen UI:
 
 ## Turbo
 
-Hold the turbo button and press another button: it repeats by itself. Do it again to turn it off.
+Hold the turbo button and press another button: it repeats by itself. Do it again to turn it off. With a gamepad or a keyboard, the buttons that have it are shown in a corner of the screen.
 
 ## Nintendo DS microphone
 
