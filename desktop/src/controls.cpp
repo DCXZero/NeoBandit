@@ -331,10 +331,10 @@ std::string Controls::turboSign() const {
         // An arcade machine's letters are in other places.
         if (isArcade(keyedAs(Action::A, keySet))) signs.sort();
         others = others || player > 0;
-        lines << QString("P%1: %2").arg(player + 1).arg(signs.join(", "));
+        lines << QString("P%1:  %2").arg(player + 1).arg(signs.join("  "));
     }
     // Alone, there's nobody to tell from.
-    return (others ? lines.join('\n') : lines.join(QString()).mid(4)).toStdString();
+    return (others ? lines.join('\n') : lines.join(QString()).mid(5)).toStdString();
 }
 
 std::optional<std::string> Controls::turboChanged() {

@@ -376,13 +376,13 @@ class GameViewModelInput(
                             .map { signOf(port, it, controllers, remaps) }
                     // An arcade machine's letters are in other places.
                     val arcade = controllers[0]?.touchControllerID in ARCADE_CONTROLLERS
-                    (if (arcade) signs.sorted() else signs).joinToString(", ")
+                    (if (arcade) signs.sorted() else signs).joinToString("  ")
                 }
             // Alone, there's nobody to tell from.
             if (lines.keys.all { it == 0 }) {
                 lines[0].orEmpty()
             } else {
-                lines.map { (port, signs) -> "P${port + 1}: $signs" }.joinToString("\n")
+                lines.map { (port, signs) -> "P${port + 1}:  $signs" }.joinToString("\n")
             }
         }
 
