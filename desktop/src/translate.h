@@ -25,8 +25,8 @@ constexpr const char* later(const char* english) { return english; }
  * have them in odd sizes. Texts from here and from texts.h already are.
  */
 QString withSymbols(QString text);
-/** It's one of them, or as withSymbols() gives it. */
-bool isSymbol(QChar letter);
+/** How much higher [symbol] is on a gamepad's button, by the letters' size: the triangle isn't in the middle of it. */
+double symbolRise(const QString& symbol);
 
 /** Before any text is asked for. [language]: one of languages(); empty: the system's. */
 void loadLanguage(const QString& language);

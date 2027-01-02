@@ -226,7 +226,7 @@ void GamepadPicture::paintEvent(QPaintEvent*) {
         letters.setPixelSize(int(FACE_RADIUS * (labels[i].size() > 1 ? 0.8 : 1.15)));
         painter.setFont(letters);
         painter.setPen(color);
-        painter.drawText(QRectF(FACE[i].x() - 50, FACE[i].y() - 50, 100, 100), Qt::AlignCenter, labels[i]);
+        painter.drawText(QRectF(FACE[i].x() - 50, FACE[i].y() - 50 - letters.pixelSize() * symbolRise(labels[i]), 100, 100), Qt::AlignCenter, labels[i]);
     }
     painter.restore();
     painter.setOpacity(1);

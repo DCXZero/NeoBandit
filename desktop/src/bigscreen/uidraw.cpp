@@ -840,9 +840,10 @@ Box Ui::drawGamepad(const Box& area, PageView& view) {
         const auto& label = shown.labels[i];
         const auto color = gamepad.down(int(i)) ? look.onBase : faded(solid(0xe5e5e5), bright);
         const auto place = placed(around(shapes.face[i], 50));
-        const bool letter = label.size() == 1 || app::isSymbol(QString::fromStdString(label).at(0));
-        canvas.text(place.x + place.w / 2, place.y + place.h / 2, label,
-                    {.size = shapes.faceSize * size * (letter ? 1.15f : 0.8f), .color = color, .bold = true, .side = Side::Center});
+        const auto written = QString::fromStdString(label);
+        const float high = shapes.faceSize * size * (written.size() > 1 ? 0.8f : 1.15f);
+        canvas.text(place.x + place.w / 2, place.y + place.h / 2 - high * float(app::symbolRise(written)), label,
+                    {.size = high, .color = color, .bold = true, .side = Side::Center});
     }
 
     const float below = body.bottom() + 16;

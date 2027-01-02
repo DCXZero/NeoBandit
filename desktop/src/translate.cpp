@@ -8,7 +8,6 @@
 #include <QLocale>
 #include <QTranslator>
 
-#include <algorithm>
 #include <iterator>
 
 #include "texts.h"
@@ -110,9 +109,7 @@ QString withSymbols(QString text) {
     return text;
 }
 
-bool isSymbol(QChar letter) {
-    return std::ranges::find(SYMBOLS, letter.unicode()) != std::end(SYMBOLS) || (letter.unicode() >= FIRST_SYMBOL && letter.unicode() < FIRST_SYMBOL + std::size(SYMBOLS));
-}
+double symbolRise(const QString& symbol) { return symbol == withSymbols(QStringLiteral("\u25B3")) ? 0.08 : 0; }
 
 QString tl(const char* english) { return tl(QString::fromUtf8(english)); }
 std::string tls(const char* english) { return tl(english).toStdString(); }

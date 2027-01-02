@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
 Makes the font with PlayStation's four symbols, for texts: fonts have them in odd sizes, or not at all.
-The shapes are those of the touch controls (psx_*.xml). Needs fonttools and skia-pathops.
+The shapes are a controller's, each as tall as a capital letter: they look the same size. Needs fonttools and skia-pathops.
 """
-import re
+from math import sqrt
 from pathlib import Path
 
 from fontTools.fontBuilder import FontBuilder
@@ -11,32 +11,70 @@ from fontTools.misc.transform import Transform
 from fontTools.pens.cu2quPen import Cu2QuPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
-from fontTools.svgLib.path import parse_path
 import pathops
 
-ROOT = Path(__file__).resolve().parents[2] / "android/modules"
-SHAPES = ROOT / "lemuroid-touchinput/src/main/res/drawable"
-FONT = ROOT / "lemuroid-app/src/main/res/font/symbols.ttf"
+FONT = Path(__file__).resolve().parents[2] / "android/modules/lemuroid-app/src/main/res/font/symbols.ttf"
 
 # Each also where no other font has anything (the desktop app's translate.cpp), so that it's always this one.
 SYMBOLS = {"cross": (0x2715, 0xE000), "circle": (0x25CB, 0xE001), "square": (0x25A1, 0xE002), "triangle": (0x25B3, 0xE003)}
 UNITS = 2048
 # Those of Inter, the font of the full screen UI; the middle is that of its capital letters.
 ASCENT, DESCENT, MIDDLE = 0.96875, 0.2412, 0.3636
-# The drawings are 100 wide, and the circle 81 of it.
-SCALE, WIDTH = 0.0098, 0.86
+WIDTH = 0.86
+# From one edge to the other. A circle or a triangle as big as the square looks smaller.
+CROSS, CIRCLE, SQUARE, TRIANGLE = 0.686, 0.755, 0.676, 0.833
+# As thick as the letters' lines.
+LINE = 0.103
+
+
+def outline(*lines, closed=True):
+    """The [lines] (points each), LINE thick, with sharp corners."""
+    path = pathops.Path()
+    pen = path.getPen()
+    for first, *others in lines:
+        pen.moveTo(first)
+        for point in others:
+            pen.lineTo(point)
+        pen.closePath() if closed else pen.endPath()
+    path.stroke(LINE, pathops.LineCap.BUTT_CAP, pathops.LineJoin.MITER_JOIN, 4)
+    return path
+
+
+def disc(radius):
+    path = pathops.Path()
+    pen = path.getPen()
+    # Four curves that make a circle.
+    far = 0.5523 * radius
+    pen.moveTo((radius, 0))
+    pen.curveTo((radius, far), (far, radius), (0, radius))
+    pen.curveTo((-far, radius), (-radius, far), (-radius, 0))
+    pen.curveTo((-radius, -far), (-far, -radius), (0, -radius))
+    pen.curveTo((far, -radius), (radius, -far), (radius, 0))
+    pen.closePath()
+    return path
+
+
+def shape(name):
+    if name == "circle":
+        return pathops.op(disc(CIRCLE / 2), disc(CIRCLE / 2 - LINE), pathops.PathOp.DIFFERENCE)
+    if name == "square":
+        end = (SQUARE - LINE) / 2
+        return outline([(-end, -end), (end, -end), (end, end), (-end, end)])
+    if name == "cross":
+        end = CROSS / 2 - LINE / sqrt(8)
+        return outline([(-end, -end), (end, end)], [(end, -end), (-end, end)], closed=False)
+    # From its middle to the middle of the line.
+    inner = TRIANGLE / sqrt(12) - LINE / 2
+    return outline([(0, 2 * inner), (inner * sqrt(3), -inner), (-inner * sqrt(3), -inner)])
 
 
 def glyph(name):
-    text = (SHAPES / f"psx_{name}.xml").read_text()
-    path = pathops.Path()
-    parse_path(re.search(r'pathData="([^"]+)"', text)[1], path.getPen())
+    path = shape(name)
     # Without parts over others, and the holes the other way round.
     path.simplify(fix_winding=True)
-    left, top, right, bottom = path.bounds
-    middle = (left + right) / 2, (top + bottom) / 2
+    _, bottom, _, top = path.bounds
     pen = TTGlyphPen(None)
-    place = Transform(SCALE * UNITS, 0, 0, -SCALE * UNITS, (WIDTH / 2 - middle[0] * SCALE) * UNITS, (MIDDLE + middle[1] * SCALE) * UNITS)
+    place = Transform(UNITS, 0, 0, UNITS, WIDTH / 2 * UNITS, (MIDDLE - (bottom + top) / 2) * UNITS)
     path.draw(TransformPen(Cu2QuPen(pen, 1, reverse_direction=True), place))
     return pen.glyph()
 
