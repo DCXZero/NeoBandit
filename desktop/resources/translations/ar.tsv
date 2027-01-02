@@ -52,7 +52,7 @@ Type	كتابة
 Change	تغيير
 On battery, Automatic uses the integrated card: it saves power, but heavy games may run slower.	عند العمل على البطارية، يستخدم «تلقائي» البطاقة المدمجة: يوفّر الطاقة، لكن الألعاب الثقيلة قد تعمل ببطء.
 Cores that only have OpenGL use the card that the system chooses.	النوى التي لا تدعم سوى OpenGL تستخدم البطاقة التي يختارها النظام.
-Cross	علامة ×
+Cross	إكس
 Circle	دائرة
 Square	مربع
 Triangle	مثلث

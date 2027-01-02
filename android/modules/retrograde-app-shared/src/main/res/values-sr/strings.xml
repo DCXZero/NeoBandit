@@ -157,7 +157,7 @@
     <string name="setting_snes9x_overclock_superfx">Оверклок SuperFX</string>
     <string name="setting_ppsspp_button_preference">Дугме за потврду</string>
     <string name="value_psp_button_cross">✕ Крстић</string>
-    <string name="value_psp_button_circle">○ Кружић</string>
+    <string name="value_psp_button_circle">○ Круг</string>
     <string name="setting_description_internal_resolution">Захтевно!\nПотребан је моћан уређај!\nИгре могу да успоре, троше више батерије и прегреју уређај.</string>
     <string name="setting_description_demanding">Умерен утицај на перформансе\nМоже да успори игре на слабијим уређајима.</string>
     <string name="value_resolution_app">Подешавање апликације</string>

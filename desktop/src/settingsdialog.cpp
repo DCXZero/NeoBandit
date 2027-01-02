@@ -47,6 +47,7 @@
 #include "keys.h"
 #include "loadingbar.h"
 #include "messages.h"
+#include "notice.h"
 #include "microphone.h"
 #include "platform_sdl.h"
 #include "texts.h"
@@ -67,9 +68,6 @@ QString native(const std::string& path) { return QDir::toNativeSeparators(QStrin
 
 /** Wider, a setting would be too far from its name. */
 constexpr int PAGE_WIDTH = 720;
-
-/** For how long something that isn't going on is mentioned, in milliseconds. */
-constexpr int MENTION = 5000;
 
 /** Its cards, one below another. */
 QVBoxLayout* pageLayout(QWidget* page) {
@@ -172,7 +170,7 @@ void SettingsDialog::showActivity(const QString& text, int done, int all) {
 
 void SettingsDialog::mention(const QString& text) {
     activity->setText(text);
-    mentioned->start(MENTION);
+    mentioned->start(timeToRead(text.toStdString()));
 }
 
 void SettingsDialog::openPage(int row) {

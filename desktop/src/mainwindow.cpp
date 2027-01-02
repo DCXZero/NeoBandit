@@ -78,7 +78,7 @@ constexpr const char* RESETTING = later("Restarts game.\nUnsaved progress will b
 /** The app is still starting, in milliseconds: a gamepad that comes by then was there before. */
 constexpr int STARTING = 2500;
 /** For how long it says that something was started, in milliseconds: its progress is shown too. */
-constexpr int STARTED = 4000;
+constexpr int STARTED = 3000;
 
 constexpr int KIND_ROLE = Qt::UserRole, GROUP_ROLE = Qt::UserRole + 1;
 

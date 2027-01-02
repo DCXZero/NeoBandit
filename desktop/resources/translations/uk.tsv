@@ -53,7 +53,7 @@ Change	Змінити
 On battery, Automatic uses the integrated card: it saves power, but heavy games may run slower.	Від батареї «Автоматично» використовує вбудовану відеокарту: це заощаджує заряд, але важкі ігри можуть працювати повільніше.
 Cores that only have OpenGL use the card that the system chooses.	Ядра, які мають лише OpenGL, використовують відеокарту, яку вибере система.
 Cross	Хрестик
-Circle	Кружечок
+Circle	Коло
 Square	Квадрат
 Triangle	Трикутник
 The language changes the next time NeoBandit starts.	Мова зміниться під час наступного запуску NeoBandit.

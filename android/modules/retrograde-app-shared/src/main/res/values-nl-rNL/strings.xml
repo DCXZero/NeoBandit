@@ -156,8 +156,8 @@
     <string name="value_ds_color_15">Donkerroze</string>
     <string name="setting_snes9x_overclock_superfx">SuperFX-overklokken</string>
     <string name="setting_ppsspp_button_preference">Bevestigingsknop</string>
-    <string name="value_psp_button_cross">✕ Kruis</string>
-    <string name="value_psp_button_circle">○ Cirkel</string>
+    <string name="value_psp_button_cross">✕ Kruisje</string>
+    <string name="value_psp_button_circle">○ Rondje</string>
     <string name="setting_description_internal_resolution">Zwaar!\nVereist een krachtig apparaat!\nGames kunnen trager lopen, meer batterij verbruiken en het apparaat oververhitten.</string>
     <string name="setting_description_demanding">Matige invloed op prestaties\nKan games vertragen op zwakkere apparaten.</string>
     <string name="value_resolution_app">Instelling van de app</string>

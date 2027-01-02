@@ -156,8 +156,8 @@
     <string name="value_ds_color_15">Тёмно-розовый</string>
     <string name="setting_snes9x_overclock_superfx">Разгон SuperFX</string>
     <string name="setting_ppsspp_button_preference">Кнопка подтверждения</string>
-    <string name="value_psp_button_cross">✕ Крест</string>
-    <string name="value_psp_button_circle">○ Круг</string>
+    <string name="value_psp_button_cross">✕ Крестик</string>
+    <string name="value_psp_button_circle">○ Кружок</string>
     <string name="setting_description_internal_resolution">Ресурсоёмко!\nНужно мощное устройство!\nИгры могут замедляться, сильнее расходовать батарею и перегревать устройство.</string>
     <string name="setting_description_demanding">Умеренное влияние на производительность\nМожет замедлить игры на слабых устройствах.</string>
     <string name="value_resolution_app">Настройка приложения</string>

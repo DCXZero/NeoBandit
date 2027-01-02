@@ -344,21 +344,27 @@ class GameViewModelInput(
         keyCode: Int,
         on: Boolean,
     ) {
-        val name = signOf(port, keyCode, controllerConfigsState.value, retroGameView.buttonRemapsFlow.value)
+        val sent = sentBy(port, keyCode, retroGameView.buttonRemapsFlow.value) ?: return
+        val name = signOf(port, sent, controllerConfigsState.value)
         sideEffects.showMessage(
             appContext.getString(if (on) R.string.notice_turbo_on else R.string.notice_turbo_off, name),
             TouchR.drawable.button_turbo,
         )
     }
 
-    /** What's on the console's button that [keyCode] presses, after the game's [remaps]. */
-    private fun signOf(
+    /** The console's button that [keyCode] presses, after the game's [remaps]; null: none. */
+    private fun sentBy(
         port: Int,
         keyCode: Int,
-        controllers: Map<Int, ControllerConfig>,
         remaps: Map<Int, Map<Int, Int?>>,
+    ): Int? = remaps[port].orEmpty().let { if (keyCode in it) it[keyCode] else keyCode }
+
+    /** What's on the console's button [sent]. */
+    private fun signOf(
+        port: Int,
+        sent: Int,
+        controllers: Map<Int, ControllerConfig>,
     ): String {
-        val sent = remaps[port]?.get(keyCode) ?: keyCode
         val controller = (controllers[port] ?: controllers[0])?.touchControllerID?.name
         val button = RetroPadKeys.retroId(sent)
         val sign = if (controller != null && button != null) NativeTouch.signOf(controller, button) else ""
@@ -369,15 +375,19 @@ class GameViewModelInput(
     val turboSign: Flow<String> =
         combine(turbo.buttons, controllerConfigsState, retroGameView.buttonRemapsFlow) { players, controllers, remaps ->
             val lines =
-                players.mapValues { (port, buttons) ->
-                    val signs =
-                        TURBO_ORDER
-                            .filter { RetroPadKeys.retroId(it) in buttons }
-                            .map { signOf(port, it, controllers, remaps) }
-                    // An arcade machine's letters are in other places.
-                    val arcade = controllers[0]?.touchControllerID in ARCADE_CONTROLLERS
-                    (if (arcade) signs.sorted() else signs).joinToString("  ")
-                }
+                players
+                    .mapValues { (port, buttons) ->
+                        val signs =
+                            TURBO_ORDER
+                                .filter { RetroPadKeys.retroId(it) in buttons }
+                                .mapNotNull { sentBy(port, it, remaps) }
+                                .distinct()
+                                .sortedBy { TURBO_ORDER.indexOf(it) }
+                                .map { signOf(port, it, controllers) }
+                        // An arcade machine's letters are in other places.
+                        val arcade = controllers[0]?.touchControllerID in ARCADE_CONTROLLERS
+                        (if (arcade) signs.sorted() else signs).joinToString("  ")
+                    }.filterValues { it.isNotEmpty() }
             // Alone, there's nobody to tell from.
             if (lines.keys.all { it == 0 }) {
                 lines[0].orEmpty()

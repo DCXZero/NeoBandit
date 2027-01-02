@@ -3,7 +3,6 @@
 #include "gamepadpicture.h"
 #include "translate.h"
 
-#include <QBuffer>
 #include <QPainter>
 #include <QPainterPath>
 

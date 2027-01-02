@@ -53,7 +53,7 @@ Change	變更
 On battery, Automatic uses the integrated card: it saves power, but heavy games may run slower.	使用電池時，「自動」會使用內建顯示卡：更省電，但大型遊戲可能會變慢。
 Cores that only have OpenGL use the card that the system chooses.	僅支援 OpenGL 的核心使用系統選擇的顯示卡。
 Cross	叉
-Circle	圓圈
+Circle	圈
 Square	方塊
 Triangle	三角
 The language changes the next time NeoBandit starts.	語言會在下次啟動 NeoBandit 時變更。
