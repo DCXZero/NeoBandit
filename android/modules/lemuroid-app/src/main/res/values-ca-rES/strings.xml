@@ -552,6 +552,8 @@
     <string name="notice_restarted">Joc reiniciat</string>
     <string name="notice_sound_on">So activat</string>
     <string name="notice_sound_off">So desactivat</string>
+    <string name="notice_turbo_on">Turbo activat: %1$s</string>
+    <string name="notice_turbo_off">Turbo desactivat: %1$s</string>
     <string name="notice_connected">%1$s connectat</string>
     <string name="notice_disconnected">%1$s desconnectat</string>
     <string name="notice_player">Jugador %1$s</string>

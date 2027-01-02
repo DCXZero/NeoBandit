@@ -566,6 +566,8 @@
     <string name="notice_restarted">Jogo reiniciado</string>
     <string name="notice_sound_on">Som ligado</string>
     <string name="notice_sound_off">Som desligado</string>
+    <string name="notice_turbo_on">Turbo ligado: %1$s</string>
+    <string name="notice_turbo_off">Turbo desligado: %1$s</string>
     <string name="notice_connected">%1$s conectado</string>
     <string name="notice_disconnected">%1$s desconectado</string>
     <string name="notice_player">Jogador %1$s</string>

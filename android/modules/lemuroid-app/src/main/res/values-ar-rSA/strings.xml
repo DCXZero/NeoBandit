@@ -569,6 +569,8 @@
     <string name="notice_restarted">أُعيد تشغيل اللعبة</string>
     <string name="notice_sound_on">الصوت يعمل</string>
     <string name="notice_sound_off">الصوت متوقف</string>
+    <string name="notice_turbo_on">التيربو يعمل: %1$s</string>
+    <string name="notice_turbo_off">التيربو متوقف: %1$s</string>
     <string name="notice_connected">اتصل %1$s</string>
     <string name="notice_disconnected">انقطع %1$s</string>
     <string name="notice_player">اللاعب %1$s</string>

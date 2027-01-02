@@ -565,6 +565,8 @@
     <string name="notice_restarted">Game herstart</string>
     <string name="notice_sound_on">Geluid aan</string>
     <string name="notice_sound_off">Geluid uit</string>
+    <string name="notice_turbo_on">Turbo aan: %1$s</string>
+    <string name="notice_turbo_off">Turbo uit: %1$s</string>
     <string name="notice_connected">%1$s verbonden</string>
     <string name="notice_disconnected">%1$s niet meer verbonden</string>
     <string name="notice_player">Speler %1$s</string>

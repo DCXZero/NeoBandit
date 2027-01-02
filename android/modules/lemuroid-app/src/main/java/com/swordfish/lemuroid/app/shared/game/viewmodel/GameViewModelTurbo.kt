@@ -72,6 +72,11 @@ class GameViewModelTurbo(
     val touchButtons: Int
         get() = if (firstPlayerHeld) ALL_BUTTONS else firstPlayerButtons
 
+    fun isOn(
+        port: Int,
+        keyCode: Int,
+    ): Boolean = RetroPadKeys.retroId(keyCode) in turbo.buttons(port)
+
     /** Handles a button of [port]. Returns true if the event is taken care of here and must not reach the core. */
     fun onButton(
         port: Int,

@@ -554,6 +554,8 @@
     <string name="notice_restarted">Joc repornit</string>
     <string name="notice_sound_on">Sunet pornit</string>
     <string name="notice_sound_off">Sunet oprit</string>
+    <string name="notice_turbo_on">Turbo pornit: %1$s</string>
+    <string name="notice_turbo_off">Turbo oprit: %1$s</string>
     <string name="notice_connected">%1$s conectat</string>
     <string name="notice_disconnected">%1$s deconectat</string>
     <string name="notice_player">Jucătorul %1$s</string>

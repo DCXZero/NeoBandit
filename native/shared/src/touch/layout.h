@@ -151,6 +151,9 @@ struct ControllerButtons {
 /** Of [controller]; empty if the name isn't known. */
 ControllerButtons buttonsOf(const std::string& controller);
 
+/** How a message calls button [id]: what's written on it, or PlayStation's symbol. Empty: the console doesn't have it. */
+std::string signOf(const std::string& controller, int id);
+
 /** The controls of [controller] on [screen]; without controls if the name isn't known. */
 Layout layOut(const std::string& controller, const Screen& screen);
 

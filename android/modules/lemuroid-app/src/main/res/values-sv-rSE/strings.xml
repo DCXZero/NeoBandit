@@ -565,6 +565,8 @@
     <string name="notice_restarted">Spelet har startats om</string>
     <string name="notice_sound_on">Ljud på</string>
     <string name="notice_sound_off">Ljud av</string>
+    <string name="notice_turbo_on">Turbo på: %1$s</string>
+    <string name="notice_turbo_off">Turbo av: %1$s</string>
     <string name="notice_connected">%1$s ansluten</string>
     <string name="notice_disconnected">%1$s frånkopplad</string>
     <string name="notice_player">Spelare %1$s</string>

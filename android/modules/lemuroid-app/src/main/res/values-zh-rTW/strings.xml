@@ -561,6 +561,8 @@
     <string name="notice_restarted">遊戲已重新啟動</string>
     <string name="notice_sound_on">聲音已開啟</string>
     <string name="notice_sound_off">聲音已關閉</string>
+    <string name="notice_turbo_on">連發開啟：%1$s</string>
+    <string name="notice_turbo_off">連發關閉：%1$s</string>
     <string name="notice_connected">%1$s 已連接</string>
     <string name="notice_disconnected">%1$s 已中斷連接</string>
     <string name="notice_player">玩家 %1$s</string>

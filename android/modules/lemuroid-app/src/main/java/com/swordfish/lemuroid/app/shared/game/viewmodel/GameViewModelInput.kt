@@ -13,6 +13,7 @@ import com.swordfish.lemuroid.app.shared.game.AutomaticControllerDetector
 import com.swordfish.lemuroid.app.shared.input.AnalogTriggerKeys
 import com.swordfish.lemuroid.app.shared.input.InputDeviceManager
 import com.swordfish.lemuroid.app.shared.input.InputKey
+import com.swordfish.lemuroid.app.shared.input.RetroPadKeys
 import com.swordfish.lemuroid.app.shared.input.inputclass.getInputClass
 import com.swordfish.lemuroid.app.shared.settings.ControllerConfigsManager
 import com.swordfish.lemuroid.app.shared.settings.GameShortcutType
@@ -33,6 +34,7 @@ import com.swordfish.libretrodroid.GLRetroView.Companion.MOTION_SOURCE_ANALOG_LE
 import com.swordfish.libretrodroid.GLRetroView.Companion.MOTION_SOURCE_ANALOG_RIGHT
 import com.swordfish.libretrodroid.GLRetroView.Companion.MOTION_SOURCE_DPAD
 import com.swordfish.libretrodroid.Variable
+import com.swordfish.touchinput.nativelib.NativeTouch
 import com.swordfish.touchinput.radial.sensors.TiltConfiguration
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
@@ -52,6 +54,7 @@ import kotlinx.coroutines.flow.withIndex
 import kotlinx.coroutines.launch
 import timber.log.Timber
 import kotlin.math.abs
+import com.swordfish.touchinput.controller.R as TouchR
 
 class GameViewModelInput(
     private val appContext: Context,
@@ -334,6 +337,26 @@ class GameViewModelInput(
 
     private fun tellGamePad(text: String) = sideEffects.showMessage(text, R.drawable.ic_gamepad)
 
+    /** The touch controls have a halo for it, but they're hidden with a controller. */
+    private fun tellTurbo(
+        port: Int,
+        keyCode: Int,
+        on: Boolean,
+    ) {
+        // The button that reaches the game, by the console's name for it.
+        val sent = retroGameView.buttonRemapsFlow.value[port]?.get(keyCode) ?: keyCode
+        val controllers = controllerConfigsState.value
+        val name =
+            (controllers[port] ?: controllers[0])
+                ?.let { NativeTouch.signOf(it.touchControllerID.name, RetroPadKeys.retroId(sent) ?: return@let null) }
+                ?.ifEmpty { null }
+                ?: InputKey(sent).displayName()
+        sideEffects.showMessage(
+            appContext.getString(if (on) R.string.notice_turbo_on else R.string.notice_turbo_off, name),
+            TouchR.drawable.button_turbo,
+        )
+    }
+
     private suspend fun menuShortcutOf(device: InputDevice): String? =
         inputDeviceManager
             .getGameShortcutsObservable()
@@ -428,7 +451,9 @@ class GameViewModelInput(
                 // Keys of a turbo combo (e.g. L2+R2) go straight to the game: pressing the combo must not
                 // also turn turbo on for its own buttons.
                 val isButtonEvent = action == KeyEvent.ACTION_DOWN || action == KeyEvent.ACTION_UP
+                val hadTurbo = turbo.isOn(port, bindKeyCode)
                 if (isButtonEvent && !isTurboKey && turbo.onButton(port, bindKeyCode, action == KeyEvent.ACTION_DOWN)) {
+                    if (turbo.isOn(port, bindKeyCode) != hadTurbo) tellTurbo(port, bindKeyCode, !hadTurbo)
                     return@safeCollect
                 }
                 if (action == KeyEvent.ACTION_DOWN) heldInCore.add(port to bindKeyCode)

@@ -11,6 +11,7 @@
 #include "libretro.h"
 #include "libretrodroid.h"
 #include "platform_sdl.h"
+#include "touch/layout.h"
 #include "translate.h"
 
 using libretrodroid::Input;
@@ -296,8 +297,11 @@ uint32_t Controls::withTurbo(int player, uint32_t buttons) {
         } else if (does == Does::Pass && pressed) {
             own.plain |= mask;
         } else if (does == Does::Consumed && pressed) {
-            const auto name = keyedAs(Action(button), keySet);
-            message = {"turbo", tl(turbo.buttons(player).contains(button) ? "Turbo on: %1" : "Turbo off: %1").arg(isArcade(name) ? arcadeName(name) : actionName(Action(button))).toStdString()};
+            const auto key = keyedAs(Action(button), keySet);
+            const auto* controller = controllers[size_t(player)];
+            auto name = isArcade(key) ? arcadeName(key) : controller != nullptr ? QString::fromStdString(lemuroid::touch::signOf(controller->touchControllerId, button)) : QString();
+            if (name.isEmpty()) name = actionName(Action(button));
+            message = {"turbo", tl(turbo.buttons(player).contains(button) ? "Turbo on: %1" : "Turbo off: %1").arg(name).toStdString()};
         }
     }
     own.held = buttons;

@@ -566,6 +566,8 @@
     <string name="notice_restarted">Peli käynnistetty uudelleen</string>
     <string name="notice_sound_on">Ääni päällä</string>
     <string name="notice_sound_off">Ääni pois</string>
+    <string name="notice_turbo_on">Turbo päällä: %1$s</string>
+    <string name="notice_turbo_off">Turbo pois: %1$s</string>
     <string name="notice_connected">%1$s yhdistetty</string>
     <string name="notice_disconnected">%1$s irrotettu</string>
     <string name="notice_player">Pelaaja %1$s</string>

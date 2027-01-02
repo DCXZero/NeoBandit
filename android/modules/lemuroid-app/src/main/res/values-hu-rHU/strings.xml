@@ -551,6 +551,8 @@
     <string name="notice_restarted">Játék újraindítva</string>
     <string name="notice_sound_on">Hang be</string>
     <string name="notice_sound_off">Hang ki</string>
+    <string name="notice_turbo_on">Turbó be: %1$s</string>
+    <string name="notice_turbo_off">Turbó ki: %1$s</string>
     <string name="notice_connected">%1$s csatlakoztatva</string>
     <string name="notice_disconnected">%1$s leválasztva</string>
     <string name="notice_player">%1$s. játékos</string>

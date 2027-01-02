@@ -567,6 +567,8 @@
     <string name="notice_restarted">Гру перезапущено</string>
     <string name="notice_sound_on">Звук увімкнено</string>
     <string name="notice_sound_off">Звук вимкнено</string>
+    <string name="notice_turbo_on">Турбо увімкнено: %1$s</string>
+    <string name="notice_turbo_off">Турбо вимкнено: %1$s</string>
     <string name="notice_connected">Під\'єднано: %1$s</string>
     <string name="notice_disconnected">Від\'єднано: %1$s</string>
     <string name="notice_player">Гравець %1$s</string>

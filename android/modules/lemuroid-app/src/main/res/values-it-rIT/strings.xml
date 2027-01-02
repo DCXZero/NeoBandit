@@ -566,6 +566,8 @@
     <string name="notice_restarted">Gioco riavviato</string>
     <string name="notice_sound_on">Audio attivo</string>
     <string name="notice_sound_off">Audio disattivato</string>
+    <string name="notice_turbo_on">Turbo attivo: %1$s</string>
+    <string name="notice_turbo_off">Turbo disattivo: %1$s</string>
     <string name="notice_connected">%1$s collegato</string>
     <string name="notice_disconnected">%1$s scollegato</string>
     <string name="notice_player">Giocatore %1$s</string>

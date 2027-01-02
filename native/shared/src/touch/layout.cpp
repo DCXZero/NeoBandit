@@ -815,6 +815,19 @@ ControllerButtons buttonsOf(const std::string& controller) {
     return result;
 }
 
+std::string signOf(const std::string& controller, int id) {
+    const auto buttons = buttonsOf(controller).buttons;
+    const auto button = std::ranges::find(buttons, id, &ButtonName::id);
+    if (button == buttons.end()) return {};
+    switch (button->icon) {
+        case Icon::Cross: return "\u2715";
+        case Icon::Circle: return "\u25CB";
+        case Icon::Square: return "\u25A1";
+        case Icon::Triangle: return "\u25B3";
+        default: return button->label;
+    }
+}
+
 Layout layOut(const std::string& controller, const Screen& screen) {
     Layout layout;
     layout.viewport = {0, screen.topInset, screen.width, screen.height};

@@ -564,6 +564,8 @@
     <string name="notice_restarted">게임을 다시 시작함</string>
     <string name="notice_sound_on">소리 켜짐</string>
     <string name="notice_sound_off">소리 꺼짐</string>
+    <string name="notice_turbo_on">터보 켜짐: %1$s</string>
+    <string name="notice_turbo_off">터보 꺼짐: %1$s</string>
     <string name="notice_connected">%1$s 연결됨</string>
     <string name="notice_disconnected">%1$s 연결 끊김</string>
     <string name="notice_player">플레이어 %1$s</string>

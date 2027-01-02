@@ -565,6 +565,8 @@
     <string name="notice_restarted">Έγινε επανεκκίνηση του παιχνιδιού</string>
     <string name="notice_sound_on">Ήχος ενεργός</string>
     <string name="notice_sound_off">Ήχος ανενεργός</string>
+    <string name="notice_turbo_on">Turbo ενεργό: %1$s</string>
+    <string name="notice_turbo_off">Turbo ανενεργό: %1$s</string>
     <string name="notice_connected">Συνδέθηκε: %1$s</string>
     <string name="notice_disconnected">Αποσυνδέθηκε: %1$s</string>
     <string name="notice_player">Παίκτης %1$s</string>

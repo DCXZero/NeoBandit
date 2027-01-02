@@ -566,6 +566,8 @@
     <string name="notice_restarted">ゲームを再起動しました</string>
     <string name="notice_sound_on">音声オン</string>
     <string name="notice_sound_off">音声オフ</string>
+    <string name="notice_turbo_on">連射オン: %1$s</string>
+    <string name="notice_turbo_off">連射オフ: %1$s</string>
     <string name="notice_connected">%1$s を接続しました</string>
     <string name="notice_disconnected">%1$s の接続が切れました</string>
     <string name="notice_player">プレイヤー %1$s</string>

@@ -67,6 +67,11 @@ JNIEXPORT jstring JNICALL Java_com_swordfish_touchinput_nativelib_NativeTouch_na
     return jni::toJava(env, touch::preferenceKey(jni::fromJava(env, controllerId), static_cast<touch::Orientation>(orientation)));
 }
 
+JNIEXPORT jstring JNICALL Java_com_swordfish_touchinput_nativelib_NativeTouch_nativeSignOf(
+        JNIEnv* env, jclass, jstring controllerId, jint button) {
+    return jni::toJava(env, touch::signOf(jni::fromJava(env, controllerId), button));
+}
+
 /** { scale, rotation, marginX, marginY, opacity }. */
 JNIEXPORT jfloatArray JNICALL Java_com_swordfish_touchinput_nativelib_NativeTouch_nativeDefaultSettings(
         JNIEnv* env, jclass, jfloat leftInsetDp, jfloat rightInsetDp, jfloat bottomInsetDp) {

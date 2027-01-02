@@ -567,6 +567,8 @@
     <string name="notice_restarted">Игра перезапущена</string>
     <string name="notice_sound_on">Звук включён</string>
     <string name="notice_sound_off">Звук выключен</string>
+    <string name="notice_turbo_on">Турбо включено: %1$s</string>
+    <string name="notice_turbo_off">Турбо выключено: %1$s</string>
     <string name="notice_connected">Подключено: %1$s</string>
     <string name="notice_disconnected">Отключено: %1$s</string>
     <string name="notice_player">Игрок %1$s</string>

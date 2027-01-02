@@ -551,6 +551,8 @@
     <string name="notice_restarted">Speletjie oorbegin</string>
     <string name="notice_sound_on">Klank aan</string>
     <string name="notice_sound_off">Klank af</string>
+    <string name="notice_turbo_on">Turbo aan: %1$s</string>
+    <string name="notice_turbo_off">Turbo af: %1$s</string>
     <string name="notice_connected">%1$s gekoppel</string>
     <string name="notice_disconnected">%1$s ontkoppel</string>
     <string name="notice_player">Speler %1$s</string>

@@ -562,6 +562,8 @@
     <string name="notice_restarted">Đã khởi động lại trò chơi</string>
     <string name="notice_sound_on">Bật tiếng</string>
     <string name="notice_sound_off">Tắt tiếng</string>
+    <string name="notice_turbo_on">Bật turbo: %1$s</string>
+    <string name="notice_turbo_off">Tắt turbo: %1$s</string>
     <string name="notice_connected">Đã kết nối %1$s</string>
     <string name="notice_disconnected">Đã ngắt kết nối %1$s</string>
     <string name="notice_player">Người chơi %1$s</string>

@@ -558,6 +558,8 @@
     <string name="notice_restarted">המשחק הופעל מחדש</string>
     <string name="notice_sound_on">הקול פועל</string>
     <string name="notice_sound_off">הקול כבוי</string>
+    <string name="notice_turbo_on">טורבו פועל: %1$s</string>
+    <string name="notice_turbo_off">טורבו כבוי: %1$s</string>
     <string name="notice_connected">%1$s התחבר</string>
     <string name="notice_disconnected">%1$s התנתק</string>
     <string name="notice_player">שחקן %1$s</string>

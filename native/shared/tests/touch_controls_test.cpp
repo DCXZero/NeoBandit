@@ -145,6 +145,11 @@ TEST_CASE("The buttons of each controller, for a list") {
     CHECK(called(b::R2) == "R");
     CHECK(dreamcast.leftStick);
     CHECK_FALSE(dreamcast.rightStick);
+    CHECK(signOf("DREAMCAST", b::B) == "A");
+    CHECK(signOf("PSX_DUALSHOCK", b::A) == "\u25CB");
+    CHECK(signOf("PSX_DUALSHOCK", b::L1) == "L1");
+    CHECK(signOf("GBA", b::X).empty());
+    CHECK(signOf("nothing", b::A).empty());
     // The right one is I.
     CHECK(buttonsOf("PCE").buttons.front().id == b::A);
     CHECK(buttonsOf("PCE").buttons.front().label == "I");

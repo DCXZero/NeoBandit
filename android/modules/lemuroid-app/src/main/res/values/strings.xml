@@ -617,6 +617,8 @@
     <string name="notice_restarted">Game restarted</string>
     <string name="notice_sound_on">Sound on</string>
     <string name="notice_sound_off">Sound off</string>
+    <string name="notice_turbo_on">Turbo on: %1$s</string>
+    <string name="notice_turbo_off">Turbo off: %1$s</string>
     <string name="notice_connected">%1$s connected</string>
     <string name="notice_disconnected">%1$s disconnected</string>
     <string name="notice_player">Player %1$s</string>

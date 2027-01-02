@@ -567,6 +567,8 @@
     <string name="notice_restarted">Gra uruchomiona od nowa</string>
     <string name="notice_sound_on">Dźwięk włączony</string>
     <string name="notice_sound_off">Dźwięk wyłączony</string>
+    <string name="notice_turbo_on">Turbo włączone: %1$s</string>
+    <string name="notice_turbo_off">Turbo wyłączone: %1$s</string>
     <string name="notice_connected">Podłączono: %1$s</string>
     <string name="notice_disconnected">Odłączono: %1$s</string>
     <string name="notice_player">Gracz %1$s</string>

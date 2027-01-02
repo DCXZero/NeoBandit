@@ -565,6 +565,8 @@
     <string name="notice_restarted">Spillet er startet på nytt</string>
     <string name="notice_sound_on">Lyd på</string>
     <string name="notice_sound_off">Lyd av</string>
+    <string name="notice_turbo_on">Turbo på: %1$s</string>
+    <string name="notice_turbo_off">Turbo av: %1$s</string>
     <string name="notice_connected">%1$s tilkoblet</string>
     <string name="notice_disconnected">%1$s frakoblet</string>
     <string name="notice_player">Spiller %1$s</string>

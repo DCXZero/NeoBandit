@@ -566,6 +566,8 @@
     <string name="notice_restarted">Игра је поново покренута</string>
     <string name="notice_sound_on">Звук је укључен</string>
     <string name="notice_sound_off">Звук је искључен</string>
+    <string name="notice_turbo_on">Турбо укључен: %1$s</string>
+    <string name="notice_turbo_off">Турбо искључен: %1$s</string>
     <string name="notice_connected">Повезано: %1$s</string>
     <string name="notice_disconnected">Прекинута веза: %1$s</string>
     <string name="notice_player">Играч %1$s</string>

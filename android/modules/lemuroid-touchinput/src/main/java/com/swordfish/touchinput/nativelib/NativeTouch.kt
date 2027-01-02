@@ -35,6 +35,12 @@ object NativeTouch {
         orientation: Int,
     ): String = nativePreferenceKey(controllerId, orientation)
 
+    /** How a message calls RetroPad button [button] of a controller; empty if the console doesn't have it. */
+    fun signOf(
+        controllerId: String,
+        button: Int,
+    ): String = nativeSignOf(controllerId, button)
+
     fun defaultSettings(
         leftInsetDp: Float,
         rightInsetDp: Float,
@@ -192,6 +198,11 @@ object NativeTouch {
     @JvmStatic private external fun nativePreferenceKey(
         controllerId: String,
         orientation: Int,
+    ): String
+
+    @JvmStatic private external fun nativeSignOf(
+        controllerId: String,
+        button: Int,
     ): String
 
     @JvmStatic private external fun nativeDefaultSettings(

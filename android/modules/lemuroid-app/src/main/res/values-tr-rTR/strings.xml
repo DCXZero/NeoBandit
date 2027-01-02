@@ -565,6 +565,8 @@
     <string name="notice_restarted">Oyun yeniden başlatıldı</string>
     <string name="notice_sound_on">Ses açık</string>
     <string name="notice_sound_off">Ses kapalı</string>
+    <string name="notice_turbo_on">Turbo açık: %1$s</string>
+    <string name="notice_turbo_off">Turbo kapalı: %1$s</string>
     <string name="notice_connected">%1$s bağlandı</string>
     <string name="notice_disconnected">%1$s bağlantısı kesildi</string>
     <string name="notice_player">Oyuncu %1$s</string>

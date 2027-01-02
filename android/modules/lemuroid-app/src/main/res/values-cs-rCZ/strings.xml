@@ -566,6 +566,8 @@
     <string name="notice_restarted">Hra restartována</string>
     <string name="notice_sound_on">Zvuk zapnut</string>
     <string name="notice_sound_off">Zvuk vypnut</string>
+    <string name="notice_turbo_on">Turbo zapnuto: %1$s</string>
+    <string name="notice_turbo_off">Turbo vypnuto: %1$s</string>
     <string name="notice_connected">Připojeno: %1$s</string>
     <string name="notice_disconnected">Odpojeno: %1$s</string>
     <string name="notice_player">Hráč %1$s</string>
