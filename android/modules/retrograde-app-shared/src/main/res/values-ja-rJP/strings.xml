@@ -160,6 +160,7 @@
     <string name="value_psp_button_circle">○ マル</string>
     <string name="setting_description_internal_resolution">高負荷！\n高性能な端末が必要です！\nゲームが遅くなったり、バッテリー消費が増えたり、端末が熱くなったりすることがあります。</string>
     <string name="setting_description_demanding">パフォーマンスへの影響：中\n性能の低い端末ではゲームが遅くなることがあります。</string>
+    <string name="value_resolution_app">アプリの設定</string>
     <string name="value_resolution_native">ネイティブ</string>
     <string name="setting_note_internal_resolution">Nintendo 64、PlayStation、PSP、Dreamcast、Nintendo 3DS用。機種ごとの設定は「コアの設定」で変更できます。</string>
     <string name="value_resolution_native_240p">ネイティブ (240p)</string>

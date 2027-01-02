@@ -6,6 +6,7 @@
         <file>about/window-light.png</file>
         <file>fonts/Inter-Medium.otf</file>
         <file>fonts/Inter-SemiBold.otf</file>
+        <file alias="fonts/symbols.ttf">../../android/modules/lemuroid-app/src/main/res/font/symbols.ttf</file>
         <file>gamecontrollerdb.txt</file>
         <file>loading.png</file>
         <file>setup/auto.png</file>

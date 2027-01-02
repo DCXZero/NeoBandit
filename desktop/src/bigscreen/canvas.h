@@ -50,6 +50,8 @@ struct Pixels {
 /** Fonts' files. They must outlive the canvas. */
 struct Fonts {
     std::string_view medium, bold;
+    /** Goes with both. */
+    std::string_view symbols;
 };
 
 /**

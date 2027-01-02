@@ -143,6 +143,7 @@
     <string name="value_psp_button_circle">○ Kör</string>
     <string name="setting_description_internal_resolution">Erőforrásigényes!\nErős eszköz kell hozzá!\nA játékok lelassulhatnak, több akkumulátort fogyaszthatnak és túlmelegíthetik az eszközt.</string>
     <string name="setting_description_demanding">Mérsékelt hatás a teljesítményre\nLassíthatja a játékokat gyengébb eszközökön.</string>
+    <string name="value_resolution_app">Az alkalmazás beállítása</string>
     <string name="value_resolution_native">Natív</string>
     <string name="setting_note_internal_resolution">Ezekhez: Nintendo 64, PlayStation, PSP, Dreamcast és Nintendo 3DS. Mindegyiknek lehet sajátja itt: Magok beállításai.</string>
     <string name="value_resolution_native_240p">Natív (240p)</string>

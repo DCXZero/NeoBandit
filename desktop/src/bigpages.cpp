@@ -48,8 +48,8 @@ QByteArray resourceFile(const QString& name) {
 std::string_view viewOf(const QByteArray& bytes) { return {bytes.constData(), size_t(bytes.size())}; }
 
 bigscreen::Fonts fonts() {
-    static const auto medium = resourceFile(":/fonts/Inter-Medium.otf"), bold = resourceFile(":/fonts/Inter-SemiBold.otf");
-    return {viewOf(medium), viewOf(bold)};
+    static const auto medium = resourceFile(":/fonts/Inter-Medium.otf"), bold = resourceFile(":/fonts/Inter-SemiBold.otf"), symbols = resourceFile(":/fonts/symbols.ttf");
+    return {viewOf(medium), viewOf(bold), viewOf(symbols)};
 }
 
 /** The file of a font of the system's that has these letters, made of the parts that drawing needs; empty if there's none. */

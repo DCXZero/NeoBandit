@@ -931,7 +931,7 @@ const std::vector<GameSystem>& allSystems() {
                             .key = "mupen64plus-43screensize",
                             .title = "setting_ppsspp_internal_resolution",
                             .values = {
-                                {"general", "controller_default"},
+                                {"general", "value_resolution_app"},
                                 {"320x240", "value_resolution_native_240p"},
                                 {"640x480", "value_scale_2x_480p"},
                                 {"960x720", "value_scale_3x_720p"},
@@ -1038,7 +1038,7 @@ const std::vector<GameSystem>& allSystems() {
                             .key = "pcsx_rearmed_neon_enhancement_enable",
                             .title = "setting_ppsspp_internal_resolution",
                             .values = {
-                                {"general", "controller_default"},
+                                {"general", "value_resolution_app"},
                                 {"disabled", "value_resolution_native_240p"},
                                 {"enabled", "value_scale_2x_480p"},
                             },
@@ -1096,7 +1096,7 @@ const std::vector<GameSystem>& allSystems() {
                             .key = "ppsspp_internal_resolution",
                             .title = "setting_ppsspp_internal_resolution",
                             .values = {
-                                {"general", "controller_default"},
+                                {"general", "value_resolution_app"},
                                 {"480x272", "value_resolution_native_272p"},
                                 {"960x544", "value_scale_2x_544p"},
                                 {"1440x816", "value_scale_3x_816p"},
@@ -1672,7 +1672,7 @@ const std::vector<GameSystem>& allSystems() {
                             .key = "reicast_internal_resolution",
                             .title = "setting_ppsspp_internal_resolution",
                             .values = {
-                                {"general", "controller_default"},
+                                {"general", "value_resolution_app"},
                                 {"640x480", "value_resolution_native_480p"},
                                 {"960x720", "value_scale_1_5x_720p"},
                                 {"1280x960", "value_scale_2x_960p"},
@@ -1911,7 +1911,7 @@ const std::vector<GameSystem>& allSystems() {
                             .key = "citra_resolution_factor",
                             .title = "setting_ppsspp_internal_resolution",
                             .values = {
-                                {"general", "controller_default"},
+                                {"general", "value_resolution_app"},
                                 {"1", "value_resolution_native_240p"},
                                 {"2", "value_scale_2x_480p"},
                                 {"3", "value_scale_3x_720p"},

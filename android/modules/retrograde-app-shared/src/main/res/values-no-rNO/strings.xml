@@ -160,6 +160,7 @@
     <string name="value_psp_button_circle">○ Sirkel</string>
     <string name="setting_description_internal_resolution">Krevende!\nKrever en kraftig enhet!\nSpill kan gå tregere, bruke mer batteri og overopphete enheten.</string>
     <string name="setting_description_demanding">Moderat påvirkning på ytelsen\nKan gjøre spill tregere på svakere enheter.</string>
+    <string name="value_resolution_app">Appens innstilling</string>
     <string name="value_resolution_native">Opprinnelig</string>
     <string name="setting_note_internal_resolution">For Nintendo 64, PlayStation, PSP, Dreamcast og Nintendo 3DS. Hver kan ha sin egen i Core-innstillinger.</string>
     <string name="value_resolution_native_240p">Opprinnelig (240p)</string>

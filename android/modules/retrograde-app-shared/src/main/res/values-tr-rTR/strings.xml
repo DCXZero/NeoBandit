@@ -160,6 +160,7 @@
     <string name="value_psp_button_circle">○ Daire</string>
     <string name="setting_description_internal_resolution">Zorlu!\nGüçlü bir cihaz gerektirir!\nOyunlar yavaşlayabilir, daha fazla pil kullanabilir ve cihazı aşırı ısıtabilir.</string>
     <string name="setting_description_demanding">Orta düzeyde performans etkisi\nDaha zayıf cihazlarda oyunları yavaşlatabilir.</string>
+    <string name="value_resolution_app">Uygulama ayarı</string>
     <string name="value_resolution_native">Yerel</string>
     <string name="setting_note_internal_resolution">Nintendo 64, PlayStation, PSP, Dreamcast ve Nintendo 3DS için. Her biri Çekirdek ayarları bölümünde kendi değerine sahip olabilir.</string>
     <string name="value_resolution_native_240p">Yerel (240p)</string>

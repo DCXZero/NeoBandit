@@ -297,11 +297,7 @@ uint32_t Controls::withTurbo(int player, uint32_t buttons) {
         } else if (does == Does::Pass && pressed) {
             own.plain |= mask;
         } else if (does == Does::Consumed && pressed) {
-            const auto key = keyedAs(Action(button), keySet);
-            const auto* controller = controllers[size_t(player)];
-            auto name = isArcade(key) ? arcadeName(key) : controller != nullptr ? QString::fromStdString(lemuroid::touch::signOf(controller->touchControllerId, button)) : QString();
-            if (name.isEmpty()) name = actionName(Action(button));
-            message = {"turbo", tl(turbo.buttons(player).contains(button) ? "Turbo on: %1" : "Turbo off: %1").arg(name).toStdString()};
+            message = {"turbo", tl(turbo.buttons(player).contains(button) ? "Turbo on: %1" : "Turbo off: %1").arg(signOf(player, button)).toStdString()};
         }
     }
     own.held = buttons;
@@ -312,6 +308,33 @@ uint32_t Controls::withTurbo(int player, uint32_t buttons) {
         if (time % (lemuroid::input::TURBO_PRESS_MS + lemuroid::input::TURBO_RELEASE_MS) < lemuroid::input::TURBO_PRESS_MS) result |= bit(unsigned(button));
     }
     return result;
+}
+
+QString Controls::signOf(int player, int button) const {
+    const auto key = keyedAs(Action(button), keySet);
+    if (isArcade(key)) return arcadeName(key);
+    const auto* controller = controllers[size_t(player)];
+    const auto sign = controller != nullptr ? withSymbols(QString::fromStdString(lemuroid::touch::signOf(controller->touchControllerId, button))) : QString();
+    return sign.isEmpty() ? actionName(Action(button)) : sign;
+}
+
+std::string Controls::turboSign() const {
+    QStringList lines;
+    bool others = false;
+    for (int player = 0; player < PLAYERS; player++) {
+        const auto on = turbo.buttons(player);
+        if (on.empty()) continue;
+        QStringList signs;
+        for (const auto action : {Action::A, Action::B, Action::X, Action::Y, Action::L, Action::R, Action::L2, Action::R2}) {
+            if (on.contains(int(action))) signs << signOf(player, int(action));
+        }
+        // An arcade machine's letters are in other places.
+        if (isArcade(keyedAs(Action::A, keySet))) signs.sort();
+        others = others || player > 0;
+        lines << QString("P%1: %2").arg(player + 1).arg(signs.join(", "));
+    }
+    // Alone, there's nobody to tell from.
+    return (others ? lines.join('\n') : lines.join(QString()).mid(4)).toStdString();
 }
 
 std::optional<std::string> Controls::turboChanged() {

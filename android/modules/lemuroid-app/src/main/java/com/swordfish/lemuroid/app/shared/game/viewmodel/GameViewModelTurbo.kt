@@ -29,9 +29,13 @@ class GameViewModelTurbo(
     private val turbo = NativeInput.Turbo()
     private val repeaters = mutableMapOf<Pair<Int, Int>, Job>()
     private val firstPlayerMask = MutableStateFlow(0)
+    private val buttonsState = MutableStateFlow<Map<Int, Set<Int>>>(emptyMap())
 
     /** The first player's buttons (a bit per RetroPad button) with turbo on, highlighted on the touch controls. */
     val firstPlayerTurboButtons: StateFlow<Int> = firstPlayerMask
+
+    /** Each player's buttons (RetroPad's numbers) with turbo on, of those that have any. */
+    val buttons: StateFlow<Map<Int, Set<Int>>> = buttonsState
 
     /** Turns turbo back on for the game's buttons from last time, once per session. */
     fun restoreSaved() {
@@ -140,6 +144,7 @@ class GameViewModelTurbo(
     private fun updateKeys() {
         firstPlayerButtons = turbo.buttons(0).fold(0) { all, button -> all or (1 shl button) }
         firstPlayerMask.value = firstPlayerButtons
+        buttonsState.value = (0 until PLAYERS).associateWith { turbo.buttons(it) }.filterValues { it.isNotEmpty() }
     }
 
     private fun saveIfChanged() {
@@ -170,5 +175,6 @@ class GameViewModelTurbo(
     companion object {
         private const val PREFS_NAME = "game_turbo"
         private const val ALL_BUTTONS = 0xFFFF
+        private const val PLAYERS = 4
     }
 }

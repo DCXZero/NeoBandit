@@ -160,6 +160,7 @@
     <string name="value_psp_button_circle">○ Коло</string>
     <string name="setting_description_internal_resolution">Вимогливо!\nПотрібен потужний пристрій!\nІгри можуть сповільнюватися, більше витрачати батарею й перегрівати пристрій.</string>
     <string name="setting_description_demanding">Помірний вплив на продуктивність\nМоже сповільнити ігри на слабших пристроях.</string>
+    <string name="value_resolution_app">Налаштування застосунку</string>
     <string name="value_resolution_native">Рідна</string>
     <string name="setting_note_internal_resolution">Для Nintendo 64, PlayStation, PSP, Dreamcast і Nintendo 3DS. Кожна може мати власну: Налаштування ядер.</string>
     <string name="value_resolution_native_240p">Рідна (240p)</string>

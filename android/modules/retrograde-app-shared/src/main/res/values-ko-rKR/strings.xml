@@ -160,6 +160,7 @@
     <string name="value_psp_button_circle">○ 동그라미</string>
     <string name="setting_description_internal_resolution">부담이 큽니다!\n성능 좋은 기기가 필요합니다!\n게임이 느려지고, 배터리를 더 쓰고, 기기가 과열될 수 있습니다.</string>
     <string name="setting_description_demanding">성능에 보통 수준의 영향\n성능이 낮은 기기에서는 게임이 느려질 수 있습니다.</string>
+    <string name="value_resolution_app">앱 설정</string>
     <string name="value_resolution_native">기본</string>
     <string name="setting_note_internal_resolution">Nintendo 64, PlayStation, PSP, Dreamcast, Nintendo 3DS용입니다. 기기별 설정은 코어 설정에서 바꿀 수 있습니다.</string>
     <string name="value_resolution_native_240p">기본 (240p)</string>

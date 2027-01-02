@@ -160,6 +160,7 @@
     <string name="value_psp_button_circle">○ Κύκλος</string>
     <string name="setting_description_internal_resolution">Απαιτητικό!\nΧρειάζεται ισχυρή συσκευή!\nΤα παιχνίδια μπορεί να καθυστερούν, να καταναλώνουν περισσότερη μπαταρία και να υπερθερμαίνουν τη συσκευή.</string>
     <string name="setting_description_demanding">Μέτρια επίδραση στην απόδοση\nΜπορεί να επιβραδύνει τα παιχνίδια σε πιο αδύναμες συσκευές.</string>
+    <string name="value_resolution_app">Ρύθμιση εφαρμογής</string>
     <string name="value_resolution_native">Εγγενής</string>
     <string name="setting_note_internal_resolution">Για Nintendo 64, PlayStation, PSP, Dreamcast και Nintendo 3DS. Το καθένα μπορεί να έχει τη δική του στις Ρυθμίσεις πυρήνων.</string>
     <string name="value_resolution_native_240p">Εγγενής (240p)</string>

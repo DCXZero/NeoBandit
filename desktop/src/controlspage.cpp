@@ -50,7 +50,7 @@ std::vector<Row> same(std::initializer_list<Action> actions) {
 }
 
 QString sonyName(Action action) {
-    const auto named = [](const char* sign, const char* name) { return QString::fromUtf8(sign) + "  " + tl(name); };
+    const auto named = [](const char* sign, const char* name) { return withSymbols(QString::fromUtf8(sign)) + "  " + tl(name); };
     switch (action) {
         case Action::Cross: return named("\u2715", later("Cross"));
         case Action::Circle: return named("\u25CB", later("Circle"));
@@ -140,10 +140,7 @@ QString fullName(Action action, const QString& name) {
     if (action >= Action::Up && action <= Action::Right) return tl(std::array {later("D-pad up"), later("D-pad down"), later("D-pad left"), later("D-pad right")}[size_t(action) - size_t(Action::Up)]);
     if (action >= Action::LeftStickLeft && action <= Action::LeftStickDown) return tl(std::array {later("Left stick left"), later("Left stick right"), later("Left stick up"), later("Left stick down")}[size_t(action) - size_t(Action::LeftStickLeft)]);
     if (action >= Action::RightStickLeft && action <= Action::RightStickDown) return tl(std::array {later("Right stick left"), later("Right stick right"), later("Right stick up"), later("Right stick down")}[size_t(action) - size_t(Action::RightStickLeft)]);
-    // Without the symbol: its name says it.
-    auto simple = name.simplified();
-    for (const auto symbol : {u'\u2715', u'\u25CB', u'\u25A1', u'\u25B3'}) if (simple.startsWith(symbol)) return simple.mid(1).trimmed();
-    return simple;
+    return name.simplified();
 }
 
 QString codeName(bool keyboard, int code) { return QString::fromStdString(keyboard ? keyName(code) : gamepadCodeName(code)); }
@@ -199,16 +196,6 @@ QPixmap placePicture(int filled, const QPalette& palette, double ratio) {
         painter.drawEllipse(places[i], RADIUS, RADIUS);
     }
     return picture;
-}
-
-QPixmap symbolPicture(const QString& label, const QPalette& palette, double ratio) {
-    constexpr int SIZE = 18;
-    QPixmap picture(QSize(SIZE, SIZE) * ratio);
-    picture.setDevicePixelRatio(ratio);
-    picture.fill(Qt::transparent);
-    QPainter painter(&picture);
-    painter.setRenderHint(QPainter::Antialiasing);
-    return drawSymbol(painter, label, {SIZE / 2.0, SIZE / 2.0}, 6.2, palette.color(QPalette::Text)) ? picture : QPixmap();
 }
 
 /** The gamepad's button for those of the PlayStation and Nintendo 64, which have keys of their own. */
@@ -315,7 +302,7 @@ QString keysHelp(const Bindings& keys) {
             for (const auto& line : section.rows) all << namesOf(*line.key);
             row(section.title, all.join(", "));
         } else {
-            for (const auto& line : section.rows) row(withSymbols(line.name.simplified().toHtmlEscaped(), QApplication::font(), QApplication::palette().color(QPalette::Text)), namesOf(*line.key));
+            for (const auto& line : section.rows) row(line.name.simplified().toHtmlEscaped(), namesOf(*line.key));
         }
     }
     row(tl("Touch screen"), tl("Mouse"));
@@ -378,7 +365,7 @@ ControlsPage::ControlsPage(Settings& settings, const std::vector<Controls::Gamep
     message = new QLabel;
     message->setObjectName("controlsMessage");
     message->setWordWrap(true);
-    message->setTextFormat(Qt::RichText);
+    message->setTextFormat(Qt::PlainText);
     message->setAlignment(Qt::AlignLeft | Qt::AlignTop);
     // The picture stays where it is, however long the message.
     message->setFixedHeight(8 * message->fontMetrics().lineSpacing());
@@ -482,7 +469,7 @@ void ControlsPage::addTab(const QString& name, QWidget* page) {
 
 /** Any text: it's not read as HTML. */
 void ControlsPage::say(const QString& text) {
-    message->setText(withSymbols(text.toHtmlEscaped().replace('\n', "<br>"), message->font(), palette().color(QPalette::Text)));
+    message->setText(text);
 }
 
 void ControlsPage::showTab(int chosen) {
@@ -543,12 +530,6 @@ void ControlsPage::showRows() {
                 name->setToolTip(tl("This console doesn't have it"));
             }
             about[name] = shows;
-            if (const auto drawn = symbolPicture(row.name.section(' ', 0, 0), palette(), devicePixelRatioF()); !drawn.isNull()) {
-                auto* symbol = new QLabel;
-                symbol->setPixmap(drawn);
-                parts->addWidget(symbol);
-                text->setText(row.name.section(' ', 1).trimmed());
-            }
             parts->addWidget(text, 1);
             grid->addWidget(name, line, place >= 0 ? 1 : 0, 1, place >= 0 ? 1 : 2);
             if (row.key) addPlace(row, true, table, line);
@@ -601,7 +582,7 @@ void ControlsPage::showCodes() {
         QStringList names;
         for (const int code : codes) names << codeName(place.keyboard, code);
         const auto keys = names.isEmpty() ? text("value_mupen64plus_mupen64plus_pak1_none") : names.join(", ");
-        place.button->setToolTip("<span>" + withSymbols(keys.toHtmlEscaped(), QToolTip::font(), palette().color(QPalette::ToolTipText)) + "</span>");
+        place.button->setToolTip("<span>" + keys.toHtmlEscaped() + "</span>");
         place.button->setAccessibleName(QString("%1, %2: %3").arg(place.name, place.keyboard ? tl("Keyboard") : tl("Gamepad"), keys));
     }
     showPicture();

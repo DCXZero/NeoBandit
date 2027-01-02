@@ -160,6 +160,7 @@
     <string name="value_psp_button_circle">○ Cerchio</string>
     <string name="setting_description_internal_resolution">Impegnativo!\nServe un dispositivo potente!\nI giochi possono rallentare, consumare più batteria e surriscaldare il dispositivo.</string>
     <string name="setting_description_demanding">Impatto moderato sulle prestazioni\nPuò rallentare i giochi sui dispositivi meno potenti.</string>
+    <string name="value_resolution_app">Impostazione dell\'app</string>
     <string name="value_resolution_native">Nativa</string>
     <string name="setting_note_internal_resolution">Per Nintendo 64, PlayStation, PSP, Dreamcast e Nintendo 3DS. Ognuna può avere la propria in Impostazioni dei core.</string>
     <string name="value_resolution_native_240p">Nativa (240p)</string>

@@ -67,7 +67,7 @@ QString text(const std::string& id) {
         if (languageInUse() != "en") all.insert(load(languageInUse()));
         return all;
     }();
-    return texts.value(QString::fromStdString(id));
+    return withSymbols(texts.value(QString::fromStdString(id)));
 }
 
 QString systemName(const lemuroid::catalog::GameSystem& system) {

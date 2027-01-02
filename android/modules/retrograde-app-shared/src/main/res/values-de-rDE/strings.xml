@@ -160,6 +160,7 @@
     <string name="value_psp_button_circle">○ Kreis</string>
     <string name="setting_description_internal_resolution">Anspruchsvoll!\nBraucht ein leistungsstarkes Gerät!\nSpiele können langsamer laufen, mehr Akku verbrauchen und das Gerät überhitzen.</string>
     <string name="setting_description_demanding">Mäßige Auswirkung auf die Leistung\nKann Spiele auf schwächeren Geräten verlangsamen.</string>
+    <string name="value_resolution_app">App-Einstellung</string>
     <string name="value_resolution_native">Nativ</string>
     <string name="setting_note_internal_resolution">Für Nintendo 64, PlayStation, PSP, Dreamcast und Nintendo 3DS. Jedes System kann in Core-Einstellungen eine eigene haben.</string>
     <string name="value_resolution_native_240p">Nativ (240p)</string>

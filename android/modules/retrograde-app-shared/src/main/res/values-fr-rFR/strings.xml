@@ -160,6 +160,7 @@
     <string name="value_psp_button_circle">○ Rond</string>
     <string name="setting_description_internal_resolution">Exigeant !\nNécessite un appareil puissant !\nLes jeux peuvent ralentir, consommer plus de batterie et faire chauffer l\'appareil.</string>
     <string name="setting_description_demanding">Impact modéré sur les performances\nPeut ralentir les jeux sur les appareils moins puissants.</string>
+    <string name="value_resolution_app">Réglage de l\'application</string>
     <string name="value_resolution_native">Native</string>
     <string name="setting_note_internal_resolution">Pour Nintendo 64, PlayStation, PSP, Dreamcast et Nintendo 3DS. Chacune peut avoir la sienne dans Paramètres des cœurs.</string>
     <string name="value_resolution_native_240p">Native (240p)</string>

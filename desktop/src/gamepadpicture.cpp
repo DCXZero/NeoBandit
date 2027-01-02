@@ -90,54 +90,9 @@ void light(QPainter& painter, const QPainterPath& shape, QColor color) {
     painter.fillPath(shape, color);
 }
 
-/** PlayStation's, or an empty path. Drawn: each font has them in sizes of its own. */
-QPainterPath symbol(const QString& label, double size) {
-    QPainterPath path;
-    // They look the same size with these.
-    if (label == "\u25CB") path.addEllipse(QPointF(0, 0), size, size);
-    if (label == "\u25A1") path.addRect(QRectF(-size * 0.88, -size * 0.88, size * 1.76, size * 1.76));
-    if (label == "\u25B3") path = closed({{0, -size * 1.1}, {size * 1.08, size * 0.77}, {-size * 1.08, size * 0.77}});
-    if (label == "\u2715") {
-        const double end = size * 0.85;
-        path.moveTo(-end, -end);
-        path.lineTo(end, end);
-        path.moveTo(end, -end);
-        path.lineTo(-end, end);
-    }
-    return path;
-}
-
 QString percent(float value) { return QString("%1%").arg(std::lround(value * 100)); }
 
 } // namespace
-
-bool drawSymbol(QPainter& painter, const QString& label, QPointF place, double size, const QColor& color) {
-    const auto path = symbol(label, size);
-    if (path.isEmpty()) return false;
-    painter.setBrush(Qt::NoBrush);
-    painter.setPen(QPen(color, size * 0.3, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
-    painter.drawPath(path.translated(place));
-    return true;
-}
-
-QString withSymbols(QString html, const QFont& font, const QColor& color) {
-    const int side = QFontMetrics(font).ascent() + 2;
-    for (const QString label : {"\u2715", "\u25A1", "\u25CB", "\u25B3"}) {
-        if (!html.contains(label)) continue;
-        // Sharp on every screen.
-        constexpr int SHARP = 3;
-        QImage image(QSize(side, side) * SHARP, QImage::Format_ARGB32_Premultiplied);
-        image.fill(Qt::transparent);
-        QPainter painter(&image);
-        painter.setRenderHint(QPainter::Antialiasing);
-        drawSymbol(painter, label, QPointF(side, side) * SHARP / 2, side * SHARP * 0.34, color);
-        painter.end();
-        QBuffer file;
-        image.save(&file, "PNG");
-        html.replace(label, QString("<img src=\"data:image/png;base64,%1\" width=\"%2\" height=\"%2\" style=\"vertical-align: middle\">").arg(QString::fromLatin1(file.data().toBase64())).arg(side));
-    }
-    return html;
-}
 
 /** Its points, from the picture's corner. */
 static std::vector<bigscreen::Point> pointsOf(const QPainterPath& path, QPointF from) {
@@ -168,26 +123,6 @@ std::shared_ptr<const bigscreen::GamepadShapes> gamepadShapes() {
         return shapes;
     }();
     return all;
-}
-
-bigscreen::GamepadView::Label gamepadLabel(const QString& label) {
-    bigscreen::GamepadView::Label made {.text = label.toStdString()};
-    const auto path = symbol(label, FACE_RADIUS * 0.5);
-    if (path.isEmpty()) return made;
-    if (label == "\u2715") {
-        const auto lines = path.toSubpathPolygons();
-        const auto points = [&](int line) {
-            std::vector<bigscreen::Point> all;
-            for (const auto& each : lines[line]) all.push_back({float(each.x()), float(each.y())});
-            return all;
-        };
-        made.line = points(0);
-        made.other = points(1);
-    } else {
-        made.line = pointsOf(path, {0, 0});
-        made.closed = true;
-    }
-    return made;
 }
 
 GamepadPicture::GamepadPicture(QWidget* parent) : QWidget(parent) {
@@ -288,7 +223,6 @@ void GamepadPicture::paintEvent(QPaintEvent*) {
     for (size_t i = 0; i < FACE.size(); i++) {
         if (!connected) painter.setOpacity(state.down(int(i)) ? 1 : DIM);
         const auto color = state.down(int(i)) ? palette().color(QPalette::HighlightedText) : QColor(0xe5, 0xe5, 0xe5);
-        if (drawSymbol(painter, labels[i], FACE[i], FACE_RADIUS * 0.5, color)) continue;
         letters.setPixelSize(int(FACE_RADIUS * (labels[i].size() > 1 ? 0.8 : 1.15)));
         painter.setFont(letters);
         painter.setPen(color);

@@ -36,6 +36,7 @@ import com.swordfish.libretrodroid.GLRetroView.Companion.MOTION_SOURCE_DPAD
 import com.swordfish.libretrodroid.Variable
 import com.swordfish.touchinput.nativelib.NativeTouch
 import com.swordfish.touchinput.radial.sensors.TiltConfiguration
+import com.swordfish.touchinput.radial.settings.TouchControllerID
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -343,19 +344,47 @@ class GameViewModelInput(
         keyCode: Int,
         on: Boolean,
     ) {
-        // The button that reaches the game, by the console's name for it.
-        val sent = retroGameView.buttonRemapsFlow.value[port]?.get(keyCode) ?: keyCode
-        val controllers = controllerConfigsState.value
-        val name =
-            (controllers[port] ?: controllers[0])
-                ?.let { NativeTouch.signOf(it.touchControllerID.name, RetroPadKeys.retroId(sent) ?: return@let null) }
-                ?.ifEmpty { null }
-                ?: InputKey(sent).displayName()
+        val name = signOf(port, keyCode, controllerConfigsState.value, retroGameView.buttonRemapsFlow.value)
         sideEffects.showMessage(
             appContext.getString(if (on) R.string.notice_turbo_on else R.string.notice_turbo_off, name),
             TouchR.drawable.button_turbo,
         )
     }
+
+    /** What's on the console's button that [keyCode] presses, after the game's [remaps]. */
+    private fun signOf(
+        port: Int,
+        keyCode: Int,
+        controllers: Map<Int, ControllerConfig>,
+        remaps: Map<Int, Map<Int, Int?>>,
+    ): String {
+        val sent = remaps[port]?.get(keyCode) ?: keyCode
+        val controller = (controllers[port] ?: controllers[0])?.touchControllerID?.name
+        val button = RetroPadKeys.retroId(sent)
+        val sign = if (controller != null && button != null) NativeTouch.signOf(controller, button) else ""
+        return sign.ifEmpty { InputKey(sent).displayName() }
+    }
+
+    /** The buttons with turbo on, as the console calls them, a line for each player; empty: none. */
+    val turboSign: Flow<String> =
+        combine(turbo.buttons, controllerConfigsState, retroGameView.buttonRemapsFlow) { players, controllers, remaps ->
+            val lines =
+                players.mapValues { (port, buttons) ->
+                    val signs =
+                        TURBO_ORDER
+                            .filter { RetroPadKeys.retroId(it) in buttons }
+                            .map { signOf(port, it, controllers, remaps) }
+                    // An arcade machine's letters are in other places.
+                    val arcade = controllers[0]?.touchControllerID in ARCADE_CONTROLLERS
+                    (if (arcade) signs.sorted() else signs).joinToString(", ")
+                }
+            // Alone, there's nobody to tell from.
+            if (lines.keys.all { it == 0 }) {
+                lines[0].orEmpty()
+            } else {
+                lines.map { (port, signs) -> "P${port + 1}: $signs" }.joinToString("\n")
+            }
+        }
 
     private suspend fun menuShortcutOf(device: InputDevice): String? =
         inputDeviceManager
@@ -522,3 +551,18 @@ class GameViewModelInput(
         }
     }
 }
+
+private val ARCADE_CONTROLLERS = setOf(TouchControllerID.ARCADE_4, TouchControllerID.ARCADE_6)
+
+/** What can have turbo, in the order it's told. */
+private val TURBO_ORDER =
+    listOf(
+        KeyEvent.KEYCODE_BUTTON_A,
+        KeyEvent.KEYCODE_BUTTON_B,
+        KeyEvent.KEYCODE_BUTTON_X,
+        KeyEvent.KEYCODE_BUTTON_Y,
+        KeyEvent.KEYCODE_BUTTON_L1,
+        KeyEvent.KEYCODE_BUTTON_R1,
+        KeyEvent.KEYCODE_BUTTON_L2,
+        KeyEvent.KEYCODE_BUTTON_R2,
+    )

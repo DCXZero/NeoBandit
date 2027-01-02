@@ -160,6 +160,7 @@
     <string name="value_psp_button_circle">○ Круг</string>
     <string name="setting_description_internal_resolution">Ресурсоёмко!\nНужно мощное устройство!\nИгры могут замедляться, сильнее расходовать батарею и перегревать устройство.</string>
     <string name="setting_description_demanding">Умеренное влияние на производительность\nМожет замедлить игры на слабых устройствах.</string>
+    <string name="value_resolution_app">Настройка приложения</string>
     <string name="value_resolution_native">Родное</string>
     <string name="setting_note_internal_resolution">Для Nintendo 64, PlayStation, PSP, Dreamcast и Nintendo 3DS. У каждой может быть своё: Настройки ядер.</string>
     <string name="value_resolution_native_240p">Родное (240p)</string>

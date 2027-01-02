@@ -143,6 +143,7 @@
     <string name="value_psp_button_circle">○ Sirkel</string>
     <string name="setting_description_internal_resolution">Veeleisend!\nHet \'n kragtige toestel nodig!\nSpeletjies kan stadiger loop, meer battery gebruik en die toestel oorverhit.</string>
     <string name="setting_description_demanding">Matige impak op werkverrigting\nKan speletjies op swakker toestelle stadiger maak.</string>
+    <string name="value_resolution_app">App se instelling</string>
     <string name="value_resolution_native">Oorspronklik</string>
     <string name="setting_note_internal_resolution">Vir Nintendo 64, PlayStation, PSP, Dreamcast en Nintendo 3DS. Elkeen kan sy eie hê in Kerninstellings.</string>
     <string name="value_resolution_native_240p">Oorspronklik (240p)</string>

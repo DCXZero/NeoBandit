@@ -11,19 +11,10 @@
 #include "bigscreen/page.h"
 #include "controls.h"
 
-class QPainter;
-
 namespace app {
-
-/** PlayStation's cross, circle, square or triangle, [size] from its middle to its edge. False: [label] isn't one of them. */
-bool drawSymbol(QPainter& painter, const QString& label, QPointF place, double size, const QColor& color);
-
-/** [html] with PlayStation's symbols drawn, a line tall: many fonts have them in odd sizes. */
-QString withSymbols(QString html, const QFont& font, const QColor& color);
 
 /** For the full-screen UI, which draws it itself. */
 std::shared_ptr<const bigscreen::GamepadShapes> gamepadShapes();
-bigscreen::GamepadView::Label gamepadLabel(const QString& label);
 
 /** A gamepad whose sticks move and buttons light up with the real one, to try it. */
 class GamepadPicture : public QWidget {

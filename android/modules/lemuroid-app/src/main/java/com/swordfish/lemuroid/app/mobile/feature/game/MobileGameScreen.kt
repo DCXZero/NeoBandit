@@ -225,10 +225,13 @@ fun MobileGameScreen(
             )
         }
 
-        // The touch button for it lights up instead.
-        if (!touchControlsVisibleState.value || !fastForwardButtonVisible.value) {
-            FastForwardOverlay(fastForwardSpeed.value, right = !framerateRight.value)
-        }
+        // The touch controls light up instead.
+        val touchVisible = touchControlsVisibleState.value
+        GameSigns(
+            fastForward = if (touchVisible && fastForwardButtonVisible.value) 1 else fastForwardSpeed.value,
+            turbo = if (touchVisible) "" else viewModel.turboSign.collectAsState("").value,
+            right = !framerateRight.value,
+        )
 
         // Over all the rest. Controls that lie over the game leave only the middle free.
         val overGame = isLandscape && touchConfig.overGame

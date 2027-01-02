@@ -26,6 +26,7 @@ import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.swordfish.lemuroid.R
+import com.swordfish.lemuroid.app.shared.withSymbols
 
 /** NeoBandit: whose buttons the hints show: of what was used last. */
 internal enum class TVButtons { REMOTE, XBOX, PLAYSTATION, NINTENDO }
@@ -134,9 +135,8 @@ private fun FaceGlyph(
         contentAlignment = Alignment.Center,
     ) {
         Text(
-            textOf(buttons, xbox, playStation, nintendo),
-            // The shapes of PlayStation are smaller than letters in fonts.
-            fontSize = if (buttons == TVButtons.PLAYSTATION) 14.sp else 12.sp,
+            withSymbols(textOf(buttons, xbox, playStation, nintendo)),
+            fontSize = 12.sp,
             lineHeight = 14.sp,
             fontWeight = FontWeight.Bold,
             color = if (colored) Color.White else content,

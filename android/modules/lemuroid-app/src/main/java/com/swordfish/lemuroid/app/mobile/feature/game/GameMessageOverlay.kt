@@ -43,8 +43,10 @@ import com.swordfish.lemuroid.R
 import com.swordfish.lemuroid.app.shared.game.BaseGameScreenViewModel
 import com.swordfish.lemuroid.app.shared.game.GameMessage
 import com.swordfish.lemuroid.app.shared.loading.LoadingBar
+import com.swordfish.lemuroid.app.shared.withSymbols
 import kotlinx.coroutines.delay
 import kotlin.math.roundToInt
+import com.swordfish.touchinput.controller.R as TouchR
 
 /**
  * NeoBandit: the messages over the game, as on desktop (Player::drawTexts), with the look of the FPS overlay: in the
@@ -66,9 +68,9 @@ internal fun GameNotices(
     }
     val message by viewModel.message.collectAsState()
     LaunchedEffect(message) {
-        if (message == null) return@LaunchedEffect
+        val shown = message ?: return@LaunchedEffect
         viewModel.onMessageShown()
-        delay(MESSAGE_MS)
+        delay(shown.timeToRead)
         viewModel.takeMessage()
     }
     GameMessageOverlay(message, showBusy, centered, area)
@@ -147,18 +149,28 @@ private fun BusyPanel() {
     }
 }
 
-/** The speed of fast-forward for as long as it's on, in the top corner that the FPS don't use. */
+/**
+ * What is on, for as long as it is, in the top corner that the FPS don't use: the speed of fast-forward (1: none), and
+ * the buttons with turbo ([turbo], empty: none).
+ */
 @Composable
-internal fun FastForwardOverlay(
-    speed: Int,
+internal fun GameSigns(
+    fastForward: Int,
+    turbo: String,
     right: Boolean,
 ) {
-    if (speed <= 1) return
+    if (fastForward <= 1 && turbo.isEmpty()) return
     Box(
         modifier = Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.displayCutout).padding(8.dp),
         contentAlignment = if (right) Alignment.TopEnd else Alignment.TopStart,
     ) {
-        MessagePanel(GameMessage("x$speed", R.drawable.ic_menu_fast_forward))
+        Column(
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+            horizontalAlignment = if (right) Alignment.End else Alignment.Start,
+        ) {
+            if (fastForward > 1) MessagePanel(GameMessage("x$fastForward", R.drawable.ic_menu_fast_forward))
+            if (turbo.isNotEmpty()) MessagePanel(GameMessage(turbo, TouchR.drawable.button_turbo))
+        }
     }
 }
 
@@ -189,12 +201,11 @@ internal fun MessagePanel(
                 modifier = Modifier.size(18.dp),
             )
         }
-        Text(text = message.text, style = style, color = OVERLAY_TEXT)
+        Text(text = withSymbols(message.text), style = style, color = OVERLAY_TEXT)
     }
 }
 
 private val BUSY_BAR_WIDE = 96.dp
-private const val MESSAGE_MS = 3000L
 private const val BUSY_OVERLAY_DELAY_MS = 150L
 private const val FADE_IN_MS = 100
 private const val FADE_OUT_MS = 300

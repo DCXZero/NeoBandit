@@ -46,13 +46,6 @@ void openPath(const QString& path) { QDesktopServices::openUrl(QUrl::fromLocalFi
 
 QString native(const std::string& path) { return QDir::toNativeSeparators(QString::fromStdString(path)); }
 
-/** A key's or button's name, with words for PlayStation's signs: the font has none. */
-QString written(bool keyboard, int code) {
-    auto name = codeName(keyboard, code);
-    for (const auto& [sign, word] : {std::pair(u'\u2715', later("Cross")), {u'\u25CB', later("Circle")}, {u'\u25A1', later("Square")}, {u'\u25B3', later("Triangle")}}) name.replace(QChar(sign), tl(word));
-    return name;
-}
-
 } // namespace
 
 BigScreen::Page BigScreen::categoryPage(int chosen, Surface on) {
@@ -629,7 +622,7 @@ BigScreen::Page BigScreen::buttonsPage(const QString& gamepad, const QString& na
     if (!keyboard) {
         bigscreen::GamepadView view {.id = gamepad.toStdString(), .shapes = gamepadShapes()};
         const auto labels = faceLabels(namesOn, bindings);
-        for (size_t i = 0; i < labels.size(); i++) view.labels[i] = gamepadLabel(labels[i]);
+        for (size_t i = 0; i < labels.size(); i++) view.labels[i] = labels[i].toStdString();
         view.connected = std::ranges::find(window.gamepads, view.id, &Controls::Gamepad::id) != window.gamepads.end();
         page.gamepad = std::move(view);
         auto test = action(tl("Gamepad test"), [this] { window.player->withBigScreen([](Ui& ui) { ui.testGamepad(); }); }, "controls");
@@ -648,7 +641,7 @@ BigScreen::Page BigScreen::buttonsPage(const QString& gamepad, const QString& na
                 if (!does || !row.used) continue;
                 if (std::exchange(first, false)) page.rows.push_back(heading(section.title));
                 QStringList codes;
-                for (const int code : bindings.of(*does)) codes << written(keyboard, code);
+                for (const int code : bindings.of(*does)) codes << codeName(keyboard, code);
                 const auto title = fullName(*does, row.name);
                 auto line = action(title, [this, gamepad, does = *does, title] { waitForButton(gamepad, does, title, false); }, {}, codes.isEmpty() ? text("value_mupen64plus_mupen64plus_pak1_none") : codes.join(", "));
                 if (!keyboard) line.codes = bindings.of(*does);
@@ -708,7 +701,7 @@ void BigScreen::chooseButton(int code) {
     keyboard ? window.settings.setKeyboard(bindings) : window.settings.setGamepad(gamepad, bindings);
     window.updateControls();
     endListening();
-    const auto pressed = written(keyboard, code);
+    const auto pressed = codeName(keyboard, code);
     toast(lost.isEmpty() ? tl("%1 is now %2").arg(pressed, name) : tl("%1 is now %2, and no longer %3").arg(pressed, name, lost));
 }
 

@@ -6,6 +6,7 @@
 #include <SDL3/SDL_main.h>
 
 #include <QApplication>
+#include <QFontDatabase>
 #include <QDir>
 #include <QFileInfo>
 #include <QIcon>
@@ -139,6 +140,10 @@ int main(int argc, char** argv) {
     std::setlocale(LC_NUMERIC, "C");
     // The same on every Windows and Linux. Its colours: applyTheme().
     QApplication::setStyle(QStyleFactory::create("Fusion"));
+    // For the letters of withSymbols(), whatever font a text has.
+    if (const int font = QFontDatabase::addApplicationFont(":/fonts/symbols.ttf"); font >= 0) {
+        QFontDatabase::setApplicationFallbackFontFamilies(QChar::Script_Common, QFontDatabase::applicationFontFamilies(font));
+    }
     QApplication::setWindowIcon(QIcon(":/app.png"));
 #ifdef __linux__
     // The name of desktop/linux's .desktop file, so the desktop knows whose the windows are.

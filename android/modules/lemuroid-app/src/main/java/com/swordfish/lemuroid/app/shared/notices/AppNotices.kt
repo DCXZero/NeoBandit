@@ -107,11 +107,7 @@ fun NoticeLayer(
     }
 }
 
-private fun GameMessage.timeLeft(): Long =
-    since + (if (text.length > LONG_TEXT) LONG_MS else SHORT_MS) - SystemClock.elapsedRealtime()
+private fun GameMessage.timeLeft(): Long = since + timeToRead - SystemClock.elapsedRealtime()
 
-private const val LONG_TEXT = 60
-private const val SHORT_MS = 3000L
-private const val LONG_MS = 6000L
 private const val FADE_IN_MS = 100
 private const val FADE_OUT_MS = 300

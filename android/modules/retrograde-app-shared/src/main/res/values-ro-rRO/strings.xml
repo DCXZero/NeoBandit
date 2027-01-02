@@ -160,6 +160,7 @@
     <string name="value_psp_button_circle">○ Cerc</string>
     <string name="setting_description_internal_resolution">Solicitant!\nNecesită un dispozitiv puternic!\nJocurile pot încetini, consuma mai multă baterie și supraîncălzi dispozitivul.</string>
     <string name="setting_description_demanding">Impact moderat asupra performanței\nPoate încetini jocurile pe dispozitive mai slabe.</string>
+    <string name="value_resolution_app">Setarea aplicației</string>
     <string name="value_resolution_native">Nativă</string>
     <string name="setting_note_internal_resolution">Pentru Nintendo 64, PlayStation, PSP, Dreamcast și Nintendo 3DS. Fiecare poate avea propria rezoluție în Setările nucleelor.</string>
     <string name="value_resolution_native_240p">Nativă (240p)</string>

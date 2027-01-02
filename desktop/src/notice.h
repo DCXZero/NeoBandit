@@ -2,6 +2,8 @@
 // NeoBandit.
 #pragma once
 
+#include <algorithm>
+#include <chrono>
 #include <string>
 
 namespace app {
@@ -15,5 +17,12 @@ struct Notice {
 
     bool operator==(const Notice&) const = default;
 };
+
+/** For how long a message is there, as on Android (GameMessage): long ones take longer to read. */
+inline std::chrono::seconds timeToRead(const std::string& text) {
+    // Letters, whatever their size.
+    const auto letters = std::ranges::count_if(text, [](char each) { return (each & 0xC0) != 0x80; });
+    return std::chrono::seconds(letters > 60 || text.find('\n') != std::string::npos ? 6 : 3);
+}
 
 } // namespace app

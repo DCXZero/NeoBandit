@@ -107,6 +107,8 @@ public:
 
     /** What to keep of the game's turbo buttons, when a player has just changed them. */
     std::optional<std::string> turboChanged();
+    /** The buttons with turbo on, as the console calls them, a line for each player; empty: none. */
+    std::string turboSign() const;
     /** Something to tell the user, once. */
     Notice takeMessage() { return std::exchange(message, {}); }
 
@@ -149,6 +151,8 @@ private:
     /** Of the user's choice, or the first that is free. */
     void givePlayers();
     uint32_t remapped(int player, uint32_t buttons) const;
+    /** What's on the console's [button]. */
+    QString signOf(int player, int button) const;
     /** The buttons with turbo on, pressed and let go again and again. */
     uint32_t withTurbo(int player, uint32_t buttons);
     /** The axis code that has just gone past half way, or come back. */

@@ -160,6 +160,7 @@
     <string name="value_psp_button_circle">○ Ympyrä</string>
     <string name="setting_description_internal_resolution">Raskas!\nVaatii tehokkaan laitteen!\nPelit voivat hidastua, kuluttaa enemmän akkua ja ylikuumentaa laitteen.</string>
     <string name="setting_description_demanding">Kohtalainen vaikutus suorituskykyyn\nVoi hidastaa pelejä heikommilla laitteilla.</string>
+    <string name="value_resolution_app">Sovelluksen asetus</string>
     <string name="value_resolution_native">Alkuperäinen</string>
     <string name="setting_note_internal_resolution">Järjestelmille Nintendo 64, PlayStation, PSP, Dreamcast ja Nintendo 3DS. Kullakin voi olla omansa kohdassa Ytimien asetukset.</string>
     <string name="value_resolution_native_240p">Alkuperäinen (240p)</string>

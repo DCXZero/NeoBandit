@@ -143,6 +143,7 @@
     <string name="value_psp_button_circle">○ Tròn</string>
     <string name="setting_description_internal_resolution">Nặng!\nCần thiết bị mạnh!\nTrò chơi có thể chậm lại, tốn pin hơn và làm thiết bị quá nóng.</string>
     <string name="setting_description_demanding">Ảnh hưởng hiệu năng ở mức vừa\nCó thể làm chậm trò chơi trên thiết bị yếu hơn.</string>
+    <string name="value_resolution_app">Cài đặt của ứng dụng</string>
     <string name="value_resolution_native">Gốc</string>
     <string name="setting_note_internal_resolution">Dành cho Nintendo 64, PlayStation, PSP, Dreamcast và Nintendo 3DS. Mỗi máy có thể có độ phân giải riêng trong Cài đặt lõi.</string>
     <string name="value_resolution_native_240p">Gốc (240p)</string>

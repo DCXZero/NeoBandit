@@ -40,7 +40,7 @@ class CoreVariablesManager(
     companion object {
         /**
          * NeoBandit: where the internal resolution for all systems is stored, one of [RESOLUTIONS]: the
-         * systems whose own is "Default" follow it (coreoptions.h).
+         * systems whose own is "App's setting" follow it (coreoptions.h).
          */
         const val RESOLUTION = "resolution"
         val RESOLUTIONS = listOf("native", "480p", "720p", "1080p")

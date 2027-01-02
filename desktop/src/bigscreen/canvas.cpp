@@ -34,13 +34,16 @@ Canvas::Canvas(const Fonts& fonts) : context(ImGui::CreateContext()) {
     auto& io = ImGui::GetIO();
     io.IniFilename = io.LogFilename = nullptr;
     io.BackendFlags |= ImGuiBackendFlags_RendererHasTextures;
-    const auto add = [&io](std::string_view file) {
+    const auto add = [&io](std::string_view file, ImFont* to = nullptr) {
         ImFontConfig config;
         config.FontDataOwnedByAtlas = false;
+        config.MergeMode = to != nullptr;
+        config.DstFont = to;
         return io.Fonts->AddFontFromMemoryTTF(const_cast<char*>(file.data()), int(file.size()), 0, &config);
     };
     mediumFont = add(fonts.medium);
     boldFont = add(fonts.bold);
+    for (auto* font : {mediumFont, boldFont}) add(fonts.symbols, font);
 }
 
 Canvas::~Canvas() {

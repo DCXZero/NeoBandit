@@ -148,6 +148,7 @@
     <string name="value_psp_button_circle">○ Cercle</string>
     <string name="setting_description_internal_resolution">Exigent!\nCal un dispositiu potent!\nEls jocs poden anar més lents, gastar més bateria i escalfar el dispositiu.</string>
     <string name="setting_description_demanding">Impacte moderat en el rendiment\nPot alentir els jocs en dispositius menys potents.</string>
+    <string name="value_resolution_app">Ajust de l\'aplicació</string>
     <string name="value_resolution_native">Nativa</string>
     <string name="setting_note_internal_resolution">Per a Nintendo 64, PlayStation, PSP, Dreamcast i Nintendo 3DS. Cadascuna pot tenir la seva a Configuració dels nuclis.</string>
     <string name="value_resolution_native_240p">Nativa (240p)</string>

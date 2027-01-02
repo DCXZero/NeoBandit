@@ -39,6 +39,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.alorma.compose.settings.storage.base.SettingValueState
 import com.swordfish.lemuroid.app.mobile.shared.compose.ui.rememberIsTV
+import com.swordfish.lemuroid.app.shared.withSymbols
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -95,7 +96,7 @@ fun SettingsChoicePage(
             ) {
                 RadioButton(selected = index == choice.selected, onClick = null)
                 Text(
-                    text = item,
+                    text = withSymbols(item),
                     style = MaterialTheme.typography.bodyLarge,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
@@ -139,7 +140,7 @@ fun LemuroidSettingsList(
         if (state.value >= 0 && useSelectedValueAsSubtitle) {
             {
                 Text(
-                    text = itemSubtitles?.getOrNull(state.value) ?: items[state.value],
+                    text = withSymbols(itemSubtitles?.getOrNull(state.value) ?: items[state.value]),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -258,7 +259,7 @@ fun LemuroidSettingsList(
                             it(index)
                         }
                         Column(modifier = Modifier.padding(start = 16.dp)) {
-                            Text(text = item, style = MaterialTheme.typography.bodyLarge)
+                            Text(text = withSymbols(item), style = MaterialTheme.typography.bodyLarge)
                             itemSubtitles?.getOrNull(index)?.let {
                                 Text(
                                     text = it,
@@ -321,7 +322,7 @@ fun SettingsRadioRows(
                         Box(modifier = Modifier.padding(start = 16.dp)) { itemLeading(index) }
                     }
                     Text(
-                        text = item,
+                        text = withSymbols(item),
                         style = MaterialTheme.typography.bodyLarge,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,

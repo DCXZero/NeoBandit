@@ -160,6 +160,7 @@
     <string name="value_psp_button_circle">○ 圈</string>
     <string name="setting_description_internal_resolution">高负载！\n需要性能强的设备！\n游戏可能变慢、更耗电并导致设备过热。</string>
     <string name="setting_description_demanding">中等性能影响\n在性能较弱的设备上可能会使游戏变慢。</string>
+    <string name="value_resolution_app">应用设置</string>
     <string name="value_resolution_native">原生</string>
     <string name="setting_note_internal_resolution">适用于 Nintendo 64、PlayStation、PSP、Dreamcast、Nintendo 3DS。每个主机可在“核心设置”中单独设置。</string>
     <string name="value_resolution_native_240p">原生 (240p)</string>

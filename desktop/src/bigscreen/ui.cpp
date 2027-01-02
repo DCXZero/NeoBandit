@@ -2,6 +2,7 @@
 // NeoBandit.
 #include "ui.h"
 #include "letters.h"
+#include "notice.h"
 #include "translate.h"
 
 #include <algorithm>
@@ -323,7 +324,7 @@ void Ui::toast(const std::string& text) {
     // One after another stays there.
     if (toastText.empty()) toastStart = now;
     toastText = text;
-    toastEnd = now + 2500ms;
+    toastEnd = now + app::timeToRead(text);
     changed = true;
 }
 

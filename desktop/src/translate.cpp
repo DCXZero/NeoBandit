@@ -8,11 +8,18 @@
 #include <QLocale>
 #include <QTranslator>
 
+#include <algorithm>
+#include <iterator>
+
 #include "texts.h"
 
 namespace app {
 
 namespace {
+
+/** In the order of the font's own: its private letters start at U+E000. */
+constexpr char16_t SYMBOLS[] = {u'\u2715', u'\u25CB', u'\u25A1', u'\u25B3'};
+constexpr char16_t FIRST_SYMBOL = 0xE000;
 
 QString inUse = "en";
 /** By the English ones, without the "&" of menus. */
@@ -95,7 +102,16 @@ void loadLanguage(const QString& language) {
 
 QString tl(const QString& english) {
     const auto text = found(english);
-    return text.isNull() ? english : text;
+    return withSymbols(text.isNull() ? english : text);
+}
+
+QString withSymbols(QString text) {
+    for (char16_t i = 0; i < std::size(SYMBOLS); i++) text.replace(QChar(SYMBOLS[i]), QChar(char16_t(FIRST_SYMBOL + i)));
+    return text;
+}
+
+bool isSymbol(QChar letter) {
+    return std::ranges::find(SYMBOLS, letter.unicode()) != std::end(SYMBOLS) || (letter.unicode() >= FIRST_SYMBOL && letter.unicode() < FIRST_SYMBOL + std::size(SYMBOLS));
 }
 
 QString tl(const char* english) { return tl(QString::fromUtf8(english)); }

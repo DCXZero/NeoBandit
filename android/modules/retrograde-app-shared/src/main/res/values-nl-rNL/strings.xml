@@ -160,6 +160,7 @@
     <string name="value_psp_button_circle">○ Cirkel</string>
     <string name="setting_description_internal_resolution">Zwaar!\nVereist een krachtig apparaat!\nGames kunnen trager lopen, meer batterij verbruiken en het apparaat oververhitten.</string>
     <string name="setting_description_demanding">Matige invloed op prestaties\nKan games vertragen op zwakkere apparaten.</string>
+    <string name="value_resolution_app">Instelling van de app</string>
     <string name="value_resolution_native">Native</string>
     <string name="setting_note_internal_resolution">Voor Nintendo 64, PlayStation, PSP, Dreamcast en Nintendo 3DS. Elk systeem kan een eigen resolutie hebben in Core-instellingen.</string>
     <string name="value_resolution_native_240p">Native (240p)</string>

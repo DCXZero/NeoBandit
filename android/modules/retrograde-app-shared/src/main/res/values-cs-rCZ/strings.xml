@@ -160,6 +160,7 @@
     <string name="value_psp_button_circle">○ Kolečko</string>
     <string name="setting_description_internal_resolution">Náročné!\nVyžaduje výkonné zařízení!\nHry se mohou zpomalit, víc vybíjet baterii a přehřívat zařízení.</string>
     <string name="setting_description_demanding">Mírný dopad na výkon\nMůže zpomalit hry na slabších zařízeních.</string>
+    <string name="value_resolution_app">Nastavení aplikace</string>
     <string name="value_resolution_native">Nativní</string>
     <string name="setting_note_internal_resolution">Pro Nintendo 64, PlayStation, PSP, Dreamcast a Nintendo 3DS. Každý může mít vlastní v části Nastavení jader.</string>
     <string name="value_resolution_native_240p">Nativní (240p)</string>

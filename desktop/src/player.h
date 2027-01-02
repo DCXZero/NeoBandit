@@ -349,7 +349,7 @@ private:
     bool touchShown = false;
     /** Does what their buttons ask for, and tells whether they're shown. */
     void lookAtTouch();
-    Overlay messageText, hintText, centerText {36}, speedText, mutedText, fpsOverlay {50}, shade;
+    Overlay messageText, hintText, centerText {36}, speedText, mutedText, turboText, fpsOverlay {50}, shade;
     /** Pictures being written. */
     QThreadPool writers;
     /** state-previews/<core>/<game>. */
@@ -378,7 +378,7 @@ private:
         Notice notice;
         std::chrono::steady_clock::time_point start, end;
 
-        void show(Notice what, std::chrono::seconds time);
+        void show(Notice what);
         bool shown() const { return !notice.text.empty(); }
         /** Its time is over: it's gone. */
         bool ends(std::chrono::steady_clock::time_point now);

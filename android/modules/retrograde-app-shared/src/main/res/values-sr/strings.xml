@@ -160,6 +160,7 @@
     <string name="value_psp_button_circle">○ Кружић</string>
     <string name="setting_description_internal_resolution">Захтевно!\nПотребан је моћан уређај!\nИгре могу да успоре, троше више батерије и прегреју уређај.</string>
     <string name="setting_description_demanding">Умерен утицај на перформансе\nМоже да успори игре на слабијим уређајима.</string>
+    <string name="value_resolution_app">Подешавање апликације</string>
     <string name="value_resolution_native">Изворна</string>
     <string name="setting_note_internal_resolution">За Nintendo 64, PlayStation, PSP, Dreamcast и Nintendo 3DS. Свака може имати своју: Подешавања језгара.</string>
     <string name="value_resolution_native_240p">Изворна (240p)</string>

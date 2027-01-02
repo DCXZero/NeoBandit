@@ -160,6 +160,7 @@
     <string name="value_psp_button_circle">○ Círculo</string>
     <string name="setting_description_internal_resolution">Exigente!\nPrecisa de um dispositivo potente!\nOs jogos podem ficar lentos, gastar mais bateria e aquecer o dispositivo.</string>
     <string name="setting_description_demanding">Impacto moderado no desempenho\nPode tornar os jogos lentos em dispositivos mais fracos.</string>
+    <string name="value_resolution_app">Definição da aplicação</string>
     <string name="value_resolution_native">Nativa</string>
     <string name="setting_note_internal_resolution">Para Nintendo 64, PlayStation, PSP, Dreamcast e Nintendo 3DS. Cada uma pode ter a sua em Configurações dos núcleos.</string>
     <string name="value_resolution_native_240p">Nativa (240p)</string>

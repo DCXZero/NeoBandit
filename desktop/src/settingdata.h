@@ -60,7 +60,7 @@ struct CoreSetting {
     std::string chosen(const Settings& settings) const;
     /** The default isn't kept. */
     void choose(Settings& settings, const std::string& value) const;
-    /** What the core is told for [value]: "Default" is what's chosen for all systems. */
+    /** What the core is told for [value]: the app's setting is what's chosen for all systems. */
     std::string inCore(const Settings& settings, const std::string& value) const;
 };
 std::vector<CoreSetting> coreSettings(const lemuroid::catalog::GameSystem& system);

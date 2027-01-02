@@ -9,6 +9,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.swordfish.lemuroid.app.mobile.feature.game.GameNotices
+import com.swordfish.lemuroid.app.mobile.feature.game.GameSigns
 import com.swordfish.lemuroid.app.mobile.feature.settings.SettingsManager
 import com.swordfish.lemuroid.app.shared.game.BaseGameScreenViewModel
 
@@ -35,8 +36,11 @@ fun TVGameScreen(viewModel: BaseGameScreenViewModel) {
         )
     }
 
-    com.swordfish.lemuroid.app.mobile.feature.game
-        .FastForwardOverlay(viewModel.fastForwardSpeed.collectAsState().value, right = !framerateRight.value)
+    GameSigns(
+        fastForward = viewModel.fastForwardSpeed.collectAsState().value,
+        turbo = viewModel.turboSign.collectAsState("").value,
+        right = !framerateRight.value,
+    )
 
     GameNotices(viewModel)
 }

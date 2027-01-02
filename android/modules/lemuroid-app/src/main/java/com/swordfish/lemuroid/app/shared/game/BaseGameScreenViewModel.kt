@@ -407,6 +407,9 @@ class BaseGameScreenViewModel(
     /** The first player's buttons with turbo on (a bit each), for the halo on the touch controls. */
     val turboButtons: StateFlow<Int> = turbo.firstPlayerTurboButtons
 
+    /** See [GameViewModelInput.turboSign]. */
+    val turboSign: Flow<String> = inputs.turboSign
+
     // NeoBandit: Off, FPS or Detailed (SettingsManager.FRAMERATE_*).
     private val framerateCounterState = MutableStateFlow(SettingsManager.FRAMERATE_OFF)
 

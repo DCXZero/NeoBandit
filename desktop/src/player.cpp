@@ -38,7 +38,6 @@ namespace {
 
 /** The long side of the states' pictures. */
 constexpr int PREVIEW_SIZE = 400;
-constexpr std::chrono::seconds MESSAGE_TIME {3}, HINT_TIME {12};
 
 /** With the library on the screen. */
 constexpr std::chrono::minutes GRAPHICS_KEPT {2};
@@ -354,15 +353,15 @@ void Player::tell(Notice notice) {
 
 void Player::hint(Notice notice) {
     post([this, notice = std::move(notice)] {
-        keysHint.show(notice, HINT_TIME);
+        keysHint.show(notice);
         redraw = true;
     });
 }
 
-void Player::Timed::show(Notice what, std::chrono::seconds time) {
+void Player::Timed::show(Notice what) {
     notice = std::move(what);
     start = steady_clock::now();
-    end = start + time;
+    end = start + timeToRead(notice.text);
 }
 
 bool Player::Timed::ends(steady_clock::time_point now) {
@@ -381,7 +380,7 @@ void Player::show(Notice notice) {
         if (ui) ui->toast(notice.text);
         return;
     }
-    message.show(std::move(notice), MESSAGE_TIME);
+    message.show(std::move(notice));
     redraw = true;
 }
 
@@ -860,7 +859,7 @@ void Player::recoverGraphics() {
 }
 
 void Player::forgetTexts() {
-    for (auto* overlay : {&messageText, &hintText, &centerText, &speedText, &mutedText, &fpsOverlay, &shade}) overlay->forget();
+    for (auto* overlay : {&messageText, &hintText, &centerText, &speedText, &mutedText, &turboText, &fpsOverlay, &shade}) overlay->forget();
     touchControls->forget();
     if (ui) ui->forgetGraphics();
 }
@@ -981,7 +980,9 @@ void Player::drawTexts() {
     if (fast && !touchControls->showsFastForward()) {
         below = speedText.draw(graphics, {"fast", "x" + std::to_string(play.fastForwardSpeed)}, top, width, height);
     }
-    if (play.muted) mutedText.draw(graphics, {"mute", tls("Sound off")}, top, width, height, 1, below);
+    if (play.muted) below = mutedText.draw(graphics, {"mute", tls("Sound off")}, top, width, height, 1, below);
+    // The touch controls light up the buttons that have it.
+    if (!touchControls->shown()) if (auto sign = controls->turboSign(); !sign.empty()) turboText.draw(graphics, {"turbo", std::move(sign)}, top, width, height, 1, below);
     if (play.fps != PlaySettings::Fps::Off) fpsOverlay.draw(graphics, {{}, fpsLine}, play.fpsOnRight ? Overlay::Place::TopRight : Overlay::Place::TopLeft, width, height);
     if (menu) ui->draw(graphics, unsigned(width), unsigned(height), density);
 }

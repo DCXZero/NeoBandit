@@ -20,6 +20,14 @@ std::string tls(const char* english);
 /** A text that is translated later, where it's used. */
 constexpr const char* later(const char* english) { return english; }
 
+/**
+ * [text] with PlayStation's ✕ ○ □ △ as the letters of our own font (scripts/symbols), which no other font has: those
+ * have them in odd sizes. Texts from here and from texts.h already are.
+ */
+QString withSymbols(QString text);
+/** It's one of them, or as withSymbols() gives it. */
+bool isSymbol(QChar letter);
+
 /** Before any text is asked for. [language]: one of languages(); empty: the system's. */
 void loadLanguage(const QString& language);
 /** What the texts are in: "en", "pt-BR"... */

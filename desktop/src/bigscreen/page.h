@@ -41,15 +41,8 @@ struct GamepadView {
     /** Controls::Gamepad::id. */
     std::string id;
     std::shared_ptr<const GamepadShapes> shapes;
-    struct Label {
-        std::string text;
-        /** Instead of the text, around its middle: some fonts have PlayStation's in odd sizes. */
-        GamepadShapes::Shape line = {};
-        bool closed = false;
-        /** A cross needs another. */
-        GamepadShapes::Shape other = {};
-    };
-    std::array<Label, 4> labels = {};
+    /** What's written on the bottom, right, left and top buttons. */
+    std::array<std::string, 4> labels = {};
     bool connected = false;
 };
 
